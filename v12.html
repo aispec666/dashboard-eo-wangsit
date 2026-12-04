@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wangsit EO — Command Workspace</title>
+  <style>
+    /* =========================================
+       1. TOKENS (OPEN CANVAS, CLEAN HIERARCHY)
+       ========================================= */
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #eef1f5;
+      --line: #e2e6ec;
+      --text: #0f172a;
+      --muted: #64748b;
+
+      --navy: #0b2545;
+      --navy-soft: #134074;
+      --gold: #eab308;
+      --gold-pill: #fef08a;
+      --red: #dc2626;
+      --red-pill: #fee2e2;
+      --green: #059669;
+      --green-pill: #d1fae5;
+      --amber: #d97706;
+      --amber-pill: #fef3c7;
+    }
+
+    body.dark {
+      --bg: #0b0f17;
+      --surface: #121824;
+      --surface-soft: #1a2232;
+      --line: #222b3a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+
+      --navy: #38bdf8;
+      --navy-soft: #60a5fa;
+      --gold: #facc15;
+      --gold-pill: rgba(250, 204, 21, 0.16);
+      --red: #f87171;
+      --red-pill: rgba(248, 113, 113, 0.16);
+      --green: #34d399;
+      --green-pill: rgba(52, 211, 153, 0.16);
+      --amber: #fbbf24;
+      --amber-pill: rgba(251, 191, 36, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 18px 18px 60px;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .cat-ico {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+
+    .cat-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* =========================================
+       2. TOP HEADER & MAIN VIEW SWITCHER
+       ========================================= */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .logo-img-wrap {
+      width: 54px;
+      height: 36px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .logo-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title .red { color: var(--red); }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .nav-tab {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0f172a;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* =========================================
+       3. BERANDA (HOME COMMAND VIEW)
+       ========================================= */
+    .home-hero {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+
+    .home-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .badge-countdown {
+      background: var(--gold-pill);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    body.dark .badge-countdown { color: var(--gold); }
+
+    .home-headline {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .home-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    /* 3 Pilar Metrik Terbuka */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .pillars { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    .pillar-item {
+      padding: 4px 0;
+    }
+
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .pillar-val-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pillar-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stepper-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-btn:active {
+      transform: scale(0.93);
+    }
+
+    .inline-edit-trigger {
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      background: transparent;
+      border: 1px dashed transparent;
+      border-radius: 6px;
+      padding: 0 4px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-edit-trigger:hover {
+      border-color: var(--line);
+      background: var(--surface);
+    }
+
+    .mini-num-input {
+      width: 76px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .line-track {
+      height: 5px;
+      width: 100%;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .line-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .f-gold { background: var(--gold); }
+    .f-navy { background: var(--navy-soft); }
+    .f-green { background: var(--green); }
+    .f-red { background: var(--red); }
+
+    .pillar-foot {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .home-grid { grid-template-columns: 1fr; }
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy-soft);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       4. BUDGET & LOG VIEW
+       ========================================= */
+    .budget-open {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+
+    .budget-top-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .budget-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .budget-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--gold-pill);
+      color: #0f172a;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.dark .budget-pill { color: var(--gold); }
+
+    .budget-big {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+    }
+
+    .inline-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      align-items: center;
+    }
+
+    .inline-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .inline-stat span { color: var(--muted); }
+    .inline-stat strong { font-weight: 700; }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .pill-tab {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    body.dark .pill-tab.active { color: #0b0f17; }
+
+    .drawer {
+      display: none;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .drawer.open { display: block; }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    input, select {
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 10px;
+      outline: none;
+    }
+
+    .main-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(240px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .main-split { grid-template-columns: 1fr; }
+      .budget-big { font-size: 1.65rem; }
+    }
+
+    .list-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .list-toolbar input {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .row-item:last-child { border-bottom: none; }
+
+    .row-title { font-size: 0.86rem; font-weight: 600; }
+    .row-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .amt-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: transparent;
+      color: var(--text);
+      border: 1px dashed transparent;
+      border-radius: 6px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .amt-btn:hover {
+      border-color: var(--line);
+      background: var(--surface);
+    }
+
+    .amt-edit-input {
+      width: 125px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .chip {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .del-btn:hover {
+      color: var(--red);
+      background: var(--red-pill);
+    }
+
+    .c-done { background: var(--green-pill); color: var(--green); }
+    .c-prog { background: var(--amber-pill); color: var(--amber); }
+    .c-hold { background: var(--red-pill); color: var(--red); }
+
+    .aside-group { margin-bottom: 24px; }
+    .aside-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .meter { margin-bottom: 11px; }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- HEADER + SWITCHER BERANDA / BUDGET -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-img-wrap">
+          <img src="logo-wangsit.jpg" alt="Wangsit" onerror="this.style.display='none';" />
+        </div>
+        <div>
+          <div class="brand-title">WANGSIT <span class="red">OM JERO</span></div>
+          <div class="brand-sub" id="event-sub">Holiday Camp &amp; Tryout</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="main-nav">
+        <button type="button" class="nav-tab active" data-view="home">Beranda</button>
+        <button type="button" class="nav-tab" data-view="budget">Budget &amp; Log</button>
+      </nav>
+
+      <div class="actions">
+        <button type="button" class="btn" id="theme-btn">Dark</button>
+        <button type="button" class="btn btn-gold" id="add-btn">+ Tambah</button>
+      </div>
+    </header>
+
+    <!-- DRAWER TAMBAH ITEM -->
+    <div class="drawer" id="drawer">
+      <form class="drawer-grid" id="quick-form">
+        <input type="text" id="in-item" placeholder="Nama aktivitas / item..." required />
+        <select id="in-kat">
+          <option value="Budget">Budget</option>
+          <option value="Operasional">Operasional</option>
+          <option value="Peserta">Peserta</option>
+        </select>
+        <input type="text" id="in-pic" placeholder="PIC" required />
+        <input type="number" id="in-nom" placeholder="Nominal Rp" min="0" />
+        <select id="in-status">
+          <option value="Proses">Proses</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Tertunda">Tertunda</option>
+        </select>
+        <button type="submit" class="btn btn-gold">Simpan</button>
+      </form>
+    </div>
+
+    <!-- =========================================
+         VIEW 1: BERANDA (RINGKASAN EKSEKUTIF)
+         ========================================= -->
+    <main id="view-home" class="view-section active">
+      <section class="home-hero">
+        <div class="home-kicker">
+          <span class="badge-countdown" id="home-countdown">H-15 Menuju Hari H</span>
+          <span id="home-venue">Jakarta · Program Intensif 3 Hari 2 Malam</span>
+        </div>
+        <h1 class="home-headline" id="home-title">Holiday Camp &amp; Tryout</h1>
+        <p class="home-desc">Ringkasan cepat kesiapan peserta, serapan anggaran, dan daftar item operasional yang masih perlu tindak lanjut tim.</p>
+      </section>
+
+      <!-- 3 PILAR UTAMA -->
+      <section class="pillars">
+        <!-- PILAR 1: PESERTA (BISA +/- & KETUK ANGKA EDIT) -->
+        <div class="pillar-item">
+          <div class="pillar-top">
+            <span class="cat-inline" id="home-ico-peserta"></span>
+            <span id="home-pct-peserta">0%</span>
+          </div>
+          <div class="pillar-val-row">
+            <div class="pillar-val" id="home-peserta-slot"></div>
+            <div class="stepper-group">
+              <button type="button" class="step-btn" title="Kurangi 1 peserta" onclick="adjustPeserta(-1)">−</button>
+              <button type="button" class="step-btn" title="Tambah 1 peserta" onclick="adjustPeserta(1)">+</button>
+            </div>
+          </div>
+          <div class="line-track"><div class="line-fill f-navy" id="home-bar-peserta" style="width:0%"></div></div>
+          <div class="pillar-foot">
+            <span>Ketuk angka untuk ubah</span>
+            <span id="home-target-slot"></span>
+          </div>
+        </div>
+
+        <!-- PILAR 2: BUDGET -->
+        <div class="pillar-item" style="cursor:pointer;" onclick="switchView('budget', 'Budget')">
+          <div class="pillar-top">
+            <span class="cat-inline" id="home-ico-budget"></span>
+            <span id="home-pct-budget">0%</span>
+          </div>
+          <div class="pillar-val-row">
+            <div class="pillar-val" id="home-val-budget">Rp 0</div>
+          </div>
+          <div class="line-track"><div class="line-fill f-gold" id="home-bar-budget" style="width:0%"></div></div>
+          <div class="pillar-foot">
+            <span>Dana tercatat</span>
+            <span id="home-cap-budget">Pagu Rp 50.000.000</span>
+          </div>
+        </div>
+
+        <!-- PILAR 3: KESIAPAN EO -->
+        <div class="pillar-item" style="cursor:pointer;" onclick="switchView('budget', 'ALL')">
+          <div class="pillar-top">
+            <span class="cat-inline" id="home-ico-ops"></span>
+            <span id="home-sub-progress">0/0 item</span>
+          </div>
+          <div class="pillar-val-row">
+            <div class="pillar-val" id="home-val-progress">0%</div>
+          </div>
+          <div class="line-track"><div class="line-fill f-green" id="home-bar-progress" style="width:0%"></div></div>
+          <div class="pillar-foot">
+            <span>Item selesai</span>
+            <span>Lihat semua →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRIORITAS AKTIF & BEBAN DIVISI -->
+      <div class="home-grid">
+        <div>
+          <div class="sec-head">
+            <h2 class="sec-title">Perlu Tindak Lanjut (Tertunda &amp; Proses)</h2>
+            <button type="button" class="link-btn" onclick="switchView('budget', 'ALL')">Buka Log Lengkap →</button>
+          </div>
+          <div id="home-priority-list"></div>
+        </div>
+
+        <aside>
+          <div class="aside-group">
+            <div class="aside-title">Beban Item per PIC / Divisi</div>
+            <div id="home-pic-list"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- =========================================
+         VIEW 2: BUDGET & LOG (REKAP + EDIT INLINE)
+         ========================================= -->
+    <section id="view-budget" class="view-section">
+      <div class="budget-open">
+        <div class="budget-top-line">
+          <span class="budget-label">Total Budget Tercatat</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="budget-pill" id="pill-budget">0% dari Pagu</span>
+            <button type="button" class="btn" id="reset-btn" style="padding:3px 10px; font-size:0.72rem;">Reset</button>
+          </div>
+        </div>
+        <div class="budget-big" id="val-budget">Rp 0</div>
+        <div class="line-track" style="margin-bottom:14px;">
+          <div class="line-fill f-gold" id="bar-budget" style="width:0%"></div>
+        </div>
+        <div class="inline-stats">
+          <div class="inline-stat"><span>Pagu:</span><strong id="cap-budget">Rp 50.000.000</strong></div>
+          <div class="inline-stat">
+            <span>Peserta:</span>
+            <strong id="budget-peserta-slot"></strong>
+            <button type="button" class="step-btn" style="width:22px; height:22px; font-size:0.8rem;" onclick="adjustPeserta(-1)">−</button>
+            <button type="button" class="step-btn" style="width:22px; height:22px; font-size:0.8rem;" onclick="adjustPeserta(1)">+</button>
+          </div>
+          <div class="inline-stat"><span>Checklist:</span><strong id="val-progress">0%</strong></div>
+        </div>
+      </div>
+
+      <!-- FILTER PILLS -->
+      <div class="filter-pills" id="filter-pills">
+        <button type="button" class="pill-tab active" data-kat="ALL">Semua</button>
+        <button type="button" class="pill-tab" data-kat="Budget"><span id="pill-ico-budget"></span>Budget</button>
+        <button type="button" class="pill-tab" data-kat="Operasional"><span id="pill-ico-ops"></span>Operasional</button>
+        <button type="button" class="pill-tab" data-kat="Peserta"><span id="pill-ico-peserta"></span>Peserta</button>
+      </div>
+
+      <!-- SPLIT TERBUKA -->
+      <div class="main-split">
+        <div>
+          <div class="list-toolbar">
+            <input type="text" id="cari-item" placeholder="Cari item atau PIC..." />
+            <select id="filter-status">
+              <option value="ALL">Semua Status</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Proses">Proses</option>
+              <option value="Tertunda">Tertunda</option>
+            </select>
+          </div>
+          <div id="feed-list"></div>
+        </div>
+
+        <aside>
+          <div class="aside-group">
+            <div class="aside-title">Rincian per Kategori</div>
+            <div id="side-budget"></div>
+          </div>
+          <div class="aside-group">
+            <div class="aside-title">Status Item (Klik status di kiri buat ganti)</div>
+            <div id="side-status"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =========================================
+       IKON KATEGORI (CLEAN SVG STROKE)
+       ========================================= */
+    const kategoriIcons = {
+      Budget: `<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M15 11h6v6h-6a2 2 0 0 1 0-4v-2z"/></svg>`,
+      Operasional: `<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>`,
+      Peserta: `<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+    };
+
+    document.getElementById("pill-ico-budget").innerHTML = kategoriIcons.Budget;
+    document.getElementById("pill-ico-ops").innerHTML = kategoriIcons.Operasional;
+    document.getElementById("pill-ico-peserta").innerHTML = kategoriIcons.Peserta;
+
+    document.getElementById("home-ico-peserta").innerHTML = `${kategoriIcons.Peserta} Peserta Terdaftar`;
+    document.getElementById("home-ico-budget").innerHTML = `${kategoriIcons.Budget} Serapan Budget`;
+    document.getElementById("home-ico-ops").innerHTML = `${kategoriIcons.Operasional} Kesiapan EO`;
+
+    /* =========================================
+       DATA KONFIGURASI & STORAGE
+       ========================================= */
+    const STORAGE_KEY = "wangsit_eo_v12_state";
+
+    const defaultConfig = {
+      namaEvent: "Holiday Camp & Tryout",
+      lokasiInfo: "Jakarta · Program Intensif 3 Hari 2 Malam",
+      countdownLabel: "H-15 Menuju Hari H",
+      pesertaTerdaftar: 26,
+      targetPeserta: 100,
+      paguBudget: 50000000
+    };
+
+    const defaultData = [
+      { item: "DP Venue & Ruang Kelas", kategori: "Budget", pic: "Keuangan", nominal: 25000000, status: "Selesai" },
+      { item: "Paid Promote Akun Edukasi", kategori: "Budget", pic: "Marketing", nominal: 5500000, status: "Proses" },
+      { item: "Cetak Modul & Name Tag", kategori: "Operasional", pic: "Logistik", nominal: 10300000, status: "Proses" },
+      { item: "Konfirmasi Rundown & Tutor", kategori: "Operasional", pic: "Acara", nominal: 0, status: "Selesai" },
+      { item: "Verifikasi Pembayaran Gelombang 2", kategori: "Peserta", pic: "Admin", nominal: 0, status: "Tertunda" }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            config: { ...defaultConfig },
+            items: defaultData.map((d) => ({ ...d }))
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          config: { ...defaultConfig, ...(parsed.config || {}) },
+          items: Array.isArray(parsed.items) ? parsed.items : defaultData.map((d) => ({ ...d }))
+        };
+      } catch {
+        return {
+          config: { ...defaultConfig },
+          items: defaultData.map((d) => ({ ...d }))
+        };
+      }
+    }
+
+    let appState = loadState();
+    let configEvent = appState.config;
+    let dataOperasional = appState.items;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ config: configEvent, items: dataOperasional }));
+      } catch {}
+    }
+
+    let activeKat = "ALL";
+    let editingIndex = null;
+    let editingPesertaField = null; // 'count' | 'target' | null
+
+    const formatRp = (n) =>
+      new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(n);
+
+    window.switchView = function (viewName, presetKat = null) {
+      document.querySelectorAll("#main-nav .nav-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.view === viewName);
+      });
+      document.getElementById("view-home").classList.toggle("active", viewName === "home");
+      document.getElementById("view-budget").classList.toggle("active", viewName === "budget");
+
+      if (presetKat) {
+        activeKat = presetKat;
+        document.querySelectorAll("#filter-pills .pill-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.kat === presetKat);
+        });
+      }
+      renderAll();
+    };
+
+    window.adjustPeserta = function (delta) {
+      configEvent.pesertaTerdaftar = Math.max(0, (Number(configEvent.pesertaTerdaftar) || 0) + delta);
+      saveState();
+      renderAll();
+    };
+
+    window.startEditPeserta = function (field) {
+      editingPesertaField = field;
+      renderAll();
+    };
+
+    window.commitPeserta = function (field, rawVal) {
+      const num = Math.max(0, Math.round(Number(String(rawVal).replace(/[^\d]/g, "")) || 0));
+      if (field === "count") {
+        configEvent.pesertaTerdaftar = num;
+      } else if (field === "target") {
+        configEvent.targetPeserta = Math.max(1, num);
+      }
+      editingPesertaField = null;
+      saveState();
+      renderAll();
+    };
+
+    function renderAll() {
+      document.getElementById("event-sub").textContent = configEvent.namaEvent;
+      document.getElementById("home-title").textContent = configEvent.namaEvent;
+      document.getElementById("home-venue").textContent = configEvent.lokasiInfo;
+      document.getElementById("home-countdown").textContent = configEvent.countdownLabel;
+
+      const totalBudget = dataOperasional.reduce((s, d) => s + (Number(d.nominal) || 0), 0);
+      const selesai = dataOperasional.filter((d) => d.status === "Selesai").length;
+      const totalItem = dataOperasional.length;
+
+      const pctPeserta = Math.min(100, Math.round((configEvent.pesertaTerdaftar / Math.max(1, configEvent.targetPeserta)) * 100));
+      const pctBudget = Math.min(100, Math.round((totalBudget / Math.max(1, configEvent.paguBudget)) * 100));
+      const pctProgress = totalItem ? Math.round((selesai / totalItem) * 100) : 0;
+
+      // Render Peserta Controls (Beranda & Budget)
+      const countControl = editingPesertaField === "count"
+        ? `<input type="number" class="mini-num-input" id="peserta-inline-input" value="${configEvent.pesertaTerdaftar}" min="0" />`
+        : `<button type="button" class="inline-edit-trigger" title="Ketuk untuk ubah jumlah peserta" onclick="startEditPeserta('count')">${configEvent.pesertaTerdaftar} Org</button>`;
+
+      const targetControl = editingPesertaField === "target"
+        ? `<input type="number" class="mini-num-input" style="font-size:0.75rem; width:64px;" id="peserta-inline-input" value="${configEvent.targetPeserta}" min="1" />`
+        : `<button type="button" class="inline-edit-trigger" title="Ketuk untuk ubah target kuota" onclick="startEditPeserta('target')">Target ${configEvent.targetPeserta} Org</button>`;
+
+      document.getElementById("home-peserta-slot").innerHTML = countControl;
+      document.getElementById("home-target-slot").innerHTML = targetControl;
+      document.getElementById("home-pct-peserta").textContent = `${pctPeserta}%`;
+      document.getElementById("home-bar-peserta").style.width = `${pctPeserta}%`;
+
+      document.getElementById("budget-peserta-slot").innerHTML =
+        `<button type="button" class="inline-edit-trigger" onclick="startEditPeserta('count')">${configEvent.pesertaTerdaftar}</button> / ` +
+        `<button type="button" class="inline-edit-trigger" onclick="startEditPeserta('target')">${configEvent.targetPeserta} Org</button>`;
+
+      if (editingPesertaField !== null) {
+        const pInp = document.getElementById("peserta-inline-input");
+        if (pInp) {
+          pInp.focus();
+          pInp.select();
+          pInp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") commitPeserta(editingPesertaField, pInp.value);
+            if (e.key === "Escape") { editingPesertaField = null; renderAll(); }
+          });
+          pInp.addEventListener("blur", () => commitPeserta(editingPesertaField, pInp.value));
+        }
+      }
+
+      // Update Beranda Budget & Progress
+      document.getElementById("home-val-budget").textContent = formatRp(totalBudget);
+      document.getElementById("home-pct-budget").textContent = `${pctBudget}%`;
+      document.getElementById("home-bar-budget").style.width = `${pctBudget}%`;
+      document.getElementById("home-cap-budget").textContent = `Pagu ${formatRp(configEvent.paguBudget)}`;
+
+      document.getElementById("home-val-progress").textContent = `${pctProgress}%`;
+      document.getElementById("home-sub-progress").textContent = `${selesai}/${totalItem} item`;
+      document.getElementById("home-bar-progress").style.width = `${pctProgress}%`;
+
+      // Beranda: Item Prioritas
+      const priorityItems = dataOperasional
+        .map((row, idx) => ({ ...row, _idx: idx }))
+        .filter((row) => row.status !== "Selesai")
+        .sort((a, b) => (a.status === "Tertunda" ? -1 : 1));
+
+      const prioEl = document.getElementById("home-priority-list");
+      if (!priorityItems.length) {
+        prioEl.innerHTML = `<div style="padding:18px 0; color:var(--green); font-size:0.84rem; font-weight:600;">Semua item operasional sudah berstatus Selesai.</div>`;
+      } else {
+        prioEl.innerHTML = priorityItems.map((row) => {
+          const chipCls = row.status === "Proses" ? "c-prog" : "c-hold";
+          return `
+            <div class="row-item">
+              <div>
+                <div class="row-title">${row.item}</div>
+                <div class="row-sub">
+                  <span class="cat-inline">${kategoriIcons[row.kategori] || ""}${row.kategori}</span>
+                  <span>· PIC: ${row.pic}</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="row-amt" style="font-size:0.82rem; font-weight:700;">${row.nominal > 0 ? formatRp(row.nominal) : "—"}</span>
+                <button type="button" class="chip ${chipCls}" onclick="cycleStatus(${row._idx})">${row.status}</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Beranda: Beban per PIC
+      const picMap = {};
+      dataOperasional.forEach((d) => {
+        const key = d.pic || "Umum";
+        if (!picMap[key]) picMap[key] = { total: 0, done: 0 };
+        picMap[key].total += 1;
+        if (d.status === "Selesai") picMap[key].done += 1;
+      });
+      document.getElementById("home-pic-list").innerHTML = Object.entries(picMap).map(([pic, stat]) => {
+        const pct = Math.round((stat.done / stat.total) * 100);
+        return `
+          <div class="meter">
+            <div class="meter-head">
+              <span>${pic}</span>
+              <span>${stat.done}/${stat.total} selesai</span>
+            </div>
+            <div class="line-track" style="margin-bottom:0; height:4px;">
+              <div class="line-fill f-navy" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Update Budget & Log Header
+      document.getElementById("val-budget").textContent = formatRp(totalBudget);
+      document.getElementById("pill-budget").textContent = `${pctBudget}% dari Pagu`;
+      document.getElementById("bar-budget").style.width = `${pctBudget}%`;
+      document.getElementById("cap-budget").textContent = formatRp(configEvent.paguBudget);
+      document.getElementById("val-progress").textContent = `${pctProgress}% (${selesai}/${totalItem})`;
+
+      // Side Breakdown
+      const kats = ["Budget", "Operasional", "Peserta"];
+      document.getElementById("side-budget").innerHTML = kats.map((k) => {
+        const sub = dataOperasional.filter((d) => d.kategori === k).reduce((a, b) => a + (Number(b.nominal) || 0), 0);
+        const pct = totalBudget > 0 ? Math.round((sub / totalBudget) * 100) : 0;
+        const cls = k === "Budget" ? "f-gold" : "f-navy";
+        return `
+          <div class="meter">
+            <div class="meter-head">
+              <span class="cat-inline">${kategoriIcons[k] || ""}${k}</span>
+              <span>${formatRp(sub)}</span>
+            </div>
+            <div class="line-track" style="margin-bottom:0; height:4px;"><div class="line-fill ${cls}" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const sts = [
+        { label: "Selesai", cls: "f-green" },
+        { label: "Proses", cls: "f-gold" },
+        { label: "Tertunda", cls: "f-red" }
+      ];
+      document.getElementById("side-status").innerHTML = sts.map((s) => {
+        const cnt = dataOperasional.filter((d) => d.status === s.label).length;
+        const pct = totalItem > 0 ? Math.round((cnt / totalItem) * 100) : 0;
+        return `
+          <div class="meter">
+            <div class="meter-head"><span>${s.label}</span><span>${cnt} item (${pct}%)</span></div>
+            <div class="line-track" style="margin-bottom:0; height:4px;"><div class="line-fill ${s.cls}" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      // Filter Log Lengkap
+      const stFilter = document.getElementById("filter-status").value;
+      const q = document.getElementById("cari-item").value.trim().toLowerCase();
+
+      const list = dataOperasional
+        .map((row, idx) => ({ ...row, _idx: idx }))
+        .filter((row) => {
+          const okK = activeKat === "ALL" || row.kategori === activeKat;
+          const okS = stFilter === "ALL" || row.status === stFilter;
+          const okQ = !q || row.item.toLowerCase().includes(q) || row.pic.toLowerCase().includes(q);
+          return okK && okS && okQ;
+        });
+
+      const feedEl = document.getElementById("feed-list");
+      if (!list.length) {
+        feedEl.innerHTML = `<div style="padding:24px 0; color:var(--muted); font-size:0.82rem;">Tidak ada data yang cocok.</div>`;
+        return;
+      }
+
+      feedEl.innerHTML = list.map((row) => {
+        const chipCls = row.status === "Selesai" ? "c-done" : row.status === "Proses" ? "c-prog" : "c-hold";
+        const isEditing = editingIndex === row._idx;
+        const amtControl = isEditing
+          ? `<input type="number" class="amt-edit-input" id="edit-amt-input" value="${Number(row.nominal) || 0}" min="0" step="50000" />`
+          : `<button type="button" class="amt-btn" title="Ketuk untuk ubah nominal" onclick="startEditNominal(${row._idx})">${row.nominal > 0 ? formatRp(row.nominal) : "—"}</button>`;
+
+        return `
+          <div class="row-item">
+            <div>
+              <div class="row-title">${row.item}</div>
+              <div class="row-sub">
+                <span class="cat-inline">${kategoriIcons[row.kategori] || ""}${row.kategori}</span>
+                <span>· ${row.pic}</span>
+              </div>
+            </div>
+            <div class="row-right">
+              ${amtControl}
+              <button type="button" class="chip ${chipCls}" onclick="cycleStatus(${row._idx})">${row.status}</button>
+              <button type="button" class="del-btn" title="Hapus item" onclick="deleteItem(${row._idx})">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (editingIndex !== null) {
+        const inp = document.getElementById("edit-amt-input");
+        if (inp) {
+          inp.focus();
+          inp.select();
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") commitNominal(editingIndex, inp.value);
+            if (e.key === "Escape") { editingIndex = null; renderAll(); }
+          });
+          inp.addEventListener("blur", () => commitNominal(editingIndex, inp.value));
+        }
+      }
+    }
+
+    window.startEditNominal = function (idx) {
+      editingIndex = idx;
+      renderAll();
+    };
+
+    window.commitNominal = function (idx, rawVal) {
+      if (idx === null || !dataOperasional[idx]) return;
+      const cleaned = Math.max(0, Math.round(Number(String(rawVal).replace(/[^\d]/g, "")) || 0));
+      dataOperasional[idx].nominal = cleaned;
+      editingIndex = null;
+      saveState();
+      renderAll();
+    };
+
+    window.deleteItem = function (idx) {
+      if (editingIndex === idx) editingIndex = null;
+      dataOperasional.splice(idx, 1);
+      saveState();
+      renderAll();
+    };
+
+    window.cycleStatus = function (i) {
+      const order = ["Tertunda", "Proses", "Selesai"];
+      dataOperasional[i].status = order[(order.indexOf(dataOperasional[i].status) + 1) % order.length];
+      saveState();
+      renderAll();
+    };
+
+    document.querySelectorAll("#main-nav .nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchView(tab.dataset.view));
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      configEvent = { ...defaultConfig };
+      dataOperasional = defaultData.map((d) => ({ ...d }));
+      editingIndex = null;
+      editingPesertaField = null;
+      saveState();
+      renderAll();
+    });
+
+    document.querySelectorAll("#filter-pills .pill-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#filter-pills .pill-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeKat = tab.dataset.kat;
+        renderAll();
+      });
+    });
+
+    const themeBtn = document.getElementById("theme-btn");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
+    });
+
+    document.getElementById("add-btn").addEventListener("click", () => {
+      document.getElementById("drawer").classList.toggle("open");
+    });
+
+    document.getElementById("quick-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nom = Math.max(0, Math.round(Number(document.getElementById("in-nom").value) || 0));
+      dataOperasional.unshift({
+        item: document.getElementById("in-item").value.trim(),
+        kategori: document.getElementById("in-kat").value,
+        pic: document.getElementById("in-pic").value.trim(),
+        nominal: nom,
+        status: document.getElementById("in-status").value
+      });
+      e.target.reset();
+      document.getElementById("drawer").classList.remove("open");
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("filter-status").addEventListener("change", renderAll);
+    document.getElementById("cari-item").addEventListener("input", renderAll);
+
+    renderAll();
+  </script>
+</body>
+</html>
