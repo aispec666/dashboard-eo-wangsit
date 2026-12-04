@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wangsit EO Command Center</title>
+  <style>
+    /* =========================================
+       1. DESIGN SYSTEM (DEFAULT: CLEAN LIGHT MODE)
+       ========================================= */
+    :root {
+      --bg-base: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-bright: #93c5fd;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-glow: rgba(37, 99, 235, 0.18);
+      --purple: #7c3aed;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    /* Opsional Dark Mode kalau tombol diklik */
+    body.dark {
+      --bg-base: #090d16;
+      --bg-card: #131c2e;
+      --bg-card-hover: #19243b;
+      --bg-subtle: #0f172a;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-bright: rgba(56, 189, 248, 0.4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.2);
+      --purple: #a855f7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(37, 99, 235, 0.07), transparent 40%),
+        radial-gradient(circle at 90% 8%, rgba(124, 58, 237, 0.06), transparent 35%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       2. TOP NAVBAR / HEADER
+       ========================================= */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .btn-ghost {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    /* =========================================
+       3. KPI CARDS + PROGRESS BARS
+       ========================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-bright);
+    }
+
+    .kpi-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .kpi-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-icon {
+      font-size: 1rem;
+      background: var(--bg-subtle);
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .fill-blue { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+    .fill-purple { background: linear-gradient(90deg, #7c3aed, #ec4899); }
+    .fill-emerald { background: linear-gradient(90deg, #059669, #34d399); }
+
+    .kpi-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       4. ANALYTICS PANELS
+       ========================================= */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-title span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 5px;
+    }
+
+    .bar-label strong { font-weight: 600; }
+    .bar-label span { color: var(--text-muted); }
+
+    /* =========================================
+       5. QUICK ADD FORM
+       ========================================= */
+    .quick-form {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      box-shadow: var(--shadow-card);
+    }
+
+    .quick-form.open { display: grid; }
+
+    /* =========================================
+       6. TABLE CARD
+       ========================================= */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .table-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .table-header h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    select, input {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--primary);
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 11px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-card-hover); }
+
+    .cat-tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .pic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .avatar-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .status-btn {
+      border: none;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .st-selesai {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .st-proses {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .st-tertunda {
+      background: rgba(244, 63, 94, 0.14);
+      color: var(--rose);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .hint-bar {
+      padding: 10px 18px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">W</div>
+        <div class="brand-text">
+          <h1 id="event-title">Bimbel Wangsit — Holiday Camp &amp; Tryout</h1>
+          <p id="event-sub">Operational Command Dashboard • Clean Light UI</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill-live"><span class="dot-pulse"></span> Live</span>
+        <button class="btn-ghost" id="theme-toggle">🌙 Dark</button>
+        <button class="btn-primary" id="toggle-form-btn">+ Tambah Item</button>
+      </div>
+    </header>
+
+    <!-- QUICK ADD FORM -->
+    <form class="quick-form" id="quick-form">
+      <input type="text" id="in-item" placeholder="Nama item / aktivitas..." required />
+      <select id="in-kat">
+        <option value="Budget">Budget</option>
+        <option value="Operasional">Operasional</option>
+        <option value="Peserta">Peserta</option>
+      </select>
+      <input type="text" id="in-pic" placeholder="PIC (misal: Marketing)" required />
+      <input type="number" id="in-nom" placeholder="Nominal Rp (0 jika tidak ada)" min="0" />
+      <select id="in-status">
+        <option value="Proses">Proses</option>
+        <option value="Selesai">Selesai</option>
+        <option value="Tertunda">Tertunda</option>
+      </select>
+      <button type="submit" class="btn-primary">Simpan Baris</button>
+    </form>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Total Peserta Terdaftar</span>
+          <span class="kpi-icon">👥</span>
+        </div>
+        <div class="kpi-value" id="kpi-peserta">0 Org</div>
+        <div class="progress-track">
+          <div class="progress-fill fill-blue" id="bar-peserta" style="width: 0%"></div>
+        </div>
+        <div class="kpi-foot">
+          <span id="kpi-peserta-pct">0% dari kuota</span>
+          <span id="kpi-peserta-target">Target: 100 Org</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Total Budget Tercatat</span>
+          <span class="kpi-icon">💳</span>
+        </div>
+        <div class="kpi-value" id="kpi-budget">Rp 0</div>
+        <div class="progress-track">
+          <div class="progress-fill fill-purple" id="bar-budget" style="width: 0%"></div>
+        </div>
+        <div class="kpi-foot">
+          <span id="kpi-budget-pct">0% dari pagu</span>
+          <span id="kpi-budget-cap">Pagu: Rp 50.000.000</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Kesiapan Operasional</span>
+          <span class="kpi-icon">⚡</span>
+        </div>
+        <div class="kpi-value" id="kpi-progress">0%</div>
+        <div class="progress-track">
+          <div class="progress-fill fill-emerald" id="bar-progress" style="width: 0%"></div>
+        </div>
+        <div class="kpi-foot">
+          <span id="kpi-progress-sub">0 dari 0 item selesai</span>
+          <span>Checklist EO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL ANALYTICS PANELS -->
+    <section class="analytics-grid">
+      <div class="panel">
+        <div class="panel-title">Alokasi Biaya per Kategori <span>Otomatis dari tabel</span></div>
+        <div id="chart-budget"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Distribusi Status Eksekusi <span>Klik status di tabel untuk ubah</span></div>
+        <div id="chart-status"></div>
+      </div>
+    </section>
+
+    <!-- DATA TABLE -->
+    <section class="table-card">
+      <div class="table-header">
+        <h2>Log Operasional &amp; Anggaran</h2>
+        <div class="filters">
+          <select id="filter-kategori">
+            <option value="ALL">Semua Kategori</option>
+            <option value="Budget">Budget</option>
+            <option value="Operasional">Operasional</option>
+            <option value="Peserta">Peserta</option>
+          </select>
+          <select id="filter-status">
+            <option value="ALL">Semua Status</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Proses">Proses</option>
+            <option value="Tertunda">Tertunda</option>
+          </select>
+          <input type="text" id="cari-item" placeholder="Cari item / PIC..." />
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Item / Aktivitas</th>
+              <th>Kategori</th>
+              <th>PIC</th>
+              <th>Nominal</th>
+              <th>Status (Klik Ubah)</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-body"></tbody>
+        </table>
+      </div>
+
+      <div class="hint-bar">
+        <span>💡 Klik badge status untuk simulasi update progres • Gunakan tombol 🌙/☀️ untuk ganti tema.</span>
+        <span>Wangsit EO Dashboard</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =========================================
+       DATA KONFIGURASI (UBAH ANGKA & ITEM DI SINI)
+       ========================================= */
+    const configEvent = {
+      namaEvent: "Bimbel Wangsit — Holiday Camp & Tryout",
+      pesertaTerdaftar: 26,
+      targetPeserta: 100,
+      paguBudget: 50000000
+    };
+
+    const dataOperasional = [
+      { item: "DP Venue & Ruang Kelas", kategori: "Budget", pic: "Keuangan", nominal: 25000000, status: "Selesai" },
+      { item: "Paid Promote Akun Edukasi", kategori: "Budget", pic: "Marketing", nominal: 5500000, status: "Proses" },
+      { item: "Cetak Modul & Name Tag", kategori: "Operasional", pic: "Logistik", nominal: 10300000, status: "Proses" },
+      { item: "Konfirmasi Rundown & Tutor", kategori: "Operasional", pic: "Acara", nominal: 0, status: "Selesai" },
+      { item: "Verifikasi Pembayaran Gelombang 2", kategori: "Peserta", pic: "Admin", nominal: 0, status: "Tertunda" }
+    ];
+
+    /* =========================================
+       ENGINE RENDER (JANGAN DIUBAH KECUALI PAHAM)
+       ========================================= */
+    const formatRp = (n) =>
+      new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(n);
+
+    function renderAll() {
+      document.getElementById("event-title").textContent = configEvent.namaEvent;
+
+      const totalBudget = dataOperasional.reduce((sum, d) => sum + (Number(d.nominal) || 0), 0);
+      const selesai = dataOperasional.filter((d) => d.status === "Selesai").length;
+      const totalItem = dataOperasional.length;
+
+      const pctPeserta = Math.min(100, Math.round((configEvent.pesertaTerdaftar / configEvent.targetPeserta) * 100));
+      const pctBudget = Math.min(100, Math.round((totalBudget / configEvent.paguBudget) * 100));
+      const pctProgress = totalItem ? Math.round((selesai / totalItem) * 100) : 0;
+
+      document.getElementById("kpi-peserta").textContent = `${configEvent.pesertaTerdaftar} Org`;
+      document.getElementById("bar-peserta").style.width = `${pctPeserta}%`;
+      document.getElementById("kpi-peserta-pct").textContent = `${pctPeserta}% dari kuota`;
+      document.getElementById("kpi-peserta-target").textContent = `Target: ${configEvent.targetPeserta} Org`;
+
+      document.getElementById("kpi-budget").textContent = formatRp(totalBudget);
+      document.getElementById("bar-budget").style.width = `${pctBudget}%`;
+      document.getElementById("kpi-budget-pct").textContent = `${pctBudget}% dari pagu`;
+      document.getElementById("kpi-budget-cap").textContent = `Pagu: ${formatRp(configEvent.paguBudget)}`;
+
+      document.getElementById("kpi-progress").textContent = `${pctProgress}%`;
+      document.getElementById("bar-progress").style.width = `${pctProgress}%`;
+      document.getElementById("kpi-progress-sub").textContent = `${selesai} dari ${totalItem} item selesai`;
+
+      const kategoriList = ["Budget", "Operasional", "Peserta"];
+      document.getElementById("chart-budget").innerHTML = kategoriList.map((kat) => {
+        const subTotal = dataOperasional
+          .filter((d) => d.kategori === kat)
+          .reduce((s, d) => s + (Number(d.nominal) || 0), 0);
+        const share = totalBudget > 0 ? Math.round((subTotal / totalBudget) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <strong>${kat}</strong>
+              <span>${formatRp(subTotal)} (${share}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill fill-purple" style="width: ${share}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const statusList = [
+        { label: "Selesai", cls: "fill-emerald" },
+        { label: "Proses", cls: "fill-blue" },
+        { label: "Tertunda", cls: "fill-purple" }
+      ];
+      document.getElementById("chart-status").innerHTML = statusList.map((st) => {
+        const count = dataOperasional.filter((d) => d.status === st.label).length;
+        const share = totalItem > 0 ? Math.round((count / totalItem) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <strong>${st.label}</strong>
+              <span>${count} item (${share}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill ${st.cls}" style="width: ${share}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const katFilter = document.getElementById("filter-kategori").value;
+      const stFilter = document.getElementById("filter-status").value;
+      const query = document.getElementById("cari-item").value.trim().toLowerCase();
+
+      const filtered = dataOperasional
+        .map((row, idx) => ({ ...row, _idx: idx }))
+        .filter((row) => {
+          const okKat = katFilter === "ALL" || row.kategori === katFilter;
+          const okSt = stFilter === "ALL" || row.status === stFilter;
+          const okQ = !query || row.item.toLowerCase().includes(query) || row.pic.toLowerCase().includes(query);
+          return okKat && okSt && okQ;
+        });
+
+      const tbody = document.getElementById("tabel-body");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:24px;">Tidak ada item yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((row) => {
+        const stClass = row.status === "Selesai" ? "st-selesai" : row.status === "Proses" ? "st-proses" : "st-tertunda";
+        const inisial = (row.pic || "?").charAt(0).toUpperCase();
+        return `
+          <tr>
+            <td style="font-weight:600;">${row.item}</td>
+            <td><span class="cat-tag">${row.kategori}</span></td>
+            <td>
+              <span class="pic-pill">
+                <span class="avatar-dot">${inisial}</span>
+                ${row.pic}
+              </span>
+            </td>
+            <td>${row.nominal > 0 ? formatRp(row.nominal) : "-"}</td>
+            <td>
+              <button class="status-btn ${stClass}" onclick="cycleStatus(${row._idx})">
+                ● ${row.status}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.cycleStatus = function (index) {
+      const order = ["Tertunda", "Proses", "Selesai"];
+      const current = dataOperasional[index].status;
+      const next = order[(order.indexOf(current) + 1) % order.length];
+      dataOperasional[index].status = next;
+      renderAll();
+    };
+
+    // Theme Switcher
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "☀️ Light" : "🌙 Dark";
+    });
+
+    document.getElementById("toggle-form-btn").addEventListener("click", () => {
+      document.getElementById("quick-form").classList.toggle("open");
+    });
+
+    document.getElementById("quick-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      dataOperasional.unshift({
+        item: document.getElementById("in-item").value.trim(),
+        kategori: document.getElementById("in-kat").value,
+        pic: document.getElementById("in-pic").value.trim(),
+        nominal: Number(document.getElementById("in-nom").value) || 0,
+        status: document.getElementById("in-status").value
+      });
+      e.target.reset();
+      document.getElementById("quick-form").classList.remove("open");
+      renderAll();
+    });
+
+    document.getElementById("filter-kategori").addEventListener("change", renderAll);
+    document.getElementById("filter-status").addEventListener("change", renderAll);
+    document.getElementById("cari-item").addEventListener("input", renderAll);
+
+    renderAll();
+  </script>
+</body>
+</html>
