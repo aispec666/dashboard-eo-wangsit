@@ -2,7 +2,7 @@
   "name": "Bimbel Wangsit — Om Jero",
   "short_name": "Bimbel Wangsit",
   "description": "Bimbel rutin mingguan (Dehoek Jakarta & online), karantina intensif, dan tryout SNBT bersama Om Jero.",
-  "start_url": "./prototipe-web-bw.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
