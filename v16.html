@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EO Bimbel Wangsit — Om Jero</title>
+  <style>
+    /* =========================================
+       1. TOKENS (PORTAL BIMBEL SOFT SKY & NAVY-GOLD)
+       ========================================= */
+    :root {
+      --bg: #eef7fb;
+      --surface: #ffffff;
+      --surface-soft: #f4f8fb;
+      --line: #e2ecf2;
+      --text: #0f172a;
+      --muted: #64748b;
+
+      --navy: #0e2454;
+      --navy-deep: #09183a;
+      --navy-soft: #1d3b7a;
+      --gold: #f5b800;
+      --gold-pill: #fef3c7;
+      --red: #dc2626;
+      --red-pill: #fee2e2;
+      --green: #059669;
+      --green-pill: #d1fae5;
+      --amber: #d97706;
+      --amber-pill: #fef3c7;
+      --card-shadow: 0 4px 16px rgba(14, 36, 84, 0.05);
+    }
+
+    body.dark {
+      --bg: #0b111e;
+      --surface: #131b2e;
+      --surface-soft: #1a243b;
+      --line: #24304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+
+      --navy: #38bdf8;
+      --navy-deep: #091326;
+      --navy-soft: #60a5fa;
+      --gold: #facc15;
+      --gold-pill: rgba(250, 204, 21, 0.16);
+      --red: #f87171;
+      --red-pill: rgba(248, 113, 113, 0.16);
+      --green: #34d399;
+      --green-pill: rgba(52, 211, 153, 0.16);
+      --amber: #fbbf24;
+      --amber-pill: rgba(251, 191, 36, 0.16);
+      --card-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .cat-ico {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+
+    .cat-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .txt-green { color: var(--green) !important; }
+    .txt-red { color: var(--red) !important; }
+
+    /* =========================================
+       2. TOP NAVBAR PORTAL (WHITE BAR + MENU IKON)
+       ========================================= */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      margin-bottom: 22px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 11px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .logo-img-wrap {
+      width: 48px;
+      height: 34px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .logo-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .brand-title .red { color: var(--red); }
+    .brand-sub { font-size: 0.7rem; color: var(--muted); }
+
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pnav-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pnav-btn:hover {
+      background: var(--surface-soft);
+      color: var(--navy);
+    }
+
+    .pnav-btn.active {
+      color: var(--navy);
+      background: var(--surface-soft);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--green-pill);
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 7px 13px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0f172a;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* =========================================
+       3. FEATURED HERO SLIDER (ALA PORTAL BIMBEL)
+       ========================================= */
+    .featured-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .featured-card { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    .banner-graphic {
+      background: linear-gradient(135deg, #0d214f 0%, #173475 100%);
+      border-radius: 10px;
+      padding: 20px 22px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .banner-top-grid {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      align-items: center;
+      z-index: 1;
+    }
+
+    @media (max-width: 520px) {
+      .banner-top-grid { grid-template-columns: 1fr; }
+    }
+
+    .banner-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .banner-heading span { color: var(--gold); }
+
+    .banner-list {
+      list-style: none;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .banner-bottom-strip {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .banner-brand-note {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+    }
+
+    .banner-brand-note strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .banner-gold-pill {
+      background: var(--gold);
+      color: #09183a;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+
+    .featured-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 12px 16px;
+      position: relative;
+      min-height: 210px;
+    }
+
+    .accent-dash {
+      width: 28px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .featured-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .featured-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .featured-excerpt {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: 360px;
+      margin-bottom: 16px;
+    }
+
+    .slider-arrows {
+      display: flex;
+      gap: 8px;
+      align-self: flex-end;
+    }
+
+    @media (max-width: 820px) {
+      .slider-arrows { align-self: center; }
+    }
+
+    .arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .arrow-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* =========================================
+       4. PORTAL SPLIT: 3x3 GRID + SIDEBAR KANAN
+       ========================================= */
+    .portal-split {
+      display: grid;
+      grid-template-columns: minmax(0, 2.05fr) minmax(270px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .portal-split { grid-template-columns: 1fr; }
+    }
+
+    /* 3x3 Menu Grid */
+    .menu-grid-3x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .menu-grid-3x3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .menu-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 12px 15px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy-soft);
+    }
+
+    .tile-icon-box {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .tile-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .tile-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Section Header Bar (Ala > BACA SELENGKAPNYA) */
+    .sec-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-bar-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    /* Artikel / Profil Cards 2 Kolom di Bawah Grid */
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .article-grid { grid-template-columns: 1fr; }
+    }
+
+    .art-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-thumb {
+      background: linear-gradient(135deg, #0e2454 0%, #1d3b7a 100%);
+      padding: 16px;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .art-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #09183a;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .art-thumb-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .art-body {
+      padding: 14px 16px;
+      flex: 1;
+    }
+
+    .art-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .art-date {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .art-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Tutor List Card */
+    .tutor-card-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 18px;
+    }
+
+    .tutor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tutor-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .tutor-item:first-child { padding-top: 0; }
+
+    .tutor-av {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .tutor-av.red { background: var(--red); }
+
+    .load-more-bar {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+    }
+
+    .load-more-bar:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    /* Sidebar Widgets */
+    .side-widget {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 18px;
+    }
+
+    .widget-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .pop-mini-banner {
+      background: linear-gradient(135deg, #0e2454 0%, #1d3b7a 100%);
+      border-radius: 8px;
+      padding: 14px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .pop-mini-banner strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .pop-mini-banner span {
+      font-size: 0.74rem;
+      color: #e2e8f0;
+    }
+
+    .pop-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .pop-badge-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .soc-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .soc-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .label-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lbl-chip {
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* To Top Floating Button */
+    .to-top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #0e2454;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 35;
+    }
+
+    /* =========================================
+       5. BUDGET & LOG VIEW + DONUT CHART (V15)
+       ========================================= */
+    .drawer {
+      display: none;
+      background: var(--surface);
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .drawer.open { display: block; }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    input, select {
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 10px;
+      outline: none;
+    }
+
+    .budget-card-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 20px;
+    }
+
+    .budget-top-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .budget-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .budget-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--gold-pill);
+      color: #0f172a;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.dark .budget-pill { color: var(--gold); }
+
+    .budget-visual-grid {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .budget-visual-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+
+    .donut-box {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      margin: 0 auto;
+    }
+
+    .donut-svg {
+      width: 152px;
+      height: 152px;
+      transform: rotate(-90deg);
+    }
+
+    .donut-ring-bg {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 15;
+    }
+
+    .donut-ring-seg {
+      fill: none;
+      stroke-width: 15;
+      transition: stroke-dasharray 0.45s ease, stroke-dashoffset 0.45s ease, stroke 0.3s ease;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-pct {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .donut-cap {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .budget-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .budget-trio { grid-template-columns: 1fr; gap: 12px; }
+    }
+
+    .bt-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .bt-val {
+      font-size: 1.44rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy);
+    }
+
+    .bt-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .line-track {
+      height: 6px;
+      width: 100%;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .line-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .f-gold { background: var(--gold); }
+    .f-navy { background: var(--navy-soft); }
+    .f-green { background: var(--green); }
+    .f-red { background: var(--red); }
+
+    .inline-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      align-items: center;
+    }
+
+    .inline-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .inline-stat span { color: var(--muted); }
+    .inline-stat strong { font-weight: 700; }
+
+    .step-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .inline-edit-trigger {
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      background: transparent;
+      border: 1px dashed transparent;
+      border-radius: 6px;
+      padding: 0 4px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-edit-trigger:hover {
+      border-color: var(--line);
+      background: var(--surface-soft);
+    }
+
+    .mini-num-input {
+      width: 86px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .pill-tab {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-tab.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    body.dark .pill-tab.active { color: #0b0f17; }
+
+    .main-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(250px, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .main-split { grid-template-columns: 1fr; }
+    }
+
+    .log-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .list-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .list-toolbar input {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .row-item:last-child { border-bottom: none; }
+
+    .row-title { font-size: 0.86rem; font-weight: 600; }
+    .row-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .amt-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: transparent;
+      color: var(--text);
+      border: 1px dashed transparent;
+      border-radius: 6px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .amt-btn:hover {
+      border-color: var(--line);
+      background: var(--surface-soft);
+    }
+
+    .amt-edit-input {
+      width: 125px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .chip {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .del-btn:hover {
+      color: var(--red);
+      background: var(--red-pill);
+    }
+
+    .c-done { background: var(--green-pill); color: var(--green); }
+    .c-prog { background: var(--amber-pill); color: var(--amber); }
+    .c-hold { background: var(--red-pill); color: var(--red); }
+
+    .meter { margin-bottom: 11px; }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- TOPBAR PORTAL -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home-link" role="button" tabindex="0" title="Kembali ke Beranda">
+        <div class="logo-img-wrap">
+          <img src="logo-wangsit.jpg" alt="Wangsit" onerror="this.style.display='none';" />
+        </div>
+        <div>
+          <div class="brand-title">WANGSIT <span class="red">OM JERO</span></div>
+          <div class="brand-sub" id="event-sub">EO Bimbel Wangsit</div>
+        </div>
+      </div>
+
+      <nav class="portal-nav" id="main-nav">
+        <button type="button" class="pnav-btn active" data-view="home">
+          <svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Beranda
+        </button>
+        <button type="button" class="pnav-btn" onclick="jumpToSection('sec-sejarah')">
+          <svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Sejarah &amp; Program
+        </button>
+        <button type="button" class="pnav-btn" onclick="jumpToSection('sec-tutor')">
+          <svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Tutor &amp; Mentor
+        </button>
+        <button type="button" class="pnav-btn" data-view="budget">
+          <svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          Budget &amp; Log
+        </button>
+      </nav>
+
+      <div class="actions">
+        <span class="live-badge" id="live-status" title="Sinkronisasi Real-Time Aktif">
+          <span class="live-dot"></span>
+          <span id="live-text">Live</span>
+        </span>
+        <button type="button" class="btn" id="theme-btn">Dark</button>
+        <button type="button" class="btn btn-gold" id="add-btn">+ Tambah Item</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- DRAWER TAMBAH ITEM -->
+    <div class="drawer" id="drawer">
+      <form class="drawer-grid" id="quick-form">
+        <input type="text" id="in-item" placeholder="Nama aktivitas / item..." required />
+        <select id="in-kat">
+          <option value="Budget">Budget</option>
+          <option value="Operasional">Operasional</option>
+          <option value="Peserta">Peserta</option>
+        </select>
+        <input type="text" id="in-pic" placeholder="PIC" required />
+        <input type="number" id="in-nom" placeholder="Nominal Rp" min="0" />
+        <select id="in-status">
+          <option value="Proses">Proses</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Tertunda">Tertunda</option>
+        </select>
+        <button type="submit" class="btn btn-gold">Simpan</button>
+      </form>
+    </div>
+
+    <!-- =========================================
+         VIEW 1: BERANDA PORTAL EO BIMBEL WANGSIT
+         ========================================= -->
+    <main id="view-home" class="view-section active">
+      <!-- FEATURED HERO SLIDER -->
+      <section class="featured-card">
+        <div class="banner-graphic">
+          <div class="banner-top-grid">
+            <!-- Ilustrasi SVG Grafik & Pie Ala Referensi -->
+            <svg viewBox="0 0 120 105" width="118" height="104" aria-hidden="true">
+              <rect x="6" y="8" width="64" height="58" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+              <rect x="16" y="38" width="10" height="20" rx="2" fill="#f5b800"/>
+              <rect x="32" y="28" width="10" height="30" rx="2" fill="#fde047"/>
+              <rect x="48" y="18" width="10" height="40" rx="2" fill="#ffffff"/>
+              <circle cx="88" cy="70" r="24" fill="#3b82f6"/>
+              <path d="M88 70 L88 46 A24 24 0 0 1 112 70 Z" fill="#f5b800"/>
+              <circle cx="88" cy="70" r="10" fill="#0d214f"/>
+            </svg>
+            <div>
+              <div class="banner-heading" id="slide-banner-head">KEUNGGULAN <span>@WANGSIT.EO</span></div>
+              <ol class="banner-list" id="slide-banner-list"></ol>
+            </div>
+          </div>
+          <div class="banner-bottom-strip">
+            <div class="banner-brand-note">
+              karantina intensif &amp; tryout snbt
+              <strong>EO Bimbel Wangsit</strong>
+            </div>
+            <div class="banner-gold-pill" id="slide-banner-tag">BERSAMA OM JERO</div>
+          </div>
+        </div>
+
+        <div class="featured-info">
+          <div class="accent-dash"></div>
+          <h1 class="featured-title" id="slide-title">Keunggulan Belajar di EO Bimbel Wangsit</h1>
+          <div class="featured-meta" id="slide-meta">EO Bimbel Wangsit · Om Jero</div>
+          <p class="featured-excerpt" id="slide-desc">Divisi pelaksana program karantina intensif (Supercamp &amp; Holiday Camp) serta tryout SNBT terkurasi bersama Om Jero.</p>
+          <div class="slider-arrows">
+            <button type="button" class="arrow-btn" title="Sebelumnya" onclick="moveSlide(-1)">&lt;</button>
+            <button type="button" class="arrow-btn" title="Berikutnya" onclick="moveSlide(1)">&gt;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTAL 2-COLUMN SPLIT: 3x3 MENU + ARTIKEL + SIDEBAR -->
+      <div class="portal-split">
+        <div>
+          <!-- 3x3 ICON MENU GRID -->
+          <div class="menu-grid-3x3">
+            <div class="menu-tile" onclick="jumpToSection('sec-sejarah')">
+              <div class="tile-icon-box">
+                <svg viewBox="0 0 48 48" width="46" height="46"><rect x="10" y="12" width="28" height="26" rx="5" fill="#2563eb"/><rect x="16" y="8" width="16" height="8" rx="3" fill="#f5b800"/><circle cx="24" cy="25" r="5" fill="#ffffff"/></svg>
+              </div>
+              <div class="tile-label">Pilih Paket</div>
+              <div class="tile-sub">Holiday &amp; Supercamp</div>
+            </div>
+
+            <div class="menu-tile" onclick="jumpToSection('sec-sejarah')">
+              <div class="tile-icon-box">
+                <svg viewBox="0 0 48 48" width="46" height="46"><rect x="8" y="10" width="32" height="30" rx="6" fill="#1e3a8a"/><rect x="8" y="10" width="32" height="9" rx="4" fill="#f5b800"/><circle cx="35" cy="35" r="8" fill="#10b981"/></svg>
+              </div>
+              <div class="tile-label">Jadwal Camp</div>
+              <div class="tile-sub">Intensif 3H2M</div>
+            </div>
+
+            <div class="menu-tile" onclick="jumpToSection('sec-tutor')">
+              <div class="tile-icon-box">
+                <svg viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="17" r="8" fill="#f59e0b"/><path d="M10 40c0-8 6-13 14-13s14 5 14 13" fill="#1e3a8a"/><path d="M16 14h16v4H16z" fill="#dc2626"/></svg>
+              </div>
+              <div class="tile-label">Pilih Tutor</div>
+              <div class="tile-sub">Om Jero &amp; Tim</div>
+            </div>
+
+            <div class="menu-tile" onclick="jumpToSection('sec-sejarah')">
+              <div class="tile-icon-box">
+                <svg viewBox="0 0 48 48" width="46" height="46"><rect x="12" y="8" width="24" height="32" rx="4" fill="#0e2454"/><rect x="16" y="14" width="16" height="4" rx="2" fill="#f5b800"/><rect x="16" y="22" width="12" height="3" rx="1.5" fill="#93c5fd"/></svg>
+              </div>
+              <div class="tile-label">Modul Wangsit</div>
+              <div class="tile-sub">Bedah Pola SNBT</div>
+            </div>
+
+            <div class="menu-tile" onclick="jumpToSection('sec-sejarah')">
+              <div class="tile-icon-box">
+                <svg viewBox="0 0 48 48" width="46" height="46"><rect x="8" y="11" width="32" height="22" rx="4" fill="#2563eb"/><rect x="12" y="15" width="24" height="14" rx="2" fill="#dbeafe"/><rect x="6" y="34" width="36" height="4" rx="2" fill="#0e2454"/></svg>
+              </div>
+              <div class="tile-label">Tryout CBT</div>
+              <div class="tile-sub">Evaluasi Harian</div>
+            </div>
+
+            <div class="menu-tile" onclick="jumpToSection('sec-sejarah')">
+              <div class="tile-icon-box">
+                <svg viewBox="0 0 48 48" width="46" height="46"><rect x="8" y="10" width="24" height="18" rx="6" fill="#3b82f6"/><rect x="18" y="22" width="22" height="16" rx="6" fill="#f5b800"/><circle cx="16" cy="19" r="2" fill="#fff"/><circle cx="22" cy="19" r="2" fill="#fff"/></svg>
+              </div>
+              <div class="tile-label">Komunitas</div>
+              <div class="tile-sub">Klinik Tanya Jawab</div>
+            </div>
+
+            <div class="menu-tile" onclick="jumpToSection('sec-sejarah')">
+              <div class="tile-icon-box">
+                <svg viewBox="0 0 48 48" width="46" height="46"><path d="M24 8L8 21h5v17h22V21h5L24 8z" fill="#dc2626"/><rect x="20" y="26" width="8" height="12" fill="#f5b800"/></svg>
+              </div>
+              <div class="tile-label">Karantina Hotel</div>
+              <div class="tile-sub">Fokus Full Board</div>
+            </div>
+
+            <div class="menu-tile" onclick="switchView('budget')">
+              <div class="tile-icon-box">
+                <svg viewBox="0 0 48 48" width="46" height="46"><circle cx="24" cy="24" r="16" fill="#1e3a8a"/><path d="M24 24V8a16 16 0 0 1 16 16H24z" fill="#f5b800"/><circle cx="24" cy="24" r="7" fill="#ffffff"/></svg>
+              </div>
+              <div class="tile-label">Budget &amp; Log</div>
+              <div class="tile-sub">Live Track &amp; Kas</div>
+            </div>
+
+            <div class="menu-tile" onclick="switchView('budget')">
+              <div class="tile-icon-box">
+                <svg viewBox="0 0 48 48" width="46" height="46"><rect x="10" y="12" width="28" height="24" rx="5" fill="#1d4ed8"/><circle cx="31" cy="24" r="4" fill="#f5b800"/><circle cx="18" cy="10" r="5" fill="#fbbf24"/></svg>
+              </div>
+              <div class="tile-label">Info Fee &amp; Kuota</div>
+              <div class="tile-sub" id="tile-kuota-sub">26/100 Peserta</div>
+            </div>
+          </div>
+
+          <!-- BACA SELENGKAPNYA (SEJARAH & KEUNGGULAN) -->
+          <div class="sec-bar" id="sec-sejarah">
+            <span class="sec-bar-title">&gt; Profil, Sejarah &amp; Keunggulan</span>
+            <span style="font-size:0.74rem; color:var(--muted);">EO Bimbel Wangsit</span>
+          </div>
+
+          <div class="article-grid">
+            <article class="art-card">
+              <div class="art-thumb">
+                <span class="art-badge">Sejarah Wangsit</span>
+                <div class="art-thumb-title">Dari Buku Bedah Soal Om Jero ke Karantina Intensif</div>
+              </div>
+              <div class="art-body">
+                <h2 class="art-title">Rekam Jejak EO Bimbel Wangsit</h2>
+                <div class="art-date">EO Bimbel Wangsit · Program Offline &amp; Karantina</div>
+                <p class="art-text">
+                  Berangkat dari metode buku Wangsit karya Om Jero yang dikenal tajam membedah pola soal SNBT, EO Bimbel Wangsit hadir menyelenggarakan <strong>Supercamp</strong> dan <strong>Holiday Camp</strong> menginap agar siswa mendapat pendampingan tatap muka yang disiplin, terukur, dan bebas distraksi.
+                </p>
+              </div>
+            </article>
+
+            <article class="art-card">
+              <div class="art-thumb" style="background:linear-gradient(135deg, #132c63 0%, #0e2454 100%);">
+                <span class="art-badge">Keunggulan Utama</span>
+                <div class="art-thumb-title">Kurikulum Terkurasi, Tryout Harian &amp; Klinik Prodi</div>
+              </div>
+              <div class="art-body">
+                <h2 class="art-title">Kenapa Memilih Karantina Wangsit?</h2>
+                <div class="art-date">Fokus Penalaran · Efisiensi Waktu Pengerjaan</div>
+                <p class="art-text">
+                  Tanpa hafalan rumus bertele-tele: setiap peserta dilatih menguasai logika soal terbaru SNBT, mengikuti simulasi tryout harian dengan evaluasi skor per subtes, serta sesi klinik tanya jawab kelompok kecil hingga tuntas.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- JAJARAN TUTOR -->
+          <div class="sec-bar" id="sec-tutor">
+            <span class="sec-bar-title">&gt; Jajaran Tutor &amp; Tim Akademik</span>
+            <span style="font-size:0.74rem; color:var(--muted);">Pengajar Inti</span>
+          </div>
+
+          <div class="tutor-card-wrap">
+            <div class="tutor-item">
+              <div class="tutor-av red">OJ</div>
+              <div>
+                <div style="font-size:0.9rem; font-weight:800;">Om Jero <span style="font-size:0.68rem; background:var(--gold-pill); color:#0f172a; padding:1px 7px; border-radius:999px; margin-left:4px;">Lead Tutor &amp; Penulis</span></div>
+                <div style="font-size:0.75rem; font-weight:600; color:var(--navy-soft);">Spesialis Strategi SNBT &amp; Penalaran Matematika</div>
+                <p style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Penyusun materi Wangsit dan pengajar utama yang membimbing strategi penyelesaian soal secara cepat dan sistematis.</p>
+              </div>
+            </div>
+
+            <div class="tutor-item">
+              <div class="tutor-av">PK</div>
+              <div>
+                <div style="font-size:0.9rem; font-weight:800;">Tim Tutor Kuantitatif &amp; Penalaran Umum</div>
+                <div style="font-size:0.75rem; font-weight:600; color:var(--navy-soft);">Subtes PU, PK &amp; Penalaran Matematika</div>
+                <p style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Fokus penguasaan aljabar, statistika, dan logika analitik dalam batas waktu ujian ketat.</p>
+              </div>
+            </div>
+
+            <div class="tutor-item">
+              <div class="tutor-av">LB</div>
+              <div>
+                <div style="font-size:0.9rem; font-weight:800;">Tim Tutor Literasi &amp; Bacaan</div>
+                <div style="font-size:0.75rem; font-weight:600; color:var(--navy-soft);">Subtes PPU, PBM, Literasi Bahasa Indonesia &amp; Inggris</div>
+                <p style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Melatih teknik membaca kritis, pemetaan wacana panjang, dan eliminasi opsi pengecoh.</p>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="load-more-bar" onclick="switchView('budget')">
+            Buka Dashboard Budget, Peserta &amp; Live Log →
+          </button>
+        </div>
+
+        <!-- SIDEBAR KANAN (ALA POPULAR POSTS + SOCIAL PLUGIN + LABELS) -->
+        <aside>
+          <div class="side-widget">
+            <div class="widget-title">&gt; Info Program Berjalan</div>
+            <div class="pop-mini-banner" onclick="switchView('budget')">
+              <strong>HOLIDAY CAMP &amp; TRYOUT</strong>
+              <span id="side-program-stat">26/100 Peserta · Fee Rp 3.000.000</span>
+            </div>
+            <div style="font-size:0.84rem; font-weight:700; margin-bottom:2px;">Persiapan Intensif SNBT 3H2M</div>
+            <div style="font-size:0.72rem; color:var(--muted);">Jakarta · Full Karantina &amp; Tryout</div>
+
+            <div class="pop-row" onclick="switchView('budget')">
+              <div class="pop-badge-box">LIVE</div>
+              <div>
+                <div style="font-size:0.8rem; font-weight:700;">Pantau Serapan &amp; Sisa Kas</div>
+                <div style="font-size:0.71rem; color:var(--muted);">Klik untuk cek diagram &amp; log</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-widget">
+            <div class="widget-title">&gt; Kanal Resmi</div>
+            <div class="social-grid">
+              <a href="#top" class="soc-btn" onclick="switchView('budget'); return false;">
+                <span class="soc-dot" style="background:#e1306c;">IG</span>
+                <span>instagram</span>
+              </a>
+              <a href="#top" class="soc-btn" onclick="switchView('budget'); return false;">
+                <span class="soc-dot" style="background:#25d366;">WA</span>
+                <span>whatsapp</span>
+              </a>
+              <a href="#top" class="soc-btn" onclick="switchView('budget'); return false;">
+                <span class="soc-dot" style="background:#1877f2;">FB</span>
+                <span>facebook</span>
+              </a>
+              <a href="#top" class="soc-btn" onclick="switchView('budget'); return false;">
+                <span class="soc-dot" style="background:#ff0000;">YT</span>
+                <span>youtube</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="side-widget">
+            <div class="widget-title">&gt; Labels</div>
+            <div class="label-chips">
+              <span class="lbl-chip" onclick="jumpToSection('sec-sejarah')">Holiday Camp</span>
+              <span class="lbl-chip" onclick="jumpToSection('sec-sejarah')">Supercamp</span>
+              <span class="lbl-chip" onclick="jumpToSection('sec-tutor')">Om Jero</span>
+              <span class="lbl-chip" onclick="jumpToSection('sec-tutor')">Tutor SNBT</span>
+              <span class="lbl-chip" onclick="switchView('budget')">Budget EO</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- =========================================
+         VIEW 2: BUDGET & LOG + DIAGRAM LINGKARAN
+         ========================================= -->
+    <section id="view-budget" class="view-section">
+      <div class="budget-card-panel">
+        <div class="budget-top-line">
+          <span class="budget-label">Ringkasan Arus Budget Event (Real-Time)</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="budget-pill" id="pill-budget">0% Terserap</span>
+            <button type="button" class="btn" id="reset-btn" style="padding:4px 10px; font-size:0.72rem;">Reset</button>
+          </div>
+        </div>
+
+        <div class="budget-visual-grid">
+          <div class="donut-box" title="Proporsi Serapan Biaya vs Sisa Budget">
+            <svg class="donut-svg" viewBox="0 0 120 120">
+              <circle class="donut-ring-bg" cx="60" cy="60" r="46" />
+              <circle id="donut-sisa" class="donut-ring-seg" cx="60" cy="60" r="46" stroke="var(--green)" stroke-dasharray="0 289.03" stroke-dashoffset="0" />
+              <circle id="donut-serapan" class="donut-ring-seg" cx="60" cy="60" r="46" stroke="var(--gold)" stroke-dasharray="0 289.03" stroke-dashoffset="0" />
+            </svg>
+            <div class="donut-center">
+              <div class="donut-pct" id="donut-pct">0%</div>
+              <div class="donut-cap" id="donut-cap">Terserap</div>
+            </div>
+          </div>
+
+          <div class="budget-trio">
+            <div>
+              <div class="bt-label"><span class="legend-dot" style="background:var(--navy);"></span>Total Ketersediaan</div>
+              <div class="bt-val" id="val-avail">Rp 0</div>
+              <div class="bt-sub" id="sub-avail">26 peserta × Rp 3.000.000</div>
+            </div>
+            <div>
+              <div class="bt-label"><span class="legend-dot" id="dot-serapan" style="background:var(--gold);"></span>Serapan Budget</div>
+              <div class="bt-val" style="color:var(--text);" id="val-budget">Rp 0</div>
+              <div class="bt-sub">Total pengeluaran tercatat</div>
+            </div>
+            <div>
+              <div class="bt-label" id="lbl-sisa-title"><span class="legend-dot" id="dot-sisa" style="background:var(--green);"></span>Sisa Budget</div>
+              <div class="bt-val txt-green" id="val-sisa">Rp 0</div>
+              <div class="bt-sub" id="sub-sisa">Ketersediaan − Serapan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="line-track">
+          <div class="line-fill f-gold" id="bar-budget" style="width:0%"></div>
+        </div>
+
+        <div class="inline-stats">
+          <div class="inline-stat">
+            <span>Peserta:</span>
+            <strong id="budget-peserta-slot"></strong>
+            <button type="button" class="step-btn" onclick="adjustPeserta(-1)">−</button>
+            <button type="button" class="step-btn" onclick="adjustPeserta(1)">+</button>
+          </div>
+          <div class="inline-stat">
+            <span>Fee/Peserta:</span>
+            <strong id="budget-fee-slot"></strong>
+          </div>
+          <div class="inline-stat"><span>Checklist:</span><strong id="val-progress">0%</strong></div>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="filter-pills">
+        <button type="button" class="pill-tab active" data-kat="ALL">Semua</button>
+        <button type="button" class="pill-tab" data-kat="Budget"><span id="pill-ico-budget"></span>Budget</button>
+        <button type="button" class="pill-tab" data-kat="Operasional"><span id="pill-ico-ops"></span>Operasional</button>
+        <button type="button" class="pill-tab" data-kat="Peserta"><span id="pill-ico-peserta"></span>Peserta</button>
+      </div>
+
+      <div class="main-split">
+        <div class="log-box">
+          <div class="list-toolbar">
+            <input type="text" id="cari-item" placeholder="Cari item atau PIC..." />
+            <select id="filter-status">
+              <option value="ALL">Semua Status</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Proses">Proses</option>
+              <option value="Tertunda">Tertunda</option>
+            </select>
+          </div>
+          <div id="feed-list"></div>
+        </div>
+
+        <aside>
+          <div class="side-widget">
+            <div class="widget-title">Rincian Serapan per Kategori</div>
+            <div id="side-budget"></div>
+          </div>
+          <div class="side-widget">
+            <div class="widget-title">Status Item (Klik status buat ganti)</div>
+            <div id="side-status"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <button type="button" class="to-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">To Top ^</button>
+
+  <script>
+    /* =========================================
+       OPSIONAL: LIVE MULTI-DEVICE VIA FIREBASE
+       Tempel URL Firebase Realtime Database (.json) di bawah jika ingin sinkron HP <-> Tablet tim secara live.
+       ========================================= */
+    const FIREBASE_DB_URL = "";
+
+    /* =========================================
+       SLIDER DATA BERANDA (HERO CAROUSEL)
+       ========================================= */
+    const heroSlides = [
+      {
+        head: `KEUNGGULAN <span>@WANGSIT.EO</span>`,
+        points: [
+          "1. Kurikulum bedah soal khas Om Jero",
+          "2. Karantina intensif fokus penuh di hotel",
+          "3. Simulasi tryout harian berstandar SNBT",
+          "4. Klinik konsultasi & pemilihan prodi",
+          "5. Pendampingan mentor sepanjang program"
+        ],
+        tag: "BERSAMA OM JERO",
+        title: "Keunggulan Belajar di EO Bimbel Wangsit",
+        meta: "EO Bimbel Wangsit · Om Jero",
+        desc: "Divisi pelaksana program karantina intensif (Supercamp & Holiday Camp) serta tryout SNBT terkurasi bersama Om Jero."
+      },
+      {
+        head: `HOLIDAY CAMP <span>SNBT 3H2M</span>`,
+        points: [
+          "1. Pemantapan subtes PU, PK, PM & Literasi",
+          "2. Drilling soal terprediksi & manajemen waktu",
+          "3. Evaluasi progres skor harian terukur",
+          "4. Lingkungan karantina kondusif di Jakarta",
+          "5. Kuota terbatas agar kelas tetap efektif"
+        ],
+        tag: "PROGRAM BERJALAN",
+        title: "Holiday Camp & Tryout Persiapan SNBT",
+        meta: "Jakarta · Program Intensif 3 Hari 2 Malam",
+        desc: "Program akselerasi liburan sekolah untuk mengunci konsep fundamental dan memetakan peluang lolos PTN sejak dini."
+      },
+      {
+        head: `REKAM JEJAK <span>SUPERCAMP</span>`,
+        points: [
+          "1. Berakar dari ekosistem buku Wangsit",
+          "2. Teruji menyelenggarakan karantina nasional",
+          "3. Sistem pendampingan & K3 event terstandar",
+          "4. Laporan perkembangan belajar transparan",
+          "5. Dukungan penuh tim akademik & operasional"
+        ],
+        tag: "TERUJI & TERUKUR",
+        title: "Sejarah & Rekam Jejak EO Bimbel Wangsit",
+        meta: "Ekosistem Wangsit · Pengalaman Penyelenggaraan",
+        desc: "Menyatukan kekuatan materi Wangsit dengan manajemen karantina profesional untuk mendampingi pejuang PTN meraih kampus impian."
+      }
+    ];
+
+    let currentSlideIdx = 0;
+
+    function renderHeroSlide() {
+      const s = heroSlides[currentSlideIdx];
+      document.getElementById("slide-banner-head").innerHTML = s.head;
+      document.getElementById("slide-banner-list").innerHTML = s.points.map((p) => `<li>${p}</li>`).join("");
+      document.getElementById("slide-banner-tag").textContent = s.tag;
+      document.getElementById("slide-title").textContent = s.title;
+      document.getElementById("slide-meta").textContent = s.meta;
+      document.getElementById("slide-desc").textContent = s.desc;
+    }
+
+    window.moveSlide = function (dir) {
+      currentSlideIdx = (currentSlideIdx + dir + heroSlides.length) % heroSlides.length;
+      renderHeroSlide();
+    };
+
+    window.jumpToSection = function (secId) {
+      switchView("home");
+      setTimeout(() => {
+        const el = document.getElementById(secId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 40);
+    };
+
+    /* =========================================
+       IKON KATEGORI (CLEAN SVG STROKE)
+       ========================================= */
+    const kategoriIcons = {
+      Budget: `<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M15 11h6v6h-6a2 2 0 0 1 0-4v-2z"/></svg>`,
+      Operasional: `<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>`,
+      Peserta: `<svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+    };
+
+    document.getElementById("pill-ico-budget").innerHTML = kategoriIcons.Budget;
+    document.getElementById("pill-ico-ops").innerHTML = kategoriIcons.Operasional;
+    document.getElementById("pill-ico-peserta").innerHTML = kategoriIcons.Peserta;
+
+    /* =========================================
+       DATA KONFIGURASI & REAL-TIME SYNC ENGINE
+       ========================================= */
+    const STORAGE_KEY = "wangsit_eo_v16_state";
+    const DONUT_CIRCUMFERENCE = 2 * Math.PI * 46;
+
+    const defaultConfig = {
+      namaEvent: "Holiday Camp & Tryout",
+      pesertaTerdaftar: 26,
+      targetPeserta: 100,
+      feePerPeserta: 3000000
+    };
+
+    const defaultData = [
+      { item: "DP Venue & Ruang Kelas", kategori: "Budget", pic: "Keuangan", nominal: 25000000, status: "Selesai" },
+      { item: "Paid Promote Akun Edukasi", kategori: "Budget", pic: "Marketing", nominal: 5500000, status: "Proses" },
+      { item: "Cetak Modul & Name Tag", kategori: "Operasional", pic: "Logistik", nominal: 10300000, status: "Proses" },
+      { item: "Konfirmasi Rundown & Tutor", kategori: "Operasional", pic: "Acara", nominal: 0, status: "Selesai" },
+      { item: "Verifikasi Pembayaran Gelombang 2", kategori: "Peserta", pic: "Admin", nominal: 0, status: "Tertunda" }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return {
+            config: { ...defaultConfig },
+            items: defaultData.map((d) => ({ ...d })),
+            updatedAt: Date.now()
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          config: { ...defaultConfig, ...(parsed.config || {}) },
+          items: Array.isArray(parsed.items) ? parsed.items : defaultData.map((d) => ({ ...d })),
+          updatedAt: parsed.updatedAt || Date.now()
+        };
+      } catch {
+        return {
+          config: { ...defaultConfig },
+          items: defaultData.map((d) => ({ ...d })),
+          updatedAt: Date.now()
+        };
+      }
+    }
+
+    let appState = loadState();
+    let configEvent = appState.config;
+    let dataOperasional = appState.items;
+    let lastUpdated = appState.updatedAt;
+
+    function formatTime(ts) {
+      const d = new Date(ts || Date.now());
+      return d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
+    function updateLiveBadge(modeLabel = "Live") {
+      document.getElementById("live-text").textContent = `${modeLabel} · ${formatTime(lastUpdated)}`;
+    }
+
+    async function pushCloudState(payload) {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        await fetch(FIREBASE_DB_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        updateLiveBadge("Cloud Live");
+      } catch {
+        updateLiveBadge("Lokal");
+      }
+    }
+
+    async function pullCloudState() {
+      if (!FIREBASE_DB_URL) return;
+      try {
+        const res = await fetch(FIREBASE_DB_URL, { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && remote.updatedAt && remote.updatedAt > lastUpdated) {
+          configEvent = { ...defaultConfig, ...(remote.config || {}) };
+          dataOperasional = Array.isArray(remote.items) ? remote.items : dataOperasional;
+          lastUpdated = remote.updatedAt;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ config: configEvent, items: dataOperasional, updatedAt: lastUpdated }));
+          renderAll();
+        }
+        updateLiveBadge("Cloud Live");
+      } catch {}
+    }
+
+    function saveState() {
+      lastUpdated = Date.now();
+      const payload = { config: configEvent, items: dataOperasional, updatedAt: lastUpdated };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {}
+      updateLiveBadge(FIREBASE_DB_URL ? "Cloud Live" : "Live");
+      pushCloudState(payload);
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          const synced = JSON.parse(e.newValue);
+          configEvent = { ...defaultConfig, ...(synced.config || {}) };
+          dataOperasional = Array.isArray(synced.items) ? synced.items : dataOperasional;
+          lastUpdated = synced.updatedAt || Date.now();
+          renderAll();
+        } catch {}
+      }
+    });
+
+    if (FIREBASE_DB_URL) {
+      pullCloudState();
+      setInterval(pullCloudState, 3000);
+    }
+
+    let activeKat = "ALL";
+    let editingIndex = null;
+    let editingConfigField = null;
+
+    const formatRp = (n) =>
+      new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(n);
+
+    window.switchView = function (viewName, presetKat = null) {
+      document.querySelectorAll("#main-nav .pnav-btn[data-view]").forEach((t) => {
+        t.classList.toggle("active", t.dataset.view === viewName);
+      });
+      document.getElementById("view-home").classList.toggle("active", viewName === "home");
+      document.getElementById("view-budget").classList.toggle("active", viewName === "budget");
+
+      if (presetKat) {
+        activeKat = presetKat;
+        document.querySelectorAll("#filter-pills .pill-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.kat === presetKat);
+        });
+      }
+      renderAll();
+    };
+
+    window.adjustPeserta = function (delta) {
+      configEvent.pesertaTerdaftar = Math.max(0, (Number(configEvent.pesertaTerdaftar) || 0) + delta);
+      saveState();
+      renderAll();
+    };
+
+    window.startEditConfig = function (field) {
+      editingConfigField = field;
+      renderAll();
+    };
+
+    window.commitConfig = function (field, rawVal) {
+      const num = Math.max(0, Math.round(Number(String(rawVal).replace(/[^\d]/g, "")) || 0));
+      if (field === "count") {
+        configEvent.pesertaTerdaftar = num;
+      } else if (field === "target") {
+        configEvent.targetPeserta = Math.max(1, num);
+      } else if (field === "fee") {
+        configEvent.feePerPeserta = num;
+      }
+      editingConfigField = null;
+      saveState();
+      renderAll();
+    };
+
+    function updateDonutChart(ketersediaan, serapan, isDefisit, pctRaw) {
+      const elSerapan = document.getElementById("donut-serapan");
+      const elSisa = document.getElementById("donut-sisa");
+      const elPct = document.getElementById("donut-pct");
+      const elCap = document.getElementById("donut-cap");
+
+      if (ketersediaan <= 0 && serapan <= 0) {
+        elSerapan.setAttribute("stroke-dasharray", `0 ${DONUT_CIRCUMFERENCE}`);
+        elSisa.setAttribute("stroke-dasharray", `0 ${DONUT_CIRCUMFERENCE}`);
+        elPct.textContent = "0%";
+        elPct.style.color = "var(--muted)";
+        elCap.textContent = "Belum ada kas";
+        return;
+      }
+
+      if (isDefisit) {
+        elSerapan.setAttribute("stroke", "var(--red)");
+        elSerapan.setAttribute("stroke-dasharray", `${DONUT_CIRCUMFERENCE} 0`);
+        elSisa.setAttribute("stroke-dasharray", `0 ${DONUT_CIRCUMFERENCE}`);
+        elPct.textContent = `${pctRaw}%`;
+        elPct.style.color = "var(--red)";
+        elCap.textContent = "Defisit Kas";
+        return;
+      }
+
+      const ratioSerapan = Math.min(1, Math.max(0, serapan / ketersediaan));
+      const ratioSisa = Math.max(0, 1 - ratioSerapan);
+
+      const lenSerapan = ratioSerapan * DONUT_CIRCUMFERENCE;
+      const lenSisa = ratioSisa * DONUT_CIRCUMFERENCE;
+
+      elSerapan.setAttribute("stroke", "var(--gold)");
+      elSerapan.setAttribute("stroke-dasharray", `${lenSerapan} ${DONUT_CIRCUMFERENCE}`);
+      elSerapan.setAttribute("stroke-dashoffset", "0");
+
+      elSisa.setAttribute("stroke", "var(--green)");
+      elSisa.setAttribute("stroke-dasharray", `${lenSisa} ${DONUT_CIRCUMFERENCE}`);
+      elSisa.setAttribute("stroke-dashoffset", `${-lenSerapan}`);
+
+      elPct.textContent = `${pctRaw}%`;
+      elPct.style.color = "var(--text)";
+      elCap.textContent = "Terserap";
+    }
+
+    function renderAll() {
+      updateLiveBadge(FIREBASE_DB_URL ? "Cloud Live" : "Live");
+
+      const peserta = Number(configEvent.pesertaTerdaftar) || 0;
+      const target = Math.max(1, Number(configEvent.targetPeserta) || 1);
+      const fee = Number(configEvent.feePerPeserta) || 0;
+
+      document.getElementById("event-sub").textContent = `EO Bimbel Wangsit · ${configEvent.namaEvent}`;
+      document.getElementById("tile-kuota-sub").textContent = `${peserta}/${target} Peserta`;
+      document.getElementById("side-program-stat").textContent = `${peserta}/${target} Peserta · Fee ${formatRp(fee)}`;
+
+      const ketersediaanBudget = peserta * fee;
+      const serapanBudget = dataOperasional.reduce((s, d) => s + (Number(d.nominal) || 0), 0);
+      const sisaBudget = ketersediaanBudget - serapanBudget;
+      const isDefisit = sisaBudget < 0;
+
+      const selesai = dataOperasional.filter((d) => d.status === "Selesai").length;
+      const totalItem = dataOperasional.length;
+
+      const pctSerapanRaw = ketersediaanBudget > 0 ? Math.round((serapanBudget / ketersediaanBudget) * 100) : (serapanBudget > 0 ? 100 : 0);
+      const barSerapanWidth = Math.min(100, pctSerapanRaw);
+      const pctProgress = totalItem ? Math.round((selesai / totalItem) * 100) : 0;
+
+      updateDonutChart(ketersediaanBudget, serapanBudget, isDefisit, pctSerapanRaw);
+
+      const countControl = editingConfigField === "count"
+        ? `<input type="number" class="mini-num-input" style="width:64px;" id="cfg-inline-input" value="${peserta}" min="0" />`
+        : `<button type="button" class="inline-edit-trigger" title="Ketuk untuk ubah jumlah peserta" onclick="startEditConfig('count')">${peserta}</button>`;
+
+      const targetControl = editingConfigField === "target"
+        ? `<input type="number" class="mini-num-input" style="width:68px;" id="cfg-inline-input" value="${target}" min="1" />`
+        : `<button type="button" class="inline-edit-trigger" title="Ketuk untuk ubah target kuota" onclick="startEditConfig('target')">${target} Org</button>`;
+
+      document.getElementById("budget-peserta-slot").innerHTML = `${countControl} / ${targetControl}`;
+
+      document.getElementById("budget-fee-slot").innerHTML = editingConfigField === "fee"
+        ? `<input type="number" class="mini-num-input" style="width:115px;" id="cfg-inline-input" value="${fee}" min="0" step="100000" />`
+        : `<button type="button" class="inline-edit-trigger" title="Ketuk untuk ubah fee" onclick="startEditConfig('fee')">${formatRp(fee)}</button>`;
+
+      if (editingConfigField !== null) {
+        const cInp = document.getElementById("cfg-inline-input");
+        if (cInp) {
+          cInp.focus();
+          cInp.select();
+          cInp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") commitConfig(editingConfigField, cInp.value);
+            if (e.key === "Escape") { editingConfigField = null; renderAll(); }
+          });
+          cInp.addEventListener("blur", () => commitConfig(editingConfigField, cInp.value));
+        }
+      }
+
+      document.getElementById("val-avail").textContent = formatRp(ketersediaanBudget);
+      document.getElementById("sub-avail").textContent = `${peserta} peserta × ${formatRp(fee)}`;
+      document.getElementById("val-budget").textContent = formatRp(serapanBudget);
+
+      document.getElementById("dot-serapan").style.background = isDefisit ? "var(--red)" : "var(--gold)";
+      document.getElementById("dot-sisa").style.background = isDefisit ? "var(--red)" : "var(--green)";
+
+      const sisaTitleEl = document.getElementById("lbl-sisa-title");
+      const valSisaEl = document.getElementById("val-sisa");
+      sisaTitleEl.innerHTML = `<span class="legend-dot" style="background:${isDefisit ? "var(--red)" : "var(--green)"};"></span>${isDefisit ? "Defisit Budget" : "Sisa Budget"}`;
+      valSisaEl.textContent = isDefisit ? `-${formatRp(Math.abs(sisaBudget))}` : formatRp(sisaBudget);
+      valSisaEl.className = `bt-val ${isDefisit ? "txt-red" : "txt-green"}`;
+
+      document.getElementById("pill-budget").textContent = `${pctSerapanRaw}% Terserap`;
+      const barB = document.getElementById("bar-budget");
+      barB.style.width = `${barSerapanWidth}%`;
+      barB.className = `line-fill ${isDefisit ? "f-red" : "f-gold"}`;
+
+      document.getElementById("val-progress").textContent = `${pctProgress}% (${selesai}/${totalItem})`;
+
+      const kats = ["Budget", "Operasional", "Peserta"];
+      document.getElementById("side-budget").innerHTML = kats.map((k) => {
+        const sub = dataOperasional.filter((d) => d.kategori === k).reduce((a, b) => a + (Number(b.nominal) || 0), 0);
+        const pct = serapanBudget > 0 ? Math.round((sub / serapanBudget) * 100) : 0;
+        const cls = k === "Budget" ? "f-gold" : "f-navy";
+        return `
+          <div class="meter">
+            <div class="meter-head">
+              <span class="cat-inline">${kategoriIcons[k] || ""}${k}</span>
+              <span>${formatRp(sub)} (${pct}%)</span>
+            </div>
+            <div class="line-track" style="margin-bottom:0; height:4px;"><div class="line-fill ${cls}" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const sts = [
+        { label: "Selesai", cls: "f-green" },
+        { label: "Proses", cls: "f-gold" },
+        { label: "Tertunda", cls: "f-red" }
+      ];
+      document.getElementById("side-status").innerHTML = sts.map((s) => {
+        const cnt = dataOperasional.filter((d) => d.status === s.label).length;
+        const pct = totalItem > 0 ? Math.round((cnt / totalItem) * 100) : 0;
+        return `
+          <div class="meter">
+            <div class="meter-head"><span>${s.label}</span><span>${cnt} item (${pct}%)</span></div>
+            <div class="line-track" style="margin-bottom:0; height:4px;"><div class="line-fill ${s.cls}" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const stFilter = document.getElementById("filter-status").value;
+      const q = document.getElementById("cari-item").value.trim().toLowerCase();
+
+      const list = dataOperasional
+        .map((row, idx) => ({ ...row, _idx: idx }))
+        .filter((row) => {
+          const okK = activeKat === "ALL" || row.kategori === activeKat;
+          const okS = stFilter === "ALL" || row.status === stFilter;
+          const okQ = !q || row.item.toLowerCase().includes(q) || row.pic.toLowerCase().includes(q);
+          return okK && okS && okQ;
+        });
+
+      const feedEl = document.getElementById("feed-list");
+      if (!list.length) {
+        feedEl.innerHTML = `<div style="padding:24px 0; color:var(--muted); font-size:0.82rem;">Tidak ada data yang cocok.</div>`;
+        return;
+      }
+
+      feedEl.innerHTML = list.map((row) => {
+        const chipCls = row.status === "Selesai" ? "c-done" : row.status === "Proses" ? "c-prog" : "c-hold";
+        const isEditing = editingIndex === row._idx;
+        const amtControl = isEditing
+          ? `<input type="number" class="amt-edit-input" id="edit-amt-input" value="${Number(row.nominal) || 0}" min="0" step="50000" />`
+          : `<button type="button" class="amt-btn" title="Ketuk untuk ubah nominal" onclick="startEditNominal(${row._idx})">${row.nominal > 0 ? formatRp(row.nominal) : "—"}</button>`;
+
+        return `
+          <div class="row-item">
+            <div>
+              <div class="row-title">${row.item}</div>
+              <div class="row-sub">
+                <span class="cat-inline">${kategoriIcons[row.kategori] || ""}${row.kategori}</span>
+                <span>· ${row.pic}</span>
+              </div>
+            </div>
+            <div class="row-right">
+              ${amtControl}
+              <button type="button" class="chip ${chipCls}" onclick="cycleStatus(${row._idx})">${row.status}</button>
+              <button type="button" class="del-btn" title="Hapus item" onclick="deleteItem(${row._idx})">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (editingIndex !== null) {
+        const inp = document.getElementById("edit-amt-input");
+        if (inp) {
+          inp.focus();
+          inp.select();
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") commitNominal(editingIndex, inp.value);
+            if (e.key === "Escape") { editingIndex = null; renderAll(); }
+          });
+          inp.addEventListener("blur", () => commitNominal(editingIndex, inp.value));
+        }
+      }
+    }
+
+    window.startEditNominal = function (idx) {
+      editingIndex = idx;
+      renderAll();
+    };
+
+    window.commitNominal = function (idx, rawVal) {
+      if (idx === null || !dataOperasional[idx]) return;
+      const cleaned = Math.max(0, Math.round(Number(String(rawVal).replace(/[^\d]/g, "")) || 0));
+      dataOperasional[idx].nominal = cleaned;
+      editingIndex = null;
+      saveState();
+      renderAll();
+    };
+
+    window.deleteItem = function (idx) {
+      if (editingIndex === idx) editingIndex = null;
+      dataOperasional.splice(idx, 1);
+      saveState();
+      renderAll();
+    };
+
+    window.cycleStatus = function (i) {
+      const order = ["Tertunda", "Proses", "Selesai"];
+      dataOperasional[i].status = order[(order.indexOf(dataOperasional[i].status) + 1) % order.length];
+      saveState();
+      renderAll();
+    };
+
+    const brandHomeLink = document.getElementById("brand-home-link");
+    brandHomeLink.addEventListener("click", () => switchView("home"));
+    brandHomeLink.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        switchView("home");
+      }
+    });
+
+    document.querySelectorAll("#main-nav .pnav-btn[data-view]").forEach((tab) => {
+      tab.addEventListener("click", () => switchView(tab.dataset.view));
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      configEvent = { ...defaultConfig };
+      dataOperasional = defaultData.map((d) => ({ ...d }));
+      editingIndex = null;
+      editingConfigField = null;
+      saveState();
+      renderAll();
+    });
+
+    document.querySelectorAll("#filter-pills .pill-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#filter-pills .pill-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeKat = tab.dataset.kat;
+        renderAll();
+      });
+    });
+
+    const themeBtn = document.getElementById("theme-btn");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
+    });
+
+    document.getElementById("add-btn").addEventListener("click", () => {
+      switchView("budget");
+      document.getElementById("drawer").classList.toggle("open");
+    });
+
+    document.getElementById("quick-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nom = Math.max(0, Math.round(Number(document.getElementById("in-nom").value) || 0));
+      dataOperasional.unshift({
+        item: document.getElementById("in-item").value.trim(),
+        kategori: document.getElementById("in-kat").value,
+        pic: document.getElementById("in-pic").value.trim(),
+        nominal: nom,
+        status: document.getElementById("in-status").value
+      });
+      e.target.reset();
+      document.getElementById("drawer").classList.remove("open");
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("filter-status").addEventListener("change", renderAll);
+    document.getElementById("cari-item").addEventListener("input", renderAll);
+
+    renderHeroSlide();
+    renderAll();
+  </script>
+</body>
+</html>
