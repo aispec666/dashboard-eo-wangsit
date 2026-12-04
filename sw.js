@@ -1,6 +1,6 @@
 const CACHE_NAME = "wangsit-prototipe-v1";
 const CORE_ASSETS = [
-  "./prototipe-web-bw.html",
+  "./index.html",
   "./manifest.json",
   "./logo-wangsit.jpg",
   "./icon-192.png",
