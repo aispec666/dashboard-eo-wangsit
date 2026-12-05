@@ -59,6 +59,12 @@
 
     html { scroll-behavior: smooth; }
 
+    html, body {
+      overflow-x: clip;
+      background: var(--bg);
+      max-width: 100%;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -1010,6 +1016,12 @@
     }
 
     .ft-links a:hover { color: var(--wangsit-gold-bright); }
+
+    .rg-hero-grid > *,
+    .paket-grid > *,
+    .floating-dock > * {
+      min-width: 0;
+    }
   </style>
 </head>
 <body id="top">
