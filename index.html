@@ -526,7 +526,6 @@
       transform: scale(0.95);
     }
 
-    /* Etalase Putar Horizontal (Home Screen Style) */
     .paket-carousel {
       display: flex;
       gap: 16px;
@@ -887,6 +886,14 @@
       font-size: 0.72rem;
       font-weight: 800;
       color: var(--wangsit-red);
+    }
+
+    .calc-group-sub {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
     .calc-note {
@@ -1318,7 +1325,6 @@
         </div>
 
         <div class="paket-carousel" id="paket-carousel">
-          <!-- Paket 1 -->
           <div class="paket-card pk-mint" data-pkg-val="2000000">
             <div>
               <div class="pk-head-row">
@@ -1345,7 +1351,6 @@
             </div>
           </div>
 
-          <!-- Paket 2 -->
           <div class="paket-card pk-navy" data-pkg-val="3000000">
             <div>
               <div class="pk-head-row">
@@ -1372,7 +1377,6 @@
             </div>
           </div>
 
-          <!-- Paket 3 -->
           <div class="paket-card pk-gold" data-pkg-val="4500000">
             <div>
               <div class="pk-head-row">
@@ -1399,7 +1403,6 @@
             </div>
           </div>
 
-          <!-- Paket 4 -->
           <div class="paket-card pk-red" data-pkg-val="350000">
             <div>
               <div class="pk-head-row">
@@ -1426,7 +1429,6 @@
             </div>
           </div>
 
-          <!-- Paket 5 -->
           <div class="paket-card pk-slate" data-pkg-val="250000">
             <div>
               <div class="pk-head-row">
@@ -1509,8 +1511,8 @@
               <option value="350000">Tryout CBT &amp; Analisis — Rp 350.000/peserta</option>
               <option value="250000">Modul &amp; Bedah Pola — Rp 250.000/peserta</option>
             </select>
-            <input type="number" id="pub-qty" class="calc-num" value="1" min="1" max="200" oninput="calcPublicFee()" aria-label="Jumlah peserta atau anak" />
-            <span style="font-size:0.8rem; color:var(--muted);">anak/peserta</span>
+            <input type="number" id="pub-qty" class="calc-num" value="1" min="1" max="100" oninput="calcPublicFee()" aria-label="Jumlah peserta atau anak" />
+            <span style="font-size:0.8rem; color:var(--muted);">anak/peserta (maks. 100)</span>
             <select id="bestie-role" class="calc-select" onchange="calcPublicFee()" aria-label="Skema promo Bestie">
               <option value="none">Tanpa Promo</option>
               <option value="inviter">Yang Mengajak (Progresif)</option>
@@ -1519,13 +1521,14 @@
           </div>
 
           <div style="text-align:right; min-width:0;">
-            <div style="font-size:0.72rem; color:var(--muted);">Estimasi Total</div>
+            <div style="font-size:0.72rem; color:var(--muted);" id="pub-total-label">Estimasi Total</div>
             <div class="calc-result-val" id="pub-total-out">Rp 2.000.000</div>
             <div class="calc-disc-badge" id="pub-disc-info"></div>
+            <div class="calc-group-sub" id="pub-group-info"></div>
           </div>
 
           <div class="calc-note">
-            <span><strong>Catatan biaya:</strong> Bimbel Rutin Rp 2.000.000/bulan/anak (tiap hari Minggu, offline Dehoek Jakarta / online). Promo Bestie berlaku untuk Holiday Camp SNBT.</span>
+            <span><strong>Catatan biaya:</strong> Bimbel Rutin Rp 2.000.000/bulan/anak (tiap hari Minggu, offline Dehoek Jakarta / online). Diskon progresif pengajak berlaku pada biaya 1 paket pengajak Holiday Camp SNBT (maks. 100 orang).</span>
             <button type="button" class="btn-gold-pill" onclick="sendCalcToWa()">Kirim Estimasi ke WA Admin →</button>
           </div>
         </div>
@@ -1635,7 +1638,7 @@
               <span>▾</span>
             </button>
             <div class="faq-a">
-              Untuk program Holiday Camp (21–23 Desember 2026 di Kebayoran Park Hotel), yang mengajak mendapat diskon progresif: 5% ajak 1 teman (total 2 orang), 7,5% ajak 2–3 teman (total 3–4 orang), dan 10% ajak 4+ teman (total 5 orang/lebih). Peserta yang diajak mendapat diskon 5%.
+              Untuk program Holiday Camp (21–23 Desember 2026 di Kebayoran Park Hotel), yang mengajak mendapat diskon progresif pada biaya paketnya: 5% ajak 1 teman (total 2 orang), 7,5% ajak 2–3 teman (total 3–4 orang), dan 10% ajak 4+ teman (total 5 orang/lebih). Peserta yang diajak mendapat diskon 5%.
             </div>
           </div>
 
@@ -1695,12 +1698,19 @@
 
   <script>
     const ADMIN_WA_NUMBER = "628999327082";
+    const MAX_QTY = 100;
 
     /* Promo tayang sampai 20 Desember 2026; berhenti otomatis mulai 21 Desember 2026 pukul 00:00:00 waktu lokal */
     const PROMO_END_AT = new Date(2026, 11, 21, 0, 0, 0);
 
     function isPromoActive() {
       return new Date() < PROMO_END_AT;
+    }
+
+    function clampQty(rawVal) {
+      const parsed = Math.round(Number(rawVal));
+      if (!Number.isFinite(parsed) || parsed < 1) return 1;
+      return Math.min(MAX_QTY, parsed);
     }
 
     function syncPromoBannerVisibility() {
@@ -1726,19 +1736,25 @@
 
     function getBestieDiscountRate(pkgValue, qty, role) {
       if (!isPromoActive() || role === "none" || String(pkgValue) !== "3000000") {
-        return { rate: 0, label: "" };
+        return { rate: 0, label: "", friendsInvited: 0 };
       }
       if (role === "invited") {
-        return { rate: 0.05, label: "Diskon 5% (Yang Diajak)" };
+        return { rate: 0.05, label: "Diskon 5% (Yang Diajak)", friendsInvited: 0 };
       }
       if (role === "inviter") {
         const friendsInvited = Math.max(0, qty - 1);
-        if (friendsInvited >= 4) return { rate: 0.10, label: "Diskon 10% (Ajak 4+ Teman)" };
-        if (friendsInvited >= 2) return { rate: 0.075, label: "Diskon 7,5% (Ajak 2–3 Teman)" };
-        if (friendsInvited >= 1) return { rate: 0.05, label: "Diskon 5% (Ajak 1 Teman)" };
-        return { rate: 0, label: "Isi ≥2 peserta (ajak ≥1 teman) untuk diskon" };
+        if (friendsInvited >= 4) {
+          return { rate: 0.10, label: `Diskon 10% Pengajak (${qty} org · ajak ${friendsInvited} teman)`, friendsInvited };
+        }
+        if (friendsInvited >= 2) {
+          return { rate: 0.075, label: `Diskon 7,5% Pengajak (${qty} org · ajak ${friendsInvited} teman)`, friendsInvited };
+        }
+        if (friendsInvited >= 1) {
+          return { rate: 0.05, label: `Diskon 5% Pengajak (${qty} org · ajak 1 teman)`, friendsInvited };
+        }
+        return { rate: 0, label: "Isi ≥2 orang (ajak ≥1 teman) untuk diskon pengajak", friendsInvited: 0 };
       }
-      return { rate: 0, label: "" };
+      return { rate: 0, label: "", friendsInvited: 0 };
     }
 
     function redirectToWhatsApp(message) {
@@ -1759,34 +1775,65 @@
     window.sendCalcToWa = function () {
       const pkgVal = document.getElementById("pub-pkg-select").value;
       const pkgText = document.getElementById("pub-pkg-select").selectedOptions[0].text;
-      const qty = Math.max(1, Math.round(Number(document.getElementById("pub-qty").value) || 1));
+      const qtyInput = document.getElementById("pub-qty");
+      const qty = clampQty(qtyInput.value);
+      qtyInput.value = qty;
+
       const role = document.getElementById("bestie-role").value;
       const total = document.getElementById("pub-total-out").textContent;
+      const groupText = document.getElementById("pub-group-info").textContent;
       const disc = getBestieDiscountRate(pkgVal, qty, role);
       const promoLine = disc.label ? `\n• Promo Bestie: ${disc.label}` : "";
-      const msg = `Halo Admin Bimbel Wangsit, saya ingin konfirmasi kuota & pendaftaran:\n• Paket: ${pkgText}\n• Jumlah Anak/Peserta: ${qty} orang${promoLine}\n• Estimasi Total: ${total}\n\nMohon info langkah selanjutnya.`;
+      const groupLine = groupText ? `\n• ${groupText}` : "";
+      const msg = `Halo Admin Bimbel Wangsit, saya ingin konfirmasi kuota & pendaftaran:\n• Paket: ${pkgText}\n• Jumlah Anak/Peserta: ${qty} orang${promoLine}\n• Estimasi Biaya: ${total}${groupLine}\n\nMohon info langkah selanjutnya.`;
       redirectToWhatsApp(msg);
     };
 
     window.calcPublicFee = function () {
       const pkgSel = document.getElementById("pub-pkg-select");
+      const qtyInput = document.getElementById("pub-qty");
       const price = Math.max(0, Number(pkgSel.value) || 0);
-      const qty = Math.max(1, Math.round(Number(document.getElementById("pub-qty").value) || 1));
-      const role = document.getElementById("bestie-role").value;
-      const subtotal = price * qty;
-      const disc = getBestieDiscountRate(pkgSel.value, qty, role);
-      const finalTotal = Math.round(subtotal * (1 - disc.rate));
-
-      document.getElementById("pub-total-out").textContent = formatRp(finalTotal);
-      const discEl = document.getElementById("pub-disc-info");
-      if (disc.rate > 0) {
-        discEl.textContent = `${disc.label} (dari ${formatRp(subtotal)})`;
-      } else {
-        discEl.textContent = disc.label;
+      const qty = clampQty(qtyInput.value);
+      if (qtyInput.value !== "" && String(qty) !== String(Number(qtyInput.value))) {
+        qtyInput.value = qty;
       }
+
+      const role = document.getElementById("bestie-role").value;
+      const disc = getBestieDiscountRate(pkgSel.value, qty, role);
+
+      const labelEl = document.getElementById("pub-total-label");
+      const totalEl = document.getElementById("pub-total-out");
+      const discEl = document.getElementById("pub-disc-info");
+      const groupEl = document.getElementById("pub-group-info");
+
+      if (role === "inviter" && String(pkgSel.value) === "3000000" && isPromoActive()) {
+        const inviterFee = Math.round(price * (1 - disc.rate));
+        const friendsCount = Math.max(0, qty - 1);
+        const friendsSubtotal = friendsCount * price;
+        const groupCombined = inviterFee + friendsSubtotal;
+
+        labelEl.textContent = "Estimasi Biaya Pengajak";
+        totalEl.textContent = formatRp(inviterFee);
+        discEl.textContent = disc.rate > 0
+          ? `${disc.label} (dari ${formatRp(price)})`
+          : disc.label;
+
+        if (friendsCount > 0) {
+          groupEl.textContent = `Total ${qty} org (1 pengajak ${formatRp(inviterFee)} + ${friendsCount} teman ${formatRp(friendsSubtotal)}): ${formatRp(groupCombined)}`;
+        } else {
+          groupEl.textContent = `Total 1 orang (belum mengajak teman): ${formatRp(inviterFee)}`;
+        }
+        return;
+      }
+
+      const subtotal = price * qty;
+      const finalTotal = Math.round(subtotal * (1 - disc.rate));
+      labelEl.textContent = "Estimasi Total";
+      totalEl.textContent = formatRp(finalTotal);
+      discEl.textContent = disc.rate > 0 ? `${disc.label} (dari ${formatRp(subtotal)})` : disc.label;
+      groupEl.textContent = "";
     };
 
-    /* Kontrol Etalase Putar Paket */
     const paketCarousel = document.getElementById("paket-carousel");
     const paketDots = document.querySelectorAll("#paket-dots .c-dot");
 
