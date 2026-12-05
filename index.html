@@ -1040,6 +1040,34 @@
     .floating-dock > * {
       min-width: 0;
     }
+
+    /* Penyesuaian tampilan landscape di tablet / layar lebar pendek */
+    @media (orientation: landscape) and (max-height: 540px) {
+      .rg-hero {
+        padding: 22px 0 56px;
+      }
+      .rg-hero-title {
+        font-size: 1.55rem;
+      }
+      .topbar-inner {
+        padding: 8px 18px;
+      }
+    }
+
+    @media (min-width: 768px) and (orientation: landscape) {
+      .calc-public-box {
+        align-items: center;
+      }
+      .calc-controls {
+        flex: 1 1 420px;
+      }
+      .floating-dock {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .paket-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
   </style>
 </head>
 <body id="top">
