@@ -16,43 +16,43 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f6fb;
+      --bg: #f4f6fa;
       --surface: #ffffff;
-      --surface-soft: #eef3fa;
-      --line: #dce4f0;
+      --surface-soft: #eef2f8;
+      --line: #dce3ef;
       --text: #091e47;
-      --muted: #4a5d7c;
+      --muted: #4b5d7b;
 
       --wangsit-navy: #0b2454;
       --wangsit-navy-2: #153b85;
       --wangsit-navy-deep: #06132e;
       --wangsit-gold: #f5b800;
       --wangsit-gold-bright: #ffd62e;
-      --wangsit-gold-soft: #fff5cc;
-      --wangsit-red: #e11d2a;
-      --wangsit-red-soft: #ffe4e7;
-      --card-shadow: 0 10px 28px rgba(9, 30, 71, 0.07);
-      --glass: rgba(255, 255, 255, 0.82);
+      --wangsit-gold-soft: #fff6d1;
+      --wangsit-red: #d9232e;
+      --wangsit-red-soft: #ffe5e7;
+      --card-shadow: 0 8px 24px rgba(9, 30, 71, 0.06);
+      --glass: rgba(255, 255, 255, 0.88);
     }
 
     body.dark {
-      --bg: #060c19;
-      --surface: #0d1830;
-      --surface-soft: #142342;
-      --line: #20335a;
+      --bg: #070d1b;
+      --surface: #0e1930;
+      --surface-soft: #152442;
+      --line: #21345a;
       --text: #f8fafc;
-      --muted: #b0c2dc;
+      --muted: #b0c1da;
 
       --wangsit-navy: #60a5fa;
       --wangsit-navy-2: #1d4ed8;
-      --wangsit-navy-deep: #040812;
+      --wangsit-navy-deep: #040914;
       --wangsit-gold: #facc15;
       --wangsit-gold-bright: #fde047;
-      --wangsit-gold-soft: rgba(250, 204, 21, 0.16);
+      --wangsit-gold-soft: rgba(250, 204, 21, 0.15);
       --wangsit-red: #fb7185;
-      --wangsit-red-soft: rgba(251, 113, 133, 0.18);
-      --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
-      --glass: rgba(13, 24, 48, 0.84);
+      --wangsit-red-soft: rgba(251, 113, 133, 0.16);
+      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --glass: rgba(14, 25, 48, 0.88);
     }
 
     * {
@@ -75,7 +75,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 72px;
+      padding-bottom: 74px;
     }
 
     h1, h2, h3, .brand-title, .pk-price, .calc-result-val, .mt-name {
@@ -97,16 +97,16 @@
     .promo-strip {
       background: var(--wangsit-navy-deep);
       color: #ffffff;
-      border-bottom: 3px solid var(--wangsit-gold);
-      padding: 8px 0;
-      font-size: 0.76rem;
+      border-bottom: 2px solid var(--wangsit-gold);
+      padding: 7px 0;
+      font-size: 0.75rem;
       overflow: hidden;
     }
 
     .promo-marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 24s linear infinite;
+      animation: marqueeScroll 26s linear infinite;
     }
 
     .promo-strip:hover .promo-marquee-track {
@@ -139,40 +139,35 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.68rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
     }
 
     .promo-cta-mini {
       background: var(--wangsit-gold);
       color: #071738;
       border: none;
-      padding: 3px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.7rem;
       font-weight: 800;
       text-decoration: none;
-      transition: transform 0.14s ease;
-    }
-
-    .promo-cta-mini:active {
-      transform: scale(0.95);
     }
 
     /* Topbar */
     .topbar {
-      background: linear-gradient(90deg, rgba(11, 36, 84, 0.96) 0%, rgba(20, 56, 125, 0.96) 100%);
+      background: linear-gradient(90deg, rgba(11, 36, 84, 0.97) 0%, rgba(20, 56, 125, 0.97) 100%);
       backdrop-filter: blur(12px);
       color: #ffffff;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 18px rgba(7, 23, 56, 0.2);
+      box-shadow: 0 3px 14px rgba(7, 23, 56, 0.18);
     }
 
     .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 11px 18px;
+      padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -188,11 +183,11 @@
     }
 
     .logo-img-wrap {
-      width: 48px;
-      height: 34px;
+      width: 46px;
+      height: 32px;
       background: #ffffff;
       border: 2px solid var(--wangsit-gold);
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 2px;
       display: grid;
       place-items: center;
@@ -206,7 +201,7 @@
     }
 
     .brand-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: #ffffff;
@@ -215,32 +210,32 @@
 
     .brand-title .gold { color: var(--wangsit-gold-bright); }
     .brand-title .red { color: #ff636e; }
-    .brand-sub { font-size: 0.7rem; color: #dbeafe; }
+    .brand-sub { font-size: 0.69rem; color: #dbeafe; }
 
     .rg-nav {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
     }
 
     .rg-nav-link {
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       color: #f1f5f9;
       text-decoration: none;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      transition: background 0.16s ease, color 0.16s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .rg-nav-link:hover {
-      background: rgba(255, 212, 38, 0.18);
+      background: rgba(255, 212, 38, 0.16);
       color: var(--wangsit-gold-bright);
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .rg-nav-link.secondary-nav { display: none; }
     }
 
@@ -255,12 +250,12 @@
       font-size: 0.78rem;
       font-weight: 800;
       border-radius: 999px;
-      padding: 9px 16px;
+      padding: 8px 16px;
       cursor: pointer;
       border: none;
       background: linear-gradient(135deg, var(--wangsit-gold-bright) 0%, var(--wangsit-gold) 100%);
       color: #071738;
-      box-shadow: 0 4px 14px rgba(245, 184, 0, 0.28);
+      box-shadow: 0 3px 12px rgba(245, 184, 0, 0.25);
       text-decoration: none;
       display: inline-block;
       white-space: nowrap;
@@ -269,7 +264,7 @@
 
     .btn-gold-pill:hover {
       filter: brightness(1.04);
-      transform: translateY(-1.5px);
+      transform: translateY(-1px);
     }
 
     .btn-gold-pill:active {
@@ -278,7 +273,7 @@
 
     .btn-ghost-pill {
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       border-radius: 999px;
       padding: 6px 12px;
@@ -286,23 +281,17 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
-      transition: transform 0.14s ease, background 0.15s ease;
     }
 
-    .btn-ghost-pill:active {
-      transform: scale(0.95);
-    }
-
-    /* Hero + Ambient Glow */
+    /* Hero */
     .rg-hero {
-      background: radial-gradient(circle at 85% 18%, rgba(250, 204, 21, 0.16), transparent 42%),
-                  radial-gradient(circle at 12% 85%, rgba(225, 29, 42, 0.2), transparent 45%),
-                  linear-gradient(125deg, #06132e 0%, #0b2454 54%, #183f8c 100%);
+      background: radial-gradient(circle at 88% 18%, rgba(250, 204, 21, 0.14), transparent 40%),
+                  linear-gradient(125deg, #06132e 0%, #0b2454 55%, #173c85 100%);
       color: #ffffff;
-      padding: 42px 0 82px;
+      padding: 40px 0 80px;
       position: relative;
       overflow: hidden;
-      border-bottom: 4px solid var(--wangsit-gold);
+      border-bottom: 3px solid var(--wangsit-gold);
     }
 
     .rg-hero-grid {
@@ -313,8 +302,6 @@
       grid-template-columns: minmax(0, 1.25fr) minmax(290px, 1fr);
       gap: 28px;
       align-items: center;
-      position: relative;
-      z-index: 2;
     }
 
     @media (max-width: 860px) {
@@ -325,43 +312,43 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(245, 184, 0, 0.16);
-      border: 1px solid rgba(255, 214, 46, 0.65);
+      background: rgba(245, 184, 0, 0.15);
+      border: 1px solid rgba(255, 214, 46, 0.55);
       color: var(--wangsit-gold-bright);
-      padding: 5px 13px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .rg-hero-title {
-      font-size: 2.08rem;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
       margin-bottom: 12px;
     }
 
+    .rg-hero-title {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.16;
+      margin-bottom: 11px;
+    }
+
     .rg-hero-title .hl-gold {
-      background: linear-gradient(90deg, #ffd62e, #ff9f1c);
+      background: linear-gradient(90deg, #ffd62e, #ffae19);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     @media (max-width: 600px) {
-      .rg-hero-title { font-size: 1.56rem; }
+      .rg-hero-title { font-size: 1.52rem; }
     }
 
     .rg-hero-sub {
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       color: #e2e8f0;
-      margin-bottom: 22px;
-      max-width: 545px;
+      margin-bottom: 20px;
+      max-width: 540px;
     }
 
     .rg-lead-wrap {
-      max-width: 495px;
+      max-width: 490px;
     }
 
     .rg-lead-bar {
@@ -370,12 +357,12 @@
       background: #ffffff;
       border-radius: 999px;
       padding: 5px 5px 5px 16px;
-      box-shadow: 0 12px 28px rgba(4, 12, 30, 0.42);
+      box-shadow: 0 10px 24px rgba(4, 12, 30, 0.36);
       gap: 8px;
     }
 
     .rg-lead-prefix {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: #0b2454;
       border-right: 1px solid #cbd5e1;
@@ -388,7 +375,7 @@
       background: transparent;
       color: #0f172a;
       font-family: inherit;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       flex: 1;
       min-width: 110px;
       padding: 6px 4px;
@@ -399,23 +386,18 @@
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 9px 17px;
+      padding: 9px 16px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.14s ease, filter 0.15s ease;
-    }
-
-    .rg-lead-submit:active {
-      transform: scale(0.95);
     }
 
     .rg-lead-feedback {
-      margin-top: 8px;
+      margin-top: 7px;
       padding-left: 12px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: #dbeafe;
       min-height: 18px;
     }
@@ -426,12 +408,11 @@
     }
 
     .hero-visual-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 214, 46, 0.45);
-      backdrop-filter: blur(12px);
-      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 214, 46, 0.4);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 16px 36px rgba(3, 9, 24, 0.35);
     }
 
     .hv-top {
@@ -446,11 +427,10 @@
     .hv-tag {
       background: var(--wangsit-gold);
       color: #071738;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 900;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
-      letter-spacing: 0.02em;
     }
 
     .hv-list {
@@ -471,8 +451,8 @@
       width: 24px;
       height: 24px;
       border-radius: 8px;
-      background: rgba(255, 212, 38, 0.18);
-      border: 1px solid rgba(255, 212, 38, 0.5);
+      background: rgba(255, 212, 38, 0.16);
+      border: 1px solid rgba(255, 212, 38, 0.45);
       color: var(--wangsit-gold-bright);
       font-size: 0.72rem;
       font-weight: 900;
@@ -482,7 +462,7 @@
     }
 
     .hv-item-title {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.25;
@@ -490,15 +470,15 @@
     }
 
     .hv-item-desc {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #dbeafe;
       line-height: 1.4;
     }
 
-    /* Glass Pill Floating Dock */
+    /* Floating Dock */
     .floating-dock-wrap {
       max-width: 1120px;
-      margin: -44px auto 30px;
+      margin: -42px auto 28px;
       padding: 0 18px;
       position: relative;
       z-index: 10;
@@ -506,10 +486,10 @@
 
     .floating-dock {
       background: var(--glass);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 14px 16px;
+      border-radius: 20px;
+      padding: 12px 14px;
       box-shadow: var(--card-shadow);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -528,32 +508,27 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
       text-decoration: none;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
     .dock-item:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--wangsit-gold);
-      box-shadow: 0 6px 16px rgba(11, 36, 84, 0.12);
-    }
-
-    .dock-item:active {
-      transform: scale(0.96);
     }
 
     .dock-ico {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       flex-shrink: 0;
     }
 
@@ -565,7 +540,7 @@
     }
 
     /* Section & Carousel */
-    .sec-block { margin-bottom: 40px; }
+    .sec-block { margin-bottom: 38px; }
 
     .sec-header-row {
       display: flex;
@@ -577,9 +552,9 @@
     }
 
     .sec-h2 {
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 900;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -596,14 +571,14 @@
     }
 
     .carousel-hint {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--muted);
     }
 
     .carousel-btn {
-      width: 35px;
-      height: 35px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -613,18 +588,13 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(11, 36, 84, 0.08);
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
 
     .carousel-btn:hover:not(:disabled) {
       background: var(--wangsit-gold);
       border-color: var(--wangsit-gold);
       color: #071738;
-    }
-
-    .carousel-btn:active:not(:disabled) {
-      transform: scale(0.93);
     }
 
     .carousel-btn:disabled {
@@ -639,7 +609,7 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
-      padding: 6px 2px 16px;
+      padding: 4px 2px 14px;
       scrollbar-width: none;
     }
 
@@ -647,24 +617,25 @@
       display: none;
     }
 
+    /* Unified Calm Surface for Cards */
     .paket-card {
       flex: 0 0 calc(46% - 8px);
       min-width: 320px;
       scroll-snap-align: start;
-      border-radius: 22px;
+      background: var(--surface);
+      border-radius: 20px;
       padding: 20px;
       border: 1px solid var(--line);
       box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .paket-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: var(--wangsit-gold);
-      box-shadow: 0 14px 32px rgba(9, 30, 71, 0.12);
     }
 
     @media (max-width: 720px) {
@@ -681,20 +652,6 @@
       }
     }
 
-    .pk-navy { background: linear-gradient(180deg, #e7effe 0%, var(--surface) 58%); }
-    .pk-gold { background: linear-gradient(180deg, #fff5cc 0%, var(--surface) 58%); }
-    .pk-red { background: linear-gradient(180deg, #ffe4e7 0%, var(--surface) 58%); }
-    .pk-slate { background: linear-gradient(180deg, #edf2fa 0%, var(--surface) 58%); }
-    .pk-mint { background: linear-gradient(180deg, #e1f6ee 0%, var(--surface) 58%); }
-
-    body.dark .pk-navy,
-    body.dark .pk-gold,
-    body.dark .pk-red,
-    body.dark .pk-slate,
-    body.dark .pk-mint {
-      background: var(--surface);
-    }
-
     .pk-head-row {
       display: flex;
       flex-wrap: wrap;
@@ -707,19 +664,18 @@
     .pk-top-tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       background: var(--wangsit-navy);
       color: #ffffff;
       font-size: 0.68rem;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      width: fit-content;
     }
 
     body.dark .pk-top-tag {
-      background: var(--wangsit-gold);
-      color: #071738;
+      background: var(--surface-soft);
+      color: var(--wangsit-gold-bright);
+      border: 1px solid var(--line);
     }
 
     .pk-badge-fit {
@@ -732,22 +688,22 @@
     }
 
     .pk-subbrand {
-      font-size: 0.73rem;
-      font-weight: 800;
-      color: var(--wangsit-red);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
       margin-bottom: 3px;
     }
 
     .pk-title {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 900;
-      line-height: 1.26;
+      line-height: 1.28;
       margin-bottom: 8px;
       color: var(--text);
     }
 
     .pk-price {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: var(--wangsit-navy);
       background: var(--wangsit-gold-soft);
@@ -766,28 +722,20 @@
     }
 
     .pk-highlight-box {
-      background: rgba(11, 36, 84, 0.035);
+      background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 11px 12px;
       margin-bottom: 14px;
     }
 
-    body.dark .pk-highlight-box {
-      background: rgba(255, 255, 255, 0.035);
-    }
-
     .pk-highlight-label {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--wangsit-navy);
+      letter-spacing: 0.04em;
+      color: var(--muted);
       margin-bottom: 7px;
-    }
-
-    body.dark .pk-highlight-label {
-      color: var(--wangsit-gold-bright);
     }
 
     .pk-bullets {
@@ -819,8 +767,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.75rem;
-      font-weight: 800;
+      font-size: 0.74rem;
+      font-weight: 700;
       color: var(--muted);
     }
 
@@ -841,15 +789,10 @@
       font-weight: 800;
       font-size: 0.72rem;
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.12s ease;
     }
 
     .pk-calc-btn:hover {
       border-color: var(--wangsit-gold);
-    }
-
-    .pk-calc-btn:active {
-      transform: scale(0.95);
     }
 
     .pk-foot-cta {
@@ -862,11 +805,6 @@
       font-weight: 900;
       font-size: 0.73rem;
       cursor: pointer;
-      transition: transform 0.12s ease;
-    }
-
-    .pk-foot-cta:active {
-      transform: scale(0.95);
     }
 
     .carousel-dots {
@@ -884,7 +822,7 @@
       border: none;
       background: #cbd5e1;
       cursor: pointer;
-      transition: width 0.22s ease, background 0.22s ease;
+      transition: width 0.2s ease, background 0.2s ease;
     }
 
     body.dark .c-dot {
@@ -898,13 +836,12 @@
 
     /* Bestie Promo Box */
     .bestie-box {
-      margin-top: 20px;
-      background: radial-gradient(circle at 92% 15%, rgba(250, 204, 21, 0.16), transparent 45%),
-                  linear-gradient(120deg, #06132e 0%, #0e2c66 62%, #163e8a 100%);
+      margin-top: 18px;
+      background: linear-gradient(120deg, #06132e 0%, #0e2c66 65%, #163e8a 100%);
       color: #ffffff;
-      border: 1px solid rgba(255, 214, 46, 0.55);
-      border-radius: 22px;
-      padding: 20px;
+      border: 1px solid rgba(255, 214, 46, 0.45);
+      border-radius: 20px;
+      padding: 18px 20px;
       box-shadow: var(--card-shadow);
     }
 
@@ -920,11 +857,10 @@
     .bestie-badge {
       background: var(--wangsit-red);
       color: #ffffff;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 900;
       padding: 3px 10px;
       border-radius: 999px;
-      letter-spacing: 0.04em;
     }
 
     .bestie-tiers {
@@ -938,14 +874,14 @@
     }
 
     .bestie-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 15px 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px 16px;
     }
 
     .bestie-card-title {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--wangsit-gold-bright);
       margin-bottom: 6px;
@@ -953,23 +889,23 @@
 
     .bestie-list {
       list-style: none;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: #e2e8f0;
       display: grid;
-      gap: 5px;
+      gap: 4px;
     }
 
-    /* Interactive Calculator + Quick Chips */
+    /* Interactive Calculator with Clear Breakdown */
     .calc-public-box {
       margin-top: 16px;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-left: 5px solid var(--wangsit-gold);
-      border-radius: 22px;
+      border-left: 4px solid var(--wangsit-gold);
+      border-radius: 20px;
       padding: 20px;
       box-shadow: var(--card-shadow);
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+      grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.9fr);
       gap: 16px 20px;
       align-items: stretch;
       max-width: 100%;
@@ -1009,7 +945,7 @@
 
     .preset-chip {
       font-family: inherit;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 800;
       padding: 5px 12px;
       border-radius: 999px;
@@ -1017,11 +953,6 @@
       background: var(--surface-soft);
       color: var(--text);
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-    }
-
-    .preset-chip:hover {
-      border-color: var(--wangsit-gold);
     }
 
     .preset-chip.active {
@@ -1034,10 +965,6 @@
       background: var(--wangsit-gold);
       color: #071738;
       border-color: var(--wangsit-gold);
-    }
-
-    .preset-chip:active {
-      transform: scale(0.95);
     }
 
     .calc-select, .calc-num {
@@ -1078,26 +1005,38 @@
       padding: 15px 16px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      text-align: right;
+      justify-content: space-between;
+      gap: 8px;
       min-width: 0;
     }
 
+    .calc-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-breakdown-row strong.saving-text {
+      color: var(--wangsit-red);
+    }
+
+    .calc-total-divider {
+      border-top: 1px dashed var(--line);
+      padding-top: 8px;
+      text-align: right;
+    }
+
     .calc-result-val {
-      font-size: 1.36rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--wangsit-navy);
       font-variant-numeric: tabular-nums;
       line-height: 1.25;
       margin-top: 2px;
-    }
-
-    .calc-disc-badge {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--wangsit-red);
     }
 
     .calc-group-sub {
@@ -1107,6 +1046,7 @@
       color: var(--muted);
       font-variant-numeric: tabular-nums;
       line-height: 1.4;
+      text-align: right;
     }
 
     .calc-note {
@@ -1166,7 +1106,7 @@
       margin-right: 3px;
     }
 
-    /* Bento Grid for Milestone & Keunggulan */
+    /* Bento Grid */
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -1176,23 +1116,16 @@
     .bento-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 20px;
       box-shadow: var(--card-shadow);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
-    }
-
-    .bento-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--wangsit-gold);
     }
 
     .bento-span-7 { grid-column: span 7; }
     .bento-span-5 { grid-column: span 5; }
-    .bento-span-4 { grid-column: span 4; }
 
     @media (max-width: 860px) {
-      .bento-span-7, .bento-span-5, .bento-span-4 {
+      .bento-span-7, .bento-span-5 {
         grid-column: span 12;
       }
     }
@@ -1201,13 +1134,13 @@
       font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--wangsit-red);
       margin-bottom: 5px;
     }
 
     .bento-title {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
       margin-bottom: 10px;
       color: var(--text);
@@ -1216,8 +1149,8 @@
     .bento-stat-pill {
       display: inline-block;
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 900;
+      font-size: 0.75rem;
+      font-weight: 800;
       background: var(--wangsit-gold-soft);
       color: var(--wangsit-navy);
       padding: 4px 11px;
@@ -1235,13 +1168,13 @@
     .story-list strong { color: var(--text); }
 
     /* Master Tutor */
-    .mt-section { padding: 14px 0 34px; }
+    .mt-section { padding: 12px 0 34px; }
 
     .mt-heading {
       text-align: center;
-      font-size: 1.48rem;
+      font-size: 1.44rem;
       font-weight: 900;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       margin-bottom: 6px;
     }
 
@@ -1265,23 +1198,17 @@
     .mt-card {
       background: linear-gradient(180deg, #0e2c66 0%, #071738 100%);
       color: #ffffff;
-      border: 1px solid rgba(255, 214, 46, 0.35);
-      border-radius: 22px;
+      border: 1px solid rgba(255, 214, 46, 0.32);
+      border-radius: 20px;
       padding: 22px 20px;
       box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
-    }
-
-    .mt-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--wangsit-gold-bright);
     }
 
     .mt-avatar-ring {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--wangsit-gold-bright), var(--wangsit-red));
       padding: 3px;
@@ -1294,7 +1221,7 @@
       border-radius: 50%;
       background: #0b2454;
       color: #ffffff;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 900;
       display: grid;
       place-items: center;
@@ -1302,7 +1229,7 @@
 
     .mt-name {
       text-align: center;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
     }
 
@@ -1311,7 +1238,7 @@
       font-size: 0.78rem;
       color: #cbd5e1;
       padding-bottom: 12px;
-      border-bottom: 1px dashed rgba(245, 184, 0, 0.35);
+      border-bottom: 1px dashed rgba(245, 184, 0, 0.3);
       margin-bottom: 12px;
     }
 
@@ -1353,8 +1280,8 @@
     /* FAQ */
     .faq-band {
       background: linear-gradient(180deg, #0b2454 0%, #071738 100%);
-      border-top: 4px solid var(--wangsit-gold);
-      padding: 40px 18px;
+      border-top: 3px solid var(--wangsit-gold);
+      padding: 38px 18px;
       color: #ffffff;
     }
 
@@ -1365,7 +1292,7 @@
 
     .faq-title {
       text-align: center;
-      font-size: 1.42rem;
+      font-size: 1.4rem;
       font-weight: 900;
       margin-bottom: 20px;
     }
@@ -1379,7 +1306,7 @@
       color: #0b2454;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     }
 
     .faq-q {
@@ -1471,12 +1398,12 @@
       bottom: 0;
       z-index: 45;
       background: var(--glass);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
       padding: 10px 16px;
       transform: translateY(100%);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 -6px 22px rgba(7, 23, 56, 0.14);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -6px 20px rgba(7, 23, 56, 0.12);
     }
 
     .sticky-bottom-bar.visible {
@@ -1507,17 +1434,16 @@
 
     .sticky-price-val {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: var(--text);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Scroll Reveal */
     .reveal-item {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .reveal-item.is-visible {
@@ -1639,7 +1565,7 @@
         <div class="hero-visual-card">
           <div class="hv-top">
             <span class="hv-tag">WHY WANGSIT?</span>
-            <span style="font-size:0.74rem; color:#ffd62e; font-weight:800;">Anti Hafalan Kosong</span>
+            <span style="font-size:0.73rem; color:#ffd62e; font-weight:800;">Anti Hafalan Kosong</span>
           </div>
           <ul class="hv-list">
             <li>
@@ -1685,7 +1611,7 @@
           <div class="dock-text">Bimbel Rutin (Minggu)</div>
         </a>
         <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('3000000')">
-          <div class="dock-ico" style="background:#e11d2a; color:#ffffff;">SNBT</div>
+          <div class="dock-ico" style="background:#d9232e; color:#ffffff;">SNBT</div>
           <div class="dock-text">Holiday Camp Intensif</div>
         </a>
         <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('4500000')">
@@ -1697,7 +1623,7 @@
           <div class="dock-text">Tutor &amp; Mentor Inti</div>
         </a>
         <a href="#sec-faq" class="dock-item">
-          <div class="dock-ico" style="background:#e11d2a; color:#ffd62e;">FAQ</div>
+          <div class="dock-ico" style="background:#d9232e; color:#ffd62e;">FAQ</div>
           <div class="dock-text">Tanya Jawab Program</div>
         </a>
       </div>
@@ -1715,7 +1641,7 @@
         </div>
 
         <div class="paket-carousel" id="paket-carousel">
-          <div class="paket-card pk-mint reveal-item" data-pkg-val="2000000">
+          <div class="paket-card reveal-item" data-pkg-val="2000000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">Bimbel Bulanan · Tiap Minggu</span>
@@ -1744,7 +1670,7 @@
             </div>
           </div>
 
-          <div class="paket-card pk-navy reveal-item" data-pkg-val="3000000">
+          <div class="paket-card reveal-item" data-pkg-val="3000000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">21–23 Des · Kebayoran Park Hotel</span>
@@ -1773,7 +1699,7 @@
             </div>
           </div>
 
-          <div class="paket-card pk-gold reveal-item" data-pkg-val="4500000">
+          <div class="paket-card reveal-item" data-pkg-val="4500000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">Karantina Penuh</span>
@@ -1802,7 +1728,7 @@
             </div>
           </div>
 
-          <div class="paket-card pk-red reveal-item" data-pkg-val="350000">
+          <div class="paket-card reveal-item" data-pkg-val="350000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">Simulasi &amp; Evaluasi</span>
@@ -1831,7 +1757,7 @@
             </div>
           </div>
 
-          <div class="paket-card pk-slate reveal-item" data-pkg-val="250000">
+          <div class="paket-card reveal-item" data-pkg-val="250000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">Materi Cetak</span>
@@ -1873,11 +1799,11 @@
           <div class="bestie-top">
             <div>
               <span class="bestie-badge">BRING YOUR BESTIE!</span>
-              <div style="font-size:1.02rem; font-weight:900; margin-top:6px;">
+              <div style="font-size:1rem; font-weight:900; margin-top:6px;">
                 Holiday Camp Road to SNBT 2027 · Ajak Circle Lu, Diskon Sampai 10%
               </div>
             </div>
-            <div style="font-size:0.76rem; color:#ffd62e; font-weight:800;">
+            <div style="font-size:0.75rem; color:#ffd62e; font-weight:800;">
               21–23 Desember 2026 · Kebayoran Park Hotel
             </div>
           </div>
@@ -1905,7 +1831,7 @@
         <div class="calc-public-box reveal-item" id="calc-box">
           <div class="calc-head">
             <div style="font-size:0.72rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;">Simulasi Biaya Interaktif</div>
-            <div style="font-size:1rem; font-weight:800;">Hitung Total Biaya &amp; Diskon Bring Your Bestie</div>
+            <div style="font-size:0.98rem; font-weight:800;">Hitung Total Biaya &amp; Diskon Bring Your Bestie</div>
           </div>
 
           <div class="calc-controls">
@@ -1936,10 +1862,22 @@
           </div>
 
           <div class="calc-summary-card">
-            <div style="font-size:0.72rem; color:var(--muted);" id="pub-total-label">Estimasi Total</div>
-            <div class="calc-result-val" id="pub-total-out">Rp 2.000.000</div>
-            <div class="calc-disc-badge" id="pub-disc-info"></div>
-            <div class="calc-group-sub" id="pub-group-info"></div>
+            <div>
+              <div class="calc-breakdown-row">
+                <span>Acuan Biaya</span>
+                <strong id="calc-base-out">Rp 2.000.000</strong>
+              </div>
+              <div class="calc-breakdown-row" style="margin-top:4px;">
+                <span id="calc-disc-label">Potongan Promo</span>
+                <strong class="saving-text" id="calc-disc-out">Rp 0</strong>
+              </div>
+            </div>
+
+            <div class="calc-total-divider">
+              <div style="font-size:0.71rem; color:var(--muted);" id="pub-total-label">Estimasi Total</div>
+              <div class="calc-result-val" id="pub-total-out">Rp 2.000.000</div>
+              <div class="calc-group-sub" id="pub-group-info"></div>
+            </div>
           </div>
 
           <div class="calc-note">
@@ -2001,7 +1939,7 @@
         <div class="mt-grid">
           <div class="mt-card reveal-item">
             <div class="mt-avatar-ring">
-              <div class="mt-avatar-inner" style="background:#e11d2a;">OJ</div>
+              <div class="mt-avatar-inner" style="background:#d9232e;">OJ</div>
             </div>
             <div class="mt-name">Om Jero</div>
             <div class="mt-role">Lead Tutor &amp; Penulis Utama Wangsit</div>
@@ -2203,7 +2141,7 @@
       if (counterRafId) cancelAnimationFrame(counterRafId);
       const startValue = currentDisplayedAmount;
       const diff = targetValue - startValue;
-      const duration = 280;
+      const duration = 260;
       const startTime = performance.now();
 
       function step(now) {
@@ -2233,20 +2171,20 @@
         return { rate: 0, label: "", friendsInvited: 0 };
       }
       if (role === "invited") {
-        return { rate: INVITED_FLAT_DISCOUNT, label: "Diskon Flat 5% (Yang Diajak)", friendsInvited: 0 };
+        return { rate: INVITED_FLAT_DISCOUNT, label: "Flat 5% (Yang Diajak)", friendsInvited: 0 };
       }
       if (role === "inviter") {
         const friendsInvited = Math.max(0, qty - 1);
         if (friendsInvited >= 4) {
-          return { rate: 0.10, label: `Diskon 10% Pengajak (${qty} org · ajak ${friendsInvited} teman)`, friendsInvited };
+          return { rate: 0.10, label: `10% Pengajak (${qty} org · ajak ${friendsInvited} teman)`, friendsInvited };
         }
         if (friendsInvited >= 2) {
-          return { rate: 0.075, label: `Diskon 7,5% Pengajak (${qty} org · ajak ${friendsInvited} teman)`, friendsInvited };
+          return { rate: 0.075, label: `7,5% Pengajak (${qty} org · ajak ${friendsInvited} teman)`, friendsInvited };
         }
         if (friendsInvited >= 1) {
-          return { rate: 0.05, label: `Diskon 5% Pengajak (${qty} org · ajak 1 teman)`, friendsInvited };
+          return { rate: 0.05, label: `5% Pengajak (${qty} org · ajak 1 teman)`, friendsInvited };
         }
-        return { rate: 0, label: "Isi ≥2 orang (ajak ≥1 teman) untuk diskon pengajak", friendsInvited: 0 };
+        return { rate: 0, label: "Isi ≥2 org untuk diskon pengajak", friendsInvited: 0 };
       }
       return { rate: 0, label: "", friendsInvited: 0 };
     }
@@ -2346,24 +2284,27 @@
       const role = document.getElementById("bestie-role").value;
       const disc = getBestieDiscountRate(pkgSel.value, qty, role);
 
+      const baseOut = document.getElementById("calc-base-out");
+      const discLabelEl = document.getElementById("calc-disc-label");
+      const discOut = document.getElementById("calc-disc-out");
       const labelEl = document.getElementById("pub-total-label");
-      const discEl = document.getElementById("pub-disc-info");
       const groupEl = document.getElementById("pub-group-info");
       const stickyLabelEl = document.getElementById("sticky-pkg-label");
 
       if (role === "inviter" && String(pkgSel.value) === "3000000" && isPromoActive()) {
         const inviterFee = Math.round(price * (1 - disc.rate));
+        const inviterSaving = price - inviterFee;
         const friendsCount = Math.max(0, qty - 1);
         const invitedPerPersonFee = Math.round(price * (1 - INVITED_FLAT_DISCOUNT));
         const friendsSubtotal = friendsCount * invitedPerPersonFee;
         const groupCombined = inviterFee + friendsSubtotal;
 
+        if (baseOut) baseOut.textContent = formatRp(price);
+        if (discLabelEl) discLabelEl.textContent = disc.label || "Potongan Promo";
+        if (discOut) discOut.textContent = inviterSaving > 0 ? `- ${formatRp(inviterSaving)}` : "Rp 0";
         labelEl.textContent = "Estimasi Biaya Pengajak";
         if (stickyLabelEl) stickyLabelEl.textContent = "Holiday Camp · Biaya Pengajak";
         animateCurrencyValue(inviterFee);
-        discEl.textContent = disc.rate > 0
-          ? `${disc.label} (dari ${formatRp(price)})`
-          : disc.label;
 
         if (friendsCount > 0) {
           groupEl.textContent = `Total rombongan ${qty} org (1 pengajak ${formatRp(inviterFee)} + ${friendsCount} teman diskon 5% @${formatRp(invitedPerPersonFee)}): ${formatRp(groupCombined)}`;
@@ -2375,12 +2316,15 @@
 
       if (role === "invited" && String(pkgSel.value) === "3000000" && isPromoActive()) {
         const invitedPerPersonFee = Math.round(price * (1 - INVITED_FLAT_DISCOUNT));
+        const perPersonSaving = price - invitedPerPersonFee;
         const groupCombined = invitedPerPersonFee * qty;
 
+        if (baseOut) baseOut.textContent = formatRp(price);
+        if (discLabelEl) discLabelEl.textContent = disc.label;
+        if (discOut) discOut.textContent = `- ${formatRp(perPersonSaving)}`;
         labelEl.textContent = "Estimasi Biaya / Peserta (Yang Diajak)";
         if (stickyLabelEl) stickyLabelEl.textContent = "Holiday Camp · Yang Diajak (Diskon 5%)";
         animateCurrencyValue(invitedPerPersonFee);
-        discEl.textContent = `${disc.label} (dari ${formatRp(price)}/peserta)`;
         groupEl.textContent = qty > 1
           ? `Total ${qty} peserta yang diajak (${qty} × ${formatRp(invitedPerPersonFee)}): ${formatRp(groupCombined)}`
           : "";
@@ -2388,11 +2332,15 @@
       }
 
       const subtotal = price * qty;
-      const finalTotal = Math.round(subtotal * (1 - disc.rate));
+      const savingAmount = Math.round(subtotal * disc.rate);
+      const finalTotal = subtotal - savingAmount;
+
+      if (baseOut) baseOut.textContent = formatRp(subtotal);
+      if (discLabelEl) discLabelEl.textContent = disc.label || "Potongan Promo";
+      if (discOut) discOut.textContent = savingAmount > 0 ? `- ${formatRp(savingAmount)}` : "Rp 0";
       labelEl.textContent = "Estimasi Total";
       if (stickyLabelEl) stickyLabelEl.textContent = pkgSel.selectedOptions[0].text.split("—")[0].trim();
       animateCurrencyValue(finalTotal);
-      discEl.textContent = disc.rate > 0 ? `${disc.label} (dari ${formatRp(subtotal)})` : disc.label;
       groupEl.textContent = "";
     };
 
@@ -2501,7 +2449,6 @@
       themeBtn.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
     });
 
-    /* Scroll Reveal Observer */
     const revealEls = document.querySelectorAll(".reveal-item");
     if ("IntersectionObserver" in window && revealEls.length) {
       const revealObserver = new IntersectionObserver(
@@ -2516,14 +2463,13 @@
         { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
       );
       revealEls.forEach((el, idx) => {
-        el.style.transitionDelay = `${Math.min(idx % 4, 3) * 65}ms`;
+        el.style.transitionDelay = `${Math.min(idx % 4, 3) * 55}ms`;
         revealObserver.observe(el);
       });
     } else {
       revealEls.forEach((el) => el.classList.add("is-visible"));
     }
 
-    /* Sticky Bottom Action Bar Visibility */
     const stickyBar = document.getElementById("sticky-bottom-bar");
     const heroSection = document.querySelector(".rg-hero");
     function updateStickyBar() {
