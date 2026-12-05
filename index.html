@@ -2311,6 +2311,7 @@
 
   <script>
     const ADMIN_WA_NUMBER = "628999327082";
+    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxry5xcKjnw338CJ56AJNY8Pr_mjw2InwmdZ6cdSVkP_N99m5YBID1UGVXIl0id-s9w/exec";
     const MAX_QTY = 100;
     const INVITED_FLAT_DISCOUNT = 0.05;
 
@@ -2491,6 +2492,22 @@
       return { rate: 0, label: "", friendsInvited: 0 };
     }
 
+    function logLeadToSheet(payload) {
+      if (!APPS_SCRIPT_WEB_APP_URL) return;
+      const body = JSON.stringify(payload);
+      if (navigator.sendBeacon) {
+        const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+        navigator.sendBeacon(APPS_SCRIPT_WEB_APP_URL, blob);
+        return;
+      }
+      fetch(APPS_SCRIPT_WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body
+      }).catch(() => {});
+    }
+
     function redirectToWhatsApp(message) {
       const url = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener");
@@ -2502,6 +2519,15 @@
     };
 
     window.openWaWithPackage = function (pkgName) {
+      logLeadToSheet({
+        source: "kartu_paket_wa",
+        phone: "-",
+        pkg: pkgName,
+        qty: 1,
+        promo: "N/A",
+        total: "-",
+        extra: "Klik Daftar WA dari kartu/sheet"
+      });
       const msg = `Halo Admin Bimbel Wangsit, saya tertarik mendaftar program:\n• Paket: ${pkgName}\n\nMohon info detail jadwal dan cara registrasinya.`;
       redirectToWhatsApp(msg);
     };
@@ -2520,6 +2546,17 @@
       const promoLine = disc.label ? `\n• Promo Bestie: ${disc.label}` : "";
       const groupLine = groupText ? `\n• ${groupText}` : "";
       const unitLabel = String(pkgVal) === "2000000" ? "bulan/anak" : "peserta";
+
+      logLeadToSheet({
+        source: "kalkulator_estimasi",
+        phone: "-",
+        pkg: pkgText,
+        qty: qty,
+        promo: disc.label || "Tanpa Promo",
+        total: total,
+        extra: groupText || ""
+      });
+
       const msg = `Halo Admin Bimbel Wangsit, saya ingin konfirmasi kuota & pendaftaran:\n• Paket: ${pkgText}\n• Jumlah (${unitLabel}): ${qty}${promoLine}\n• Estimasi Biaya: ${total}${groupLine}\n\nMohon info langkah selanjutnya.`;
       redirectToWhatsApp(msg);
     };
@@ -2791,6 +2828,17 @@
 
       clearLeadFeedback();
       const pkgText = document.getElementById("pub-pkg-select").selectedOptions[0].text;
+
+      logLeadToSheet({
+        source: "quick_lead_hero",
+        phone: "+62" + cleaned,
+        pkg: pkgText,
+        qty: 1,
+        promo: "N/A",
+        total: "-",
+        extra: ""
+      });
+
       const msg = `Halo Admin Bimbel Wangsit, saya calon peserta/orang tua (+62 ${cleaned}) ingin meminta info jadwal & kuota untuk:\n• Paket: ${pkgText}`;
       redirectToWhatsApp(msg);
     };
