@@ -1509,12 +1509,12 @@
       cursor: pointer;
     }
 
-    /* Package Bottom Sheet Drawer */
+    /* Package Detail Bottom Sheet Drawer & Registration Page Modal */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(4, 10, 24, 0.62);
+      background: rgba(4, 10, 24, 0.65);
       backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
@@ -1535,7 +1535,7 @@
     .sheet-panel {
       width: 100%;
       max-width: 540px;
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
       color: var(--text);
@@ -1543,6 +1543,11 @@
       border-radius: 22px 22px 18px 18px;
       padding: 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .reg-panel {
+      max-width: 680px;
+      max-height: 92vh;
     }
 
     .sheet-handle {
@@ -1606,6 +1611,118 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: flex-end;
+    }
+
+    .reg-form-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .reg-field-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .reg-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .reg-req {
+      color: var(--wangsit-red);
+      font-weight: 900;
+    }
+
+    .reg-help {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .reg-input, .reg-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .reg-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .reg-radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .reg-radio-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .reg-checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .reg-checkbox-row input {
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .reg-gform-link {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--wangsit-navy);
+      text-decoration: underline;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .reg-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .reg-status.show {
+      display: block;
+    }
+
+    .reg-status.err {
+      background: var(--wangsit-red-soft);
+      color: var(--wangsit-red);
+    }
+
+    .reg-status.ok {
+      background: var(--wangsit-gold-soft);
+      color: var(--wangsit-navy);
     }
 
     .reveal-item {
@@ -1833,7 +1950,7 @@
               <span>Per Bulan</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('2000000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)')">Daftar WA →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)')">Daftar →</button>
               </div>
             </div>
           </div>
@@ -1862,7 +1979,7 @@
               <span>Full Board</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('3000000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)')">Daftar WA →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)')">Daftar →</button>
               </div>
             </div>
           </div>
@@ -1891,7 +2008,7 @@
               <span>Intensif</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('4500000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)')">Daftar WA →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)')">Daftar →</button>
               </div>
             </div>
           </div>
@@ -1920,7 +2037,7 @@
               <span>Evaluasi Skor</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('350000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)')">Daftar WA →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)')">Daftar →</button>
               </div>
             </div>
           </div>
@@ -1949,7 +2066,7 @@
               <span>Kurikulum Inti</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('250000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)')">Pesan WA →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)')">Pesan →</button>
               </div>
             </div>
           </div>
@@ -2289,7 +2406,7 @@
   </div>
 
   <!-- Package Detail Bottom Sheet -->
-  <div class="sheet-backdrop" id="pkg-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onclick="handleBackdropClick(event)">
+  <div class="sheet-backdrop" id="pkg-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onclick="handleBackdropClick(event, 'pkg-sheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
@@ -2304,8 +2421,106 @@
       <ul class="sheet-bullets" id="sheet-bullets"></ul>
       <div class="sheet-footer-actions">
         <button type="button" class="pk-calc-btn" id="sheet-calc-btn">Hitung Biaya</button>
-        <button type="button" class="btn-gold-pill" id="sheet-wa-btn">Daftar via WA →</button>
+        <button type="button" class="btn-gold-pill" id="sheet-reg-btn">Form Pendaftaran →</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Registration Page Modal -->
+  <div class="sheet-backdrop" id="reg-page-modal" role="dialog" aria-modal="true" aria-labelledby="reg-page-title" onclick="handleBackdropClick(event, 'reg-page-modal')">
+    <div class="sheet-panel reg-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div style="font-size:0.7rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;" id="reg-selected-pkg-badge">Paket Terpilih</div>
+          <h3 class="sheet-title" id="reg-page-title">Formulir Pendaftaran Peserta</h3>
+        </div>
+        <button type="button" class="sheet-close-btn" onclick="closeRegistrationPage()" aria-label="Tutup halaman pendaftaran">✕</button>
+      </div>
+
+      <form id="wangsit-reg-form" class="reg-form-grid" onsubmit="handleRegistrationSubmit(event)" novalidate>
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-email">Email <span class="reg-req">*</span></label>
+          <input type="email" id="reg-email" class="reg-input" placeholder="Email Anda" required />
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-fullname">NAMA LENGKAP <span class="reg-req">*</span></label>
+          <input type="text" id="reg-fullname" class="reg-input" placeholder="Jawaban Anda" required />
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-nickname">NAMA PANGGILAN <span class="reg-req">*</span></label>
+          <input type="text" id="reg-nickname" class="reg-input" placeholder="Jawaban Anda" required />
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-school">ASAL SEKOLAH <span class="reg-req">*</span></label>
+          <input type="text" id="reg-school" class="reg-input" placeholder="Jawaban Anda" required />
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-wa-peserta">NOMOR WHATSAPP PESERTA <span class="reg-req">*</span></label>
+          <input type="tel" id="reg-wa-peserta" class="reg-input" placeholder="08xxxxxxxxxx / 628xxxxxxxxxx" required />
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-parent-name">NAMA PANGGILAN ORANG TUA <span class="reg-req">*</span></label>
+          <input type="text" id="reg-parent-name" class="reg-input" placeholder="Jawaban Anda" required />
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-wa-ortu">NOMOR WHATSAPP ORANG TUA <span class="reg-req">*</span></label>
+          <input type="tel" id="reg-wa-ortu" class="reg-input" placeholder="08xxxxxxxxxx / 628xxxxxxxxxx" required />
+        </div>
+
+        <div class="reg-field-card">
+          <span class="reg-label">JENIS KELAMIN <span class="reg-req">*</span></span>
+          <div class="reg-radio-group">
+            <label><input type="radio" name="reg-gender" value="PEREMPUAN" required /> PEREMPUAN</label>
+            <label><input type="radio" name="reg-gender" value="LAKI LAKI" required /> LAKI LAKI</label>
+          </div>
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-roommate">Request teman kamar (sekamar hanya 2 orang) *opsional</label>
+          <input type="text" id="reg-roommate" class="reg-input" placeholder="Jawaban Anda" />
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-major">PILIHAN KAMPUS DAN JURUSAN <span class="reg-req">*</span></label>
+          <div class="reg-help">Cth :
+1. Akuntansi - Universitas Indonesia
+2. Ilmu Administrasi Fiskal - Unpad
+3. (kalau tidak ambil pilihan ketiga "-")</div>
+          <textarea id="reg-major" class="reg-textarea" placeholder="Jawaban Anda" required></textarea>
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-photo">FOTO DIRI (formal/bebas) <span class="reg-req">*</span></label>
+          <div class="reg-help">Upload 1 file yang didukung: PDF, document, drawing, atau image. Maks 10 MB.</div>
+          <input type="file" id="reg-photo" class="reg-input" accept=".pdf,.doc,.docx,image/*" required />
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7hrSIAj3jPaCGRZgto8aqXsftotXlKiAm3o5VNVxMTNAftA/viewform" target="_blank" rel="noopener" class="reg-gform-link">
+            Buka Form Google Resmi (jika ingin upload langsung ke Form Drive) →
+          </a>
+        </div>
+
+        <div class="reg-field-card">
+          <span class="reg-label">PERNYATAAN PERSETUJUAN <span class="reg-req">*</span></span>
+          <div class="reg-help">Setelah ini pihak panitia akan menghubungi melalui nomor whatsapp peserta/orang tua yang sudah di masukkan dalam form ini untuk detail dan informasi lebih lanjut.</div>
+          <label class="reg-checkbox-row" style="margin-top:4px;">
+            <input type="checkbox" id="reg-agree" required />
+            <span>DENGAN INI SAYA BERSEDIA MEMATUHI SELURUH SYARAT DAN KETENTUAN YANG DIATUR OLEH PANITIA</span>
+          </label>
+        </div>
+
+        <div class="reg-status" id="reg-status-box" role="status" aria-live="polite"></div>
+
+        <div class="sheet-footer-actions">
+          <button type="button" class="pk-calc-btn" onclick="closeRegistrationPage()">Batal</button>
+          <button type="submit" class="btn-gold-pill" id="reg-submit-btn">Kirim Pendaftaran →</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2314,9 +2529,12 @@
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxry5xcKjnw338CJ56AJNY8Pr_mjw2InwmdZ6cdSVkP_N99m5YBID1UGVXIl0id-s9w/exec";
     const MAX_QTY = 100;
     const INVITED_FLAT_DISCOUNT = 0.05;
+    const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
     /* Promo tayang sampai 20 Desember 2026; berhenti otomatis mulai 21 Desember 2026 pukul 00:00:00 waktu lokal */
     const PROMO_END_AT = new Date(2026, 11, 21, 0, 0, 0);
+
+    let activeRegistrationPackage = "Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)";
 
     const PACKAGE_DETAILS = {
       rutin: {
@@ -2503,6 +2721,7 @@
       fetch(APPS_SCRIPT_WEB_APP_URL, {
         method: "POST",
         mode: "no-cors",
+        keepalive: true,
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body
       }).catch(() => {});
@@ -2518,18 +2737,95 @@
       redirectToWhatsApp(msg);
     };
 
-    window.openWaWithPackage = function (pkgName) {
+    window.openRegistrationPage = function (pkgName) {
+      activeRegistrationPackage = pkgName || activeRegistrationPackage;
+      const badgeEl = document.getElementById("reg-selected-pkg-badge");
+      const statusBox = document.getElementById("reg-status-box");
+      if (badgeEl) badgeEl.textContent = `Paket: ${activeRegistrationPackage}`;
+      if (statusBox) {
+        statusBox.className = "reg-status";
+        statusBox.textContent = "";
+      }
+      const modal = document.getElementById("reg-page-modal");
+      if (modal) modal.classList.add("open");
+    };
+
+    window.closeRegistrationPage = function () {
+      const modal = document.getElementById("reg-page-modal");
+      if (modal) modal.classList.remove("open");
+    };
+
+    function showRegStatus(type, text) {
+      const box = document.getElementById("reg-status-box");
+      if (!box) return;
+      box.className = `reg-status show ${type}`;
+      box.textContent = text;
+    }
+
+    window.handleRegistrationSubmit = function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("reg-email").value.trim();
+      const fullname = document.getElementById("reg-fullname").value.trim();
+      const nickname = document.getElementById("reg-nickname").value.trim();
+      const school = document.getElementById("reg-school").value.trim();
+      const waPeserta = document.getElementById("reg-wa-peserta").value.trim();
+      const parentName = document.getElementById("reg-parent-name").value.trim();
+      const waOrtu = document.getElementById("reg-wa-ortu").value.trim();
+      const genderEl = document.querySelector('input[name="reg-gender"]:checked');
+      const gender = genderEl ? genderEl.value : "";
+      const roommate = document.getElementById("reg-roommate").value.trim();
+      const major = document.getElementById("reg-major").value.trim();
+      const photoInput = document.getElementById("reg-photo");
+      const photoFile = photoInput && photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
+      const agreed = document.getElementById("reg-agree").checked;
+
+      if (!email || !fullname || !nickname || !school || !waPeserta || !parentName || !waOrtu || !gender || !major) {
+        showRegStatus("err", "Lengkapi semua pertanyaan wajib bertanda (*).");
+        return;
+      }
+
+      if (!photoFile) {
+        showRegStatus("err", "Pilih file FOTO DIRI terlebih dahulu (maks. 10 MB).");
+        return;
+      }
+
+      if (photoFile.size > MAX_FILE_BYTES) {
+        showRegStatus("err", "Ukuran file FOTO DIRI melebihi batas maksimal 10 MB.");
+        return;
+      }
+
+      if (!agreed) {
+        showRegStatus("err", "Centang pernyataan persetujuan terlebih dahulu.");
+        return;
+      }
+
+      const extraSummary = [
+        `Email: ${email}`,
+        `Nama: ${fullname} (${nickname})`,
+        `Sekolah: ${school}`,
+        `Gender: ${gender}`,
+        `WA Ortu: ${waOrtu} (${parentName})`,
+        `Kamar: ${roommate || "-"}`,
+        `Prodi: ${major.replace(/\s+/g, " ")}`,
+        `File Foto: ${photoFile.name} (${Math.round(photoFile.size / 1024)} KB)`,
+        `Setuju: Ya`
+      ].join(" | ");
+
       logLeadToSheet({
-        source: "kartu_paket_wa",
-        phone: "-",
-        pkg: pkgName,
+        source: "page_pendaftaran_form",
+        phone: waPeserta,
+        pkg: activeRegistrationPackage,
         qty: 1,
-        promo: "N/A",
+        promo: "Sesuai Form",
         total: "-",
-        extra: "Klik Daftar WA dari kartu/sheet"
+        extra: extraSummary
       });
-      const msg = `Halo Admin Bimbel Wangsit, saya tertarik mendaftar program:\n• Paket: ${pkgName}\n\nMohon info detail jadwal dan cara registrasinya.`;
-      redirectToWhatsApp(msg);
+
+      showRegStatus(
+        "ok",
+        `Data pendaftaran ${fullname} sudah dikirim ke Spreadsheet. Jika file foto "${photoFile.name}" belum diupload lewat Form Google resmi, klik link di atas untuk mengupload file ke Drive.`
+      );
     };
 
     window.sendCalcToWa = function () {
@@ -2660,7 +2956,7 @@
 
         if (baseOut) baseOut.textContent = formatRp(price);
         if (discLabelEl) discLabelEl.textContent = disc.label;
-        if (discOut) discOut.textContent = `- ${formatRp(perPersonSaving)}`;
+        if (discOut) discOut.textContent = perPersonSaving > 0 ? `- ${formatRp(perPersonSaving)}` : "Rp 0";
         labelEl.textContent = "Estimasi Biaya / Peserta (Yang Diajak)";
         if (stickyLabelEl) stickyLabelEl.textContent = "Holiday Camp · Yang Diajak (Diskon 5%)";
         animateCurrencyValue(invitedPerPersonFee);
@@ -2776,8 +3072,9 @@
         jumpToCalcWithPkg(data.pkgValue);
       };
 
-      document.getElementById("sheet-wa-btn").onclick = () => {
-        openWaWithPackage(data.waLabel);
+      document.getElementById("sheet-reg-btn").onclick = () => {
+        closePackageSheet();
+        openRegistrationPage(data.waLabel);
       };
 
       backdrop.classList.add("open");
@@ -2788,14 +3085,18 @@
       if (backdrop) backdrop.classList.remove("open");
     };
 
-    window.handleBackdropClick = function (e) {
-      if (e.target && e.target.id === "pkg-sheet") {
-        closePackageSheet();
+    window.handleBackdropClick = function (e, modalId) {
+      if (e.target && e.target.id === modalId) {
+        if (modalId === "reg-page-modal") closeRegistrationPage();
+        else closePackageSheet();
       }
     };
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closePackageSheet();
+      if (e.key === "Escape") {
+        closePackageSheet();
+        closeRegistrationPage();
+      }
     });
 
     window.toggleFaq = function (btn) {
