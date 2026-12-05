@@ -11,43 +11,48 @@
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
   <title>Bimbel Wangsit — Om Jero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f3f6fb;
       --surface: #ffffff;
-      --surface-soft: #eef2f8;
-      --line: #dde4ef;
-      --text: #0b2454;
-      --muted: #4b5d7a;
+      --surface-soft: #eef3fa;
+      --line: #dce4f0;
+      --text: #091e47;
+      --muted: #4a5d7c;
 
       --wangsit-navy: #0b2454;
-      --wangsit-navy-2: #14387d;
-      --wangsit-navy-deep: #071738;
+      --wangsit-navy-2: #153b85;
+      --wangsit-navy-deep: #06132e;
       --wangsit-gold: #f5b800;
-      --wangsit-gold-bright: #ffd426;
-      --wangsit-gold-soft: #fff6d1;
-      --wangsit-red: #d9232e;
-      --wangsit-red-soft: #ffe4e6;
-      --card-shadow: 0 8px 24px rgba(11, 36, 84, 0.07);
+      --wangsit-gold-bright: #ffd62e;
+      --wangsit-gold-soft: #fff5cc;
+      --wangsit-red: #e11d2a;
+      --wangsit-red-soft: #ffe4e7;
+      --card-shadow: 0 10px 28px rgba(9, 30, 71, 0.07);
+      --glass: rgba(255, 255, 255, 0.82);
     }
 
     body.dark {
-      --bg: #070e1d;
-      --surface: #0e1a33;
-      --surface-soft: #152445;
-      --line: #21345c;
+      --bg: #060c19;
+      --surface: #0d1830;
+      --surface-soft: #142342;
+      --line: #20335a;
       --text: #f8fafc;
-      --muted: #b0c0d8;
+      --muted: #b0c2dc;
 
       --wangsit-navy: #60a5fa;
       --wangsit-navy-2: #1d4ed8;
-      --wangsit-navy-deep: #050a14;
+      --wangsit-navy-deep: #040812;
       --wangsit-gold: #facc15;
       --wangsit-gold-bright: #fde047;
       --wangsit-gold-soft: rgba(250, 204, 21, 0.16);
       --wangsit-red: #fb7185;
       --wangsit-red-soft: rgba(251, 113, 133, 0.18);
-      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      --glass: rgba(13, 24, 48, 0.84);
     }
 
     * {
@@ -66,10 +71,15 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
+      padding-bottom: 72px;
+    }
+
+    h1, h2, h3, .brand-title, .pk-price, .calc-result-val, .mt-name {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
     }
 
     :focus-visible {
@@ -83,53 +93,80 @@
       padding: 0 18px;
     }
 
+    /* Promo Ticker */
     .promo-strip {
       background: var(--wangsit-navy-deep);
       color: #ffffff;
       border-bottom: 3px solid var(--wangsit-gold);
-      padding: 8px 16px;
+      padding: 8px 0;
       font-size: 0.76rem;
+      overflow: hidden;
     }
 
-    .promo-strip-inner {
-      max-width: 1120px;
-      margin: 0 auto;
+    .promo-marquee-track {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .promo-strip:hover .promo-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .promo-marquee-group {
+      display: flex;
       align-items: center;
-      gap: 10px 16px;
-      text-align: center;
+      gap: 24px;
+      padding-right: 24px;
+      white-space: nowrap;
+    }
+
+    .promo-pill-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     .promo-badge-tag {
       background: var(--wangsit-red);
       color: #ffffff;
       font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      letter-spacing: 0.03em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
     }
 
     .promo-cta-mini {
       background: var(--wangsit-gold);
       color: #071738;
       border: none;
-      padding: 4px 12px;
+      padding: 3px 11px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-decoration: none;
+      transition: transform 0.14s ease;
     }
 
+    .promo-cta-mini:active {
+      transform: scale(0.95);
+    }
+
+    /* Topbar */
     .topbar {
-      background: linear-gradient(90deg, #0b2454 0%, #14387d 100%);
+      background: linear-gradient(90deg, rgba(11, 36, 84, 0.96) 0%, rgba(20, 56, 125, 0.96) 100%);
+      backdrop-filter: blur(12px);
       color: #ffffff;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 3px 14px rgba(7, 23, 56, 0.18);
+      box-shadow: 0 4px 18px rgba(7, 23, 56, 0.2);
     }
 
     .topbar-inner {
@@ -155,7 +192,7 @@
       height: 34px;
       background: #ffffff;
       border: 2px solid var(--wangsit-gold);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 2px;
       display: grid;
       place-items: center;
@@ -177,7 +214,7 @@
     }
 
     .brand-title .gold { color: var(--wangsit-gold-bright); }
-    .brand-title .red { color: #ff5a65; }
+    .brand-title .red { color: #ff636e; }
     .brand-sub { font-size: 0.7rem; color: #dbeafe; }
 
     .rg-nav {
@@ -193,9 +230,9 @@
       font-weight: 600;
       color: #f1f5f9;
       text-decoration: none;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.16s ease, color 0.16s ease;
     }
 
     .rg-nav-link:hover {
@@ -218,21 +255,25 @@
       font-size: 0.78rem;
       font-weight: 800;
       border-radius: 999px;
-      padding: 8px 15px;
+      padding: 9px 16px;
       cursor: pointer;
       border: none;
-      background: var(--wangsit-gold);
+      background: linear-gradient(135deg, var(--wangsit-gold-bright) 0%, var(--wangsit-gold) 100%);
       color: #071738;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 14px rgba(245, 184, 0, 0.28);
       text-decoration: none;
       display: inline-block;
       white-space: nowrap;
-      transition: transform 0.12s ease, filter 0.15s ease;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
     }
 
     .btn-gold-pill:hover {
       filter: brightness(1.04);
-      transform: translateY(-1px);
+      transform: translateY(-1.5px);
+    }
+
+    .btn-gold-pill:active {
+      transform: scale(0.96);
     }
 
     .btn-ghost-pill {
@@ -243,14 +284,22 @@
       padding: 6px 12px;
       cursor: pointer;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      background: transparent;
+      background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
+      transition: transform 0.14s ease, background 0.15s ease;
     }
 
+    .btn-ghost-pill:active {
+      transform: scale(0.95);
+    }
+
+    /* Hero + Ambient Glow */
     .rg-hero {
-      background: linear-gradient(120deg, #071738 0%, #0b2454 52%, #183f8c 100%);
+      background: radial-gradient(circle at 85% 18%, rgba(250, 204, 21, 0.16), transparent 42%),
+                  radial-gradient(circle at 12% 85%, rgba(225, 29, 42, 0.2), transparent 45%),
+                  linear-gradient(125deg, #06132e 0%, #0b2454 54%, #183f8c 100%);
       color: #ffffff;
-      padding: 38px 0 76px;
+      padding: 42px 0 82px;
       position: relative;
       overflow: hidden;
       border-bottom: 4px solid var(--wangsit-gold);
@@ -264,6 +313,8 @@
       grid-template-columns: minmax(0, 1.25fr) minmax(290px, 1fr);
       gap: 28px;
       align-items: center;
+      position: relative;
+      z-index: 2;
     }
 
     @media (max-width: 860px) {
@@ -274,39 +325,43 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(245, 184, 0, 0.18);
-      border: 1px solid var(--wangsit-gold);
+      background: rgba(245, 184, 0, 0.16);
+      border: 1px solid rgba(255, 214, 46, 0.65);
       color: var(--wangsit-gold-bright);
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .rg-hero-title {
-      font-size: 2rem;
+      font-size: 2.08rem;
       font-weight: 900;
       letter-spacing: -0.03em;
-      line-height: 1.18;
-      margin-bottom: 10px;
+      line-height: 1.15;
+      margin-bottom: 12px;
     }
 
-    .rg-hero-title .hl-gold { color: var(--wangsit-gold-bright); }
+    .rg-hero-title .hl-gold {
+      background: linear-gradient(90deg, #ffd62e, #ff9f1c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
     @media (max-width: 600px) {
-      .rg-hero-title { font-size: 1.5rem; }
+      .rg-hero-title { font-size: 1.56rem; }
     }
 
     .rg-hero-sub {
-      font-size: 0.9rem;
+      font-size: 0.91rem;
       color: #e2e8f0;
-      margin-bottom: 20px;
-      max-width: 540px;
+      margin-bottom: 22px;
+      max-width: 545px;
     }
 
     .rg-lead-wrap {
-      max-width: 490px;
+      max-width: 495px;
     }
 
     .rg-lead-bar {
@@ -315,7 +370,7 @@
       background: #ffffff;
       border-radius: 999px;
       padding: 5px 5px 5px 16px;
-      box-shadow: 0 10px 25px rgba(7, 23, 56, 0.35);
+      box-shadow: 0 12px 28px rgba(4, 12, 30, 0.42);
       gap: 8px;
     }
 
@@ -333,7 +388,7 @@
       background: transparent;
       color: #0f172a;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       flex: 1;
       min-width: 110px;
       padding: 6px 4px;
@@ -344,16 +399,21 @@
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 9px 16px;
+      padding: 9px 17px;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+
+    .rg-lead-submit:active {
+      transform: scale(0.95);
     }
 
     .rg-lead-feedback {
-      margin-top: 7px;
+      margin-top: 8px;
       padding-left: 12px;
       font-size: 0.74rem;
       color: #dbeafe;
@@ -367,10 +427,11 @@
 
     .hero-visual-card {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(245, 184, 0, 0.45);
-      backdrop-filter: blur(8px);
-      border-radius: 18px;
+      border: 1px solid rgba(255, 214, 46, 0.45);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
       padding: 20px;
+      box-shadow: 0 16px 36px rgba(3, 9, 24, 0.35);
     }
 
     .hv-top {
@@ -388,7 +449,7 @@
       font-size: 0.7rem;
       font-weight: 900;
       padding: 4px 10px;
-      border-radius: 6px;
+      border-radius: 999px;
       letter-spacing: 0.02em;
     }
 
@@ -409,7 +470,7 @@
     .hv-num {
       width: 24px;
       height: 24px;
-      border-radius: 7px;
+      border-radius: 8px;
       background: rgba(255, 212, 38, 0.18);
       border: 1px solid rgba(255, 212, 38, 0.5);
       color: var(--wangsit-gold-bright);
@@ -421,7 +482,7 @@
     }
 
     .hv-item-title {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.25;
@@ -434,18 +495,20 @@
       line-height: 1.4;
     }
 
+    /* Glass Pill Floating Dock */
     .floating-dock-wrap {
       max-width: 1120px;
-      margin: -44px auto 28px;
+      margin: -44px auto 30px;
       padding: 0 18px;
       position: relative;
       z-index: 10;
     }
 
     .floating-dock {
-      background: var(--surface);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 14px 16px;
       box-shadow: var(--card-shadow);
       display: grid;
@@ -465,38 +528,44 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 11px;
-      border-radius: 12px;
+      padding: 10px 12px;
+      border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--surface-soft);
+      background: var(--surface);
       text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .dock-item:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: var(--wangsit-gold);
+      box-shadow: 0 6px 16px rgba(11, 36, 84, 0.12);
+    }
+
+    .dock-item:active {
+      transform: scale(0.96);
     }
 
     .dock-ico {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       flex-shrink: 0;
     }
 
     .dock-text {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.22;
       color: var(--text);
     }
 
-    .sec-block { margin-bottom: 36px; }
+    /* Section & Carousel */
+    .sec-block { margin-bottom: 40px; }
 
     .sec-header-row {
       display: flex;
@@ -508,9 +577,9 @@
     }
 
     .sec-h2 {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 900;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -533,8 +602,8 @@
     }
 
     .carousel-btn {
-      width: 34px;
-      height: 34px;
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -545,7 +614,7 @@
       place-items: center;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(11, 36, 84, 0.08);
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
     }
 
     .carousel-btn:hover:not(:disabled) {
@@ -555,11 +624,11 @@
     }
 
     .carousel-btn:active:not(:disabled) {
-      transform: scale(0.95);
+      transform: scale(0.93);
     }
 
     .carousel-btn:disabled {
-      opacity: 0.38;
+      opacity: 0.35;
       cursor: not-allowed;
     }
 
@@ -570,7 +639,7 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 2px 14px;
+      padding: 6px 2px 16px;
       scrollbar-width: none;
     }
 
@@ -582,19 +651,20 @@
       flex: 0 0 calc(46% - 8px);
       min-width: 320px;
       scroll-snap-align: start;
-      border-radius: 18px;
+      border-radius: 22px;
       padding: 20px;
       border: 1px solid var(--line);
       box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .paket-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px);
       border-color: var(--wangsit-gold);
+      box-shadow: 0 14px 32px rgba(9, 30, 71, 0.12);
     }
 
     @media (max-width: 720px) {
@@ -611,11 +681,11 @@
       }
     }
 
-    .pk-navy { background: linear-gradient(180deg, #e6eefc 0%, var(--surface) 55%); }
-    .pk-gold { background: linear-gradient(180deg, #fff6d1 0%, var(--surface) 55%); }
-    .pk-red { background: linear-gradient(180deg, #ffe4e6 0%, var(--surface) 55%); }
-    .pk-slate { background: linear-gradient(180deg, #eef2f8 0%, var(--surface) 55%); }
-    .pk-mint { background: linear-gradient(180deg, #e3f5ee 0%, var(--surface) 55%); }
+    .pk-navy { background: linear-gradient(180deg, #e7effe 0%, var(--surface) 58%); }
+    .pk-gold { background: linear-gradient(180deg, #fff5cc 0%, var(--surface) 58%); }
+    .pk-red { background: linear-gradient(180deg, #ffe4e7 0%, var(--surface) 58%); }
+    .pk-slate { background: linear-gradient(180deg, #edf2fa 0%, var(--surface) 58%); }
+    .pk-mint { background: linear-gradient(180deg, #e1f6ee 0%, var(--surface) 58%); }
 
     body.dark .pk-navy,
     body.dark .pk-gold,
@@ -669,21 +739,21 @@
     }
 
     .pk-title {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 900;
-      line-height: 1.28;
+      line-height: 1.26;
       margin-bottom: 8px;
       color: var(--text);
     }
 
     .pk-price {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--wangsit-navy);
       background: var(--wangsit-gold-soft);
       display: inline-block;
-      padding: 3px 10px;
-      border-radius: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
       margin-bottom: 10px;
       font-variant-numeric: tabular-nums;
     }
@@ -696,22 +766,22 @@
     }
 
     .pk-highlight-box {
-      background: rgba(11, 36, 84, 0.04);
+      background: rgba(11, 36, 84, 0.035);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 11px 12px;
       margin-bottom: 14px;
     }
 
     body.dark .pk-highlight-box {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.035);
     }
 
     .pk-highlight-label {
       font-size: 0.69rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--wangsit-navy);
       margin-bottom: 7px;
     }
@@ -749,9 +819,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      color: var(--text);
+      color: var(--muted);
     }
 
     .pk-foot-actions {
@@ -765,16 +835,21 @@
       background: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--line);
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-family: inherit;
       font-weight: 800;
       font-size: 0.72rem;
       cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
     }
 
     .pk-calc-btn:hover {
       border-color: var(--wangsit-gold);
+    }
+
+    .pk-calc-btn:active {
+      transform: scale(0.95);
     }
 
     .pk-foot-cta {
@@ -787,6 +862,11 @@
       font-weight: 900;
       font-size: 0.73rem;
       cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .pk-foot-cta:active {
+      transform: scale(0.95);
     }
 
     .carousel-dots {
@@ -804,7 +884,7 @@
       border: none;
       background: #cbd5e1;
       cursor: pointer;
-      transition: width 0.2s ease, background 0.2s ease;
+      transition: width 0.22s ease, background 0.22s ease;
     }
 
     body.dark .c-dot {
@@ -816,13 +896,15 @@
       background: var(--wangsit-red);
     }
 
+    /* Bestie Promo Box */
     .bestie-box {
-      margin-top: 18px;
-      background: linear-gradient(115deg, #071738 0%, #0e2c66 65%, #163e8a 100%);
+      margin-top: 20px;
+      background: radial-gradient(circle at 92% 15%, rgba(250, 204, 21, 0.16), transparent 45%),
+                  linear-gradient(120deg, #06132e 0%, #0e2c66 62%, #163e8a 100%);
       color: #ffffff;
-      border: 1px solid rgba(245, 184, 0, 0.55);
-      border-radius: 16px;
-      padding: 18px 20px;
+      border: 1px solid rgba(255, 214, 46, 0.55);
+      border-radius: 22px;
+      padding: 20px;
       box-shadow: var(--card-shadow);
     }
 
@@ -841,8 +923,8 @@
       font-size: 0.7rem;
       font-weight: 900;
       padding: 3px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.03em;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
     }
 
     .bestie-tiers {
@@ -858,12 +940,12 @@
     .bestie-card {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 15px 16px;
     }
 
     .bestie-card-title {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--wangsit-gold-bright);
       margin-bottom: 6px;
@@ -871,22 +953,23 @@
 
     .bestie-list {
       list-style: none;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       color: #e2e8f0;
       display: grid;
-      gap: 4px;
+      gap: 5px;
     }
 
+    /* Interactive Calculator + Quick Chips */
     .calc-public-box {
       margin-top: 16px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-left: 5px solid var(--wangsit-gold);
-      border-radius: 16px;
-      padding: 18px 20px;
+      border-radius: 22px;
+      padding: 20px;
       box-shadow: var(--card-shadow);
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.85fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
       gap: 16px 20px;
       align-items: stretch;
       max-width: 100%;
@@ -905,10 +988,56 @@
 
     .calc-controls {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .calc-row-inline {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
       min-width: 0;
+    }
+
+    .calc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .preset-chip {
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--wangsit-gold);
+    }
+
+    .preset-chip.active {
+      background: var(--wangsit-navy);
+      color: #ffffff;
+      border-color: var(--wangsit-navy);
+    }
+
+    body.dark .preset-chip.active {
+      background: var(--wangsit-gold);
+      color: #071738;
+      border-color: var(--wangsit-gold);
+    }
+
+    .preset-chip:active {
+      transform: scale(0.95);
     }
 
     .calc-select, .calc-num {
@@ -918,7 +1047,7 @@
       color: var(--text);
       background: var(--surface-soft);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 8px 12px;
       min-width: 0;
       max-width: 100%;
@@ -945,8 +1074,8 @@
     .calc-summary-card {
       background: var(--surface-soft);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -955,7 +1084,7 @@
     }
 
     .calc-result-val {
-      font-size: 1.3rem;
+      font-size: 1.36rem;
       font-weight: 900;
       color: var(--wangsit-navy);
       font-variant-numeric: tabular-nums;
@@ -998,7 +1127,7 @@
       min-width: 0;
       background: var(--surface-soft);
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 14px;
     }
 
@@ -1037,36 +1166,62 @@
       margin-right: 3px;
     }
 
-    .story-grid {
+    /* Bento Grid for Milestone & Keunggulan */
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
     }
 
-    @media (max-width: 740px) {
-      .story-grid { grid-template-columns: 1fr; }
-    }
-
-    .story-box {
+    .bento-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 22px;
       padding: 20px;
       box-shadow: var(--card-shadow);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
     }
 
-    .story-kicker {
-      font-size: 0.72rem;
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--wangsit-gold);
+    }
+
+    .bento-span-7 { grid-column: span 7; }
+    .bento-span-5 { grid-column: span 5; }
+    .bento-span-4 { grid-column: span 4; }
+
+    @media (max-width: 860px) {
+      .bento-span-7, .bento-span-5, .bento-span-4 {
+        grid-column: span 12;
+      }
+    }
+
+    .bento-kicker {
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--wangsit-red);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
-    .story-title {
-      font-size: 1.08rem;
+    .bento-title {
+      font-size: 1.1rem;
       font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .bento-stat-pill {
+      display: inline-block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: var(--wangsit-gold-soft);
+      color: var(--wangsit-navy);
+      padding: 4px 11px;
+      border-radius: 999px;
       margin-bottom: 10px;
     }
 
@@ -1079,13 +1234,14 @@
 
     .story-list strong { color: var(--text); }
 
-    .mt-section { padding: 12px 0 32px; }
+    /* Master Tutor */
+    .mt-section { padding: 14px 0 34px; }
 
     .mt-heading {
       text-align: center;
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 900;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin-bottom: 6px;
     }
 
@@ -1109,12 +1265,18 @@
     .mt-card {
       background: linear-gradient(180deg, #0e2c66 0%, #071738 100%);
       color: #ffffff;
-      border: 1px solid rgba(245, 184, 0, 0.35);
-      border-radius: 18px;
+      border: 1px solid rgba(255, 214, 46, 0.35);
+      border-radius: 22px;
       padding: 22px 20px;
       box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+
+    .mt-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--wangsit-gold-bright);
     }
 
     .mt-avatar-ring {
@@ -1188,10 +1350,11 @@
       margin-top: 2px;
     }
 
+    /* FAQ */
     .faq-band {
       background: linear-gradient(180deg, #0b2454 0%, #071738 100%);
       border-top: 4px solid var(--wangsit-gold);
-      padding: 38px 18px;
+      padding: 40px 18px;
       color: #ffffff;
     }
 
@@ -1202,7 +1365,7 @@
 
     .faq-title {
       text-align: center;
-      font-size: 1.4rem;
+      font-size: 1.42rem;
       font-weight: 900;
       margin-bottom: 20px;
     }
@@ -1214,9 +1377,9 @@
     .faq-item {
       background: #ffffff;
       color: #0b2454;
-      border-radius: 10px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
     }
 
     .faq-q {
@@ -1256,6 +1419,7 @@
 
     .faq-item.open .faq-a { display: block; }
 
+    /* Footer */
     .rg-footer {
       background: #050f24;
       color: #cbd5e1;
@@ -1299,6 +1463,74 @@
 
     .ft-links a:hover { color: var(--wangsit-gold-bright); }
 
+    /* Sticky Bottom Action Bar */
+    .sticky-bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px;
+      transform: translateY(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -6px 22px rgba(7, 23, 56, 0.14);
+    }
+
+    .sticky-bottom-bar.visible {
+      transform: translateY(0);
+    }
+
+    .sticky-bottom-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sticky-price-meta {
+      min-width: 0;
+    }
+
+    .sticky-price-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-price-val {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scroll Reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .promo-marquee-track { animation: none; }
+      .reveal-item { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
     .rg-hero-grid > *,
     .floating-dock > * {
       min-width: 0;
@@ -1325,10 +1557,33 @@
 </head>
 <body id="top">
   <div class="promo-strip" id="promo-banner">
-    <div class="promo-strip-inner">
-      <span class="promo-badge-tag">BRING YOUR BESTIE · UP TO 10% OFF</span>
-      <span><strong>HOLIDAY CAMP ROAD TO SNBT 2027</strong> · 21–23 Des 2026 · Kebayoran Park Hotel</span>
-      <a href="#sec-bestie" class="promo-cta-mini">Cek Diskon Bestie &gt;</a>
+    <div class="promo-marquee-track">
+      <div class="promo-marquee-group">
+        <span class="promo-pill-item">
+          <span class="promo-badge-tag">BRING YOUR BESTIE · UP TO 10% OFF</span>
+          <span><strong>HOLIDAY CAMP ROAD TO SNBT 2027</strong> · 21–23 Des 2026 · Kebayoran Park Hotel</span>
+          <a href="#sec-bestie" class="promo-cta-mini">Cek Diskon Bestie &gt;</a>
+        </span>
+        <span class="promo-pill-item">
+          <span>Ajak 1–4+ Teman Diskon Progresif · Yang Diajak Flat 5% Off</span>
+        </span>
+        <span class="promo-pill-item">
+          <span>Bimbel Rutin Tiap Minggu · Offline Dehoek Jakarta &amp; Online</span>
+        </span>
+      </div>
+      <div class="promo-marquee-group" aria-hidden="true">
+        <span class="promo-pill-item">
+          <span class="promo-badge-tag">BRING YOUR BESTIE · UP TO 10% OFF</span>
+          <span><strong>HOLIDAY CAMP ROAD TO SNBT 2027</strong> · 21–23 Des 2026 · Kebayoran Park Hotel</span>
+          <a href="#sec-bestie" class="promo-cta-mini">Cek Diskon Bestie &gt;</a>
+        </span>
+        <span class="promo-pill-item">
+          <span>Ajak 1–4+ Teman Diskon Progresif · Yang Diajak Flat 5% Off</span>
+        </span>
+        <span class="promo-pill-item">
+          <span>Bimbel Rutin Tiap Minggu · Offline Dehoek Jakarta &amp; Online</span>
+        </span>
+      </div>
     </div>
   </div>
 
@@ -1347,7 +1602,7 @@
       <nav class="rg-nav" aria-label="Navigasi utama">
         <a href="#top" class="rg-nav-link">Beranda</a>
         <a href="#sec-program" class="rg-nav-link">Paket &amp; Biaya</a>
-        <a href="#sec-milestone" class="rg-nav-link secondary-nav">Milestone &amp; Keunggulan</a>
+        <a href="#sec-milestone" class="rg-nav-link secondary-nav">Bento &amp; Keunggulan</a>
         <a href="#sec-tutor" class="rg-nav-link secondary-nav">Master Tutor</a>
         <a href="#sec-faq" class="rg-nav-link">FAQ</a>
       </nav>
@@ -1363,17 +1618,17 @@
     <section class="rg-hero">
       <div class="rg-hero-grid">
         <div>
-          <span class="hero-kicker-pill">Bimbel Wangsit · Reguler, Karantina &amp; Tryout SNBT</span>
-          <h1 class="rg-hero-title">Bimbingan Belajar &amp; Karantina SNBT Terkurasi <span class="hl-gold">Bersama Om Jero</span></h1>
+          <span class="hero-kicker-pill">SNBT 2027 Ready · Bimbel Wangsit Om Jero</span>
+          <h1 class="rg-hero-title">Taklukkan SNBT Dengan Pola Logika <span class="hl-gold">Bareng Om Jero</span></h1>
           <p class="rg-hero-sub">
-            Tersedia bimbel rutin bulanan (offline di Dehoek Jakarta &amp; online tiap Minggu) maupun karantina intensif. Menggabungkan bedah pola soal khas Wangsit, evaluasi tryout, dan pendampingan terarah menuju PTN.
+            Bimbel rutin mingguan (offline di Dehoek Jakarta &amp; online tiap Minggu) sampai karantina hotel intensif. Bedah pola soal khas Wangsit, evaluasi tryout, dan strategi PTN yang to-the-point.
           </p>
 
           <div class="rg-lead-wrap">
             <form class="rg-lead-bar" id="daftar-cepat" onsubmit="handleQuickLead(event)" novalidate>
               <span class="rg-lead-prefix">+62</span>
               <input type="tel" id="lead-phone" class="rg-lead-input" placeholder="812xxxxxxxx (nomor WA siswa/ortu)" oninput="clearLeadFeedback()" required />
-              <button type="submit" class="rg-lead-submit">Chat Admin WA &gt;</button>
+              <button type="submit" class="rg-lead-submit">Gas Chat WA &gt;</button>
             </form>
             <div class="rg-lead-feedback" id="lead-feedback" role="status" aria-live="polite">
               Langsung terhubung ke WA Admin sesuai paket yang sedang dipilih.
@@ -1383,41 +1638,41 @@
 
         <div class="hero-visual-card">
           <div class="hv-top">
-            <span class="hv-tag">KEUNGGULAN BIMBEL WANGSIT</span>
-            <span style="font-size:0.74rem; color:#ffd426; font-weight:800;">Program SNBT</span>
+            <span class="hv-tag">WHY WANGSIT?</span>
+            <span style="font-size:0.74rem; color:#ffd62e; font-weight:800;">Anti Hafalan Kosong</span>
           </div>
           <ul class="hv-list">
             <li>
               <span class="hv-num">01</span>
               <div>
-                <div class="hv-item-title">Kurikulum &amp; Modul Bedah Pola</div>
-                <div class="hv-item-desc">Materi khas Om Jero tanpa hafalan rumus bertele-tele.</div>
+                <div class="hv-item-title">Bedah Pola Soal Khas Om Jero</div>
+                <div class="hv-item-desc">Fokus logika &amp; struktur jebakan soal, bukan rumus bertele-tele.</div>
               </div>
             </li>
             <li>
               <span class="hv-num">02</span>
               <div>
-                <div class="hv-item-title">Bimbel Rutin &amp; Karantina Hotel</div>
-                <div class="hv-item-desc">Sesi mingguan offline Dehoek / online atau karantina intensif.</div>
+                <div class="hv-item-title">Mingguan Fleksibel &amp; Karantina Camp</div>
+                <div class="hv-item-desc">Pilih sesi Minggu (Dehoek / online) atau karantina intensif.</div>
               </div>
             </li>
             <li>
               <span class="hv-num">03</span>
               <div>
-                <div class="hv-item-title">Tryout &amp; Klinik Prodi</div>
-                <div class="hv-item-desc">Simulasi berkala disertai pemetaan peluang jurusan.</div>
+                <div class="hv-item-title">Tryout &amp; Pemetaan Jurusan</div>
+                <div class="hv-item-desc">Cek progres skor berkala biar target PTN makin realistis.</div>
               </div>
             </li>
             <li>
               <span class="hv-num">04</span>
               <div>
-                <div class="hv-item-title">Pendampingan Kelompok Kecil</div>
-                <div class="hv-item-desc">Mentor siap diskusi &amp; standar keamanan kegiatan terpantau.</div>
+                <div class="hv-item-title">Diskusi Kelompok Kecil &amp; Terpantau</div>
+                <div class="hv-item-desc">Mentor responsif + standar keamanan kegiatan terjaga.</div>
               </div>
             </li>
           </ul>
           <a href="#sec-program" class="btn-gold-pill" style="width:100%; text-align:center;">
-            Lihat Rincian Paket &amp; Biaya per Peserta →
+            Eksplor Paket &amp; Hitung Biaya →
           </a>
         </div>
       </div>
@@ -1430,11 +1685,11 @@
           <div class="dock-text">Bimbel Rutin (Minggu)</div>
         </a>
         <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('3000000')">
-          <div class="dock-ico" style="background:#d9232e; color:#ffffff;">SNBT</div>
+          <div class="dock-ico" style="background:#e11d2a; color:#ffffff;">SNBT</div>
           <div class="dock-text">Holiday Camp Intensif</div>
         </a>
         <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('4500000')">
-          <div class="dock-ico" style="background:#0b2454; color:#ffd426;">CAMP</div>
+          <div class="dock-ico" style="background:#0b2454; color:#ffd62e;">CAMP</div>
           <div class="dock-text">Supercamp Karantina</div>
         </a>
         <a href="#sec-tutor" class="dock-item">
@@ -1442,7 +1697,7 @@
           <div class="dock-text">Tutor &amp; Mentor Inti</div>
         </a>
         <a href="#sec-faq" class="dock-item">
-          <div class="dock-ico" style="background:#d9232e; color:#ffd426;">FAQ</div>
+          <div class="dock-ico" style="background:#e11d2a; color:#ffd62e;">FAQ</div>
           <div class="dock-text">Tanya Jawab Program</div>
         </a>
       </div>
@@ -1451,37 +1706,37 @@
     <div class="wrap">
       <section class="sec-block" id="sec-program">
         <div class="sec-header-row">
-          <h2 class="sec-h2">⭐ Etalase Paket &amp; Biaya <span class="accent-red">Pejuang SNBT</span></h2>
+          <h2 class="sec-h2">⚡ Etalase Paket &amp; Biaya <span class="accent-red">Pejuang SNBT</span></h2>
           <div class="carousel-nav-group">
-            <span class="carousel-hint">Geser etalase →</span>
+            <span class="carousel-hint">Geser paket →</span>
             <button type="button" class="carousel-btn" id="carousel-prev-btn" onclick="scrollPaketCarousel(-1)" aria-label="Paket sebelumnya">‹</button>
             <button type="button" class="carousel-btn" id="carousel-next-btn" onclick="scrollPaketCarousel(1)" aria-label="Paket berikutnya">›</button>
           </div>
         </div>
 
         <div class="paket-carousel" id="paket-carousel">
-          <div class="paket-card pk-mint" data-pkg-val="2000000">
+          <div class="paket-card pk-mint reveal-item" data-pkg-val="2000000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">Bimbel Bulanan · Tiap Minggu</span>
-                <span class="pk-badge-fit">Fleksibel Offline / Online</span>
+                <span class="pk-badge-fit">Offline Dehoek / Online</span>
               </div>
-              <div class="pk-subbrand">Offline Dehoek Jakarta &amp; Online</div>
+              <div class="pk-subbrand">Ritme Konsisten Tiap Pekan</div>
               <h3 class="pk-title">Bimbel Rutin (Offline &amp; Online)</h3>
               <div class="pk-price">Rp 2.000.000 / bulan / anak</div>
               <p class="pk-desc">Bimbingan belajar rutin mingguan (1x tiap hari Minggu) untuk membangun ritme belajar konsisten tanpa mengganggu jadwal sekolah.</p>
               <div class="pk-highlight-box">
-                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <div class="pk-highlight-label">Highlight Paket</div>
                 <ul class="pk-bullets">
                   <li>Jadwal rutin tiap hari Minggu (4x pertemuan intensif per bulan)</li>
-                  <li>Bebas pilih kelas tatap muka di Dehoek Jakarta atau live online</li>
+                  <li>Bebas pilih tatap muka di Dehoek Jakarta atau live online</li>
                   <li>Bedah konsep dasar hingga latihan soal bertingkat tiap subtes</li>
                   <li>Pantauan progres belajar berkala langsung bersama tim tutor</li>
                 </ul>
               </div>
             </div>
             <div class="pk-foot">
-              <span>Tiap Minggu · Per Bulan</span>
+              <span>Tiap Minggu</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('2000000')">Hitung</button>
                 <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)')">Daftar WA →</button>
@@ -1489,18 +1744,18 @@
             </div>
           </div>
 
-          <div class="paket-card pk-navy" data-pkg-val="3000000">
+          <div class="paket-card pk-navy reveal-item" data-pkg-val="3000000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">21–23 Des · Kebayoran Park Hotel</span>
-                <span class="pk-badge-fit">Promo Bestie Up To 10%</span>
+                <span class="pk-badge-fit">Bestie Up To 10%</span>
               </div>
               <div class="pk-subbrand">Bimbel Wangsit · Holiday Camp</div>
               <h3 class="pk-title">Holiday Camp &amp; Tryout SNBT</h3>
               <div class="pk-price">Rp 3.000.000 / peserta</div>
               <p class="pk-desc">Karantina liburan 3 hari 2 malam untuk mengunci peta materi, strategi pengerjaan subtes, dan simulasi skor SNBT 2027.</p>
               <div class="pk-highlight-box">
-                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <div class="pk-highlight-label">Highlight Paket</div>
                 <ul class="pk-bullets">
                   <li>Full board: menginap di Kebayoran Park Hotel + makan &amp; coffee break</li>
                   <li>Kelas tatap muka langsung &amp; bedah pola soal bersama Om Jero</li>
@@ -1510,7 +1765,7 @@
               </div>
             </div>
             <div class="pk-foot">
-              <span>Termasuk Full Board</span>
+              <span>3H2M Full Board</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('3000000')">Hitung</button>
                 <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)')">Daftar WA →</button>
@@ -1518,18 +1773,18 @@
             </div>
           </div>
 
-          <div class="paket-card pk-gold" data-pkg-val="4500000">
+          <div class="paket-card pk-gold reveal-item" data-pkg-val="4500000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">Karantina Penuh</span>
-                <span class="pk-badge-fit">Fokus Tempur UTBK</span>
+                <span class="pk-badge-fit">Mode Tempur UTBK</span>
               </div>
               <div class="pk-subbrand">Bimbel Wangsit · Supercamp</div>
               <h3 class="pk-title">Supercamp Intensif Jelang UTBK</h3>
               <div class="pk-price">Rp 4.500.000 / peserta</div>
               <p class="pk-desc">Program karantina lanjutan dengan volume drilling soal prediksi lebih padat dan pembinaan mental menjelang hari H ujian.</p>
               <div class="pk-highlight-box">
-                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <div class="pk-highlight-label">Highlight Paket</div>
                 <ul class="pk-bullets">
                   <li>Belajar terfokus pagi–malam dengan target penguasaan tiap subtes</li>
                   <li>Drilling soal HOTS &amp; bedah pola jebakan UTBK terkini</li>
@@ -1547,18 +1802,18 @@
             </div>
           </div>
 
-          <div class="paket-card pk-red" data-pkg-val="350000">
+          <div class="paket-card pk-red reveal-item" data-pkg-val="350000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">Simulasi &amp; Evaluasi</span>
-                <span class="pk-badge-fit">Pemetaan Peluang PTN</span>
+                <span class="pk-badge-fit">Cek Peluang PTN</span>
               </div>
               <div class="pk-subbrand">Bimbel Wangsit · Tryout</div>
               <h3 class="pk-title">Tryout CBT &amp; Analisis Jurusan</h3>
               <div class="pk-price">Rp 350.000 / peserta</div>
               <p class="pk-desc">Uji kesiapan skor secara objektif dengan sistem CBT berwaktu sekaligus pemetaan target program studi dan PTN impian.</p>
               <div class="pk-highlight-box">
-                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <div class="pk-highlight-label">Highlight Paket</div>
                 <ul class="pk-bullets">
                   <li>Simulasi CBT berwaktu sesuai komposisi &amp; bobot soal SNBT</li>
                   <li>Rapor diagnostik skor lengkap &amp; pemetaan subtes terlemah</li>
@@ -1576,18 +1831,18 @@
             </div>
           </div>
 
-          <div class="paket-card pk-slate" data-pkg-val="250000">
+          <div class="paket-card pk-slate reveal-item" data-pkg-val="250000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">Materi Cetak</span>
-                <span class="pk-badge-fit">Belajar Mandiri Terarah</span>
+                <span class="pk-badge-fit">Belajar Mandiri</span>
               </div>
               <div class="pk-subbrand">Bimbel Wangsit · Modul</div>
               <h3 class="pk-title">Paket Modul &amp; Bedah Pola Soal</h3>
               <div class="pk-price">Rp 250.000 / peserta</div>
               <p class="pk-desc">Bahan belajar mandiri terstruktur khas Wangsit untuk melatih ketajaman logika, pengenalan pola, dan efisiensi waktu.</p>
               <div class="pk-highlight-box">
-                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <div class="pk-highlight-label">Highlight Paket</div>
                 <ul class="pk-bullets">
                   <li>Ringkasan konsep inti &amp; pola soal khas tulisan Om Jero</li>
                   <li>Latihan soal bertahap dari level dasar hingga penalaran tinggi</li>
@@ -1614,15 +1869,15 @@
           <button type="button" class="c-dot" onclick="goToPaketSlide(4)" aria-label="Paket 5"></button>
         </div>
 
-        <div class="bestie-box" id="sec-bestie">
+        <div class="bestie-box reveal-item" id="sec-bestie">
           <div class="bestie-top">
             <div>
               <span class="bestie-badge">BRING YOUR BESTIE!</span>
-              <div style="font-size:1rem; font-weight:900; margin-top:6px;">
-                Holiday Camp Road to SNBT 2027 · Rame-Rame Lebih Hemat (Up To 10% Off)
+              <div style="font-size:1.02rem; font-weight:900; margin-top:6px;">
+                Holiday Camp Road to SNBT 2027 · Ajak Circle Lu, Diskon Sampai 10%
               </div>
             </div>
-            <div style="font-size:0.76rem; color:#ffd426; font-weight:800;">
+            <div style="font-size:0.76rem; color:#ffd62e; font-weight:800;">
               21–23 Desember 2026 · Kebayoran Park Hotel
             </div>
           </div>
@@ -1641,16 +1896,16 @@
               <ul class="bestie-list">
                 <li>• Gabung bersama teman yang mengajak: <strong>Diskon 5%</strong></li>
                 <li>• Berlaku untuk pendaftaran Holiday Camp Road to SNBT 2027</li>
-                <li>• Hitung otomatis perkiraan biayanya di kalkulator di bawah</li>
+                <li>• Pakai preset cepat di kalkulator bawah buat cek hitungan</li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div class="calc-public-box" id="calc-box">
+        <div class="calc-public-box reveal-item" id="calc-box">
           <div class="calc-head">
-            <div style="font-size:0.72rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;">Estimasi Biaya Paket</div>
-            <div style="font-size:0.98rem; font-weight:800;">Hitung Total Biaya &amp; Diskon Bring Your Bestie</div>
+            <div style="font-size:0.72rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;">Simulasi Biaya Interaktif</div>
+            <div style="font-size:1rem; font-weight:800;">Hitung Total Biaya &amp; Diskon Bring Your Bestie</div>
           </div>
 
           <div class="calc-controls">
@@ -1661,13 +1916,23 @@
               <option value="350000">Tryout CBT &amp; Analisis — Rp 350.000/peserta</option>
               <option value="250000">Modul &amp; Bedah Pola — Rp 250.000/peserta</option>
             </select>
-            <input type="number" id="pub-qty" class="calc-num" value="1" min="1" max="100" oninput="calcPublicFee()" aria-label="Jumlah" />
-            <span style="font-size:0.8rem; color:var(--muted);" id="pub-qty-unit">bulan/anak (maks. 100)</span>
-            <select id="bestie-role" class="calc-select" onchange="calcPublicFee()" aria-label="Skema promo Bestie">
-              <option value="none">Tanpa Promo</option>
-              <option value="inviter">Yang Mengajak (Progresif)</option>
-              <option value="invited">Yang Diajak (Diskon 5%)</option>
-            </select>
+
+            <div class="calc-presets" id="bestie-presets" aria-label="Preset cepat kalkulator">
+              <button type="button" class="preset-chip active" data-preset="solo" onclick="applyBestiePreset('solo')">1 Orang</button>
+              <button type="button" class="preset-chip" data-preset="duo-inviter" onclick="applyBestiePreset('duo-inviter')">Pengajak +1 Teman (5%)</button>
+              <button type="button" class="preset-chip" data-preset="squad-inviter" onclick="applyBestiePreset('squad-inviter')">Pengajak +4 Teman (10%)</button>
+              <button type="button" class="preset-chip" data-preset="invited-flat" onclick="applyBestiePreset('invited-flat')">Yang Diajak (Flat 5%)</button>
+            </div>
+
+            <div class="calc-row-inline">
+              <input type="number" id="pub-qty" class="calc-num" value="1" min="1" max="100" oninput="syncPresetActiveState(); calcPublicFee();" aria-label="Jumlah" />
+              <span style="font-size:0.8rem; color:var(--muted);" id="pub-qty-unit">bulan/anak (maks. 100)</span>
+              <select id="bestie-role" class="calc-select" onchange="syncPresetActiveState(); calcPublicFee();" aria-label="Skema promo Bestie">
+                <option value="none">Tanpa Promo</option>
+                <option value="inviter">Yang Mengajak (Progresif)</option>
+                <option value="invited">Yang Diajak (Diskon 5%)</option>
+              </select>
+            </div>
           </div>
 
           <div class="calc-summary-card">
@@ -1704,24 +1969,26 @@
       </section>
 
       <section class="sec-block" id="sec-milestone">
-        <div class="story-grid">
-          <div class="story-box">
-            <div class="story-kicker">Milestone &amp; Rekam Jejak</div>
-            <h3 class="story-title">Perjalanan Bimbel Wangsit</h3>
+        <div class="bento-grid">
+          <div class="bento-card bento-span-7 reveal-item">
+            <div class="bento-kicker">Milestone &amp; Rekam Jejak</div>
+            <div class="bento-stat-pill">Buku Pola Soal → Rutin Mingguan → Karantina Camp</div>
+            <h3 class="bento-title">Evolusi Belajar Bimbel Wangsit</h3>
             <div class="story-list">
-              <div><strong>1. Berawal dari Buku &amp; Pola Soal:</strong> Bimbel Wangsit tumbuh dari seri buku dan pembahasan soal SNBT karya Om Jero yang dikenal menekankan pemahaman logika ketimbang hafalan rumus semata.</div>
-              <div><strong>2. Bimbel Rutin &amp; Karantina:</strong> Selain bimbel reguler mingguan (offline di Dehoek Jakarta &amp; online), tersedia program tatap muka intensif seperti Holiday Camp dan Supercamp.</div>
-              <div><strong>3. Sistem Pembinaan Terpadu:</strong> Setiap jalur memadukan bedah materi, evaluasi soal/tryout, diskusi kelompok kecil, dan pengelolaan kegiatan yang tertib.</div>
+              <div><strong>1. Berawal dari Buku &amp; Pola Soal:</strong> Tumbuh dari seri buku dan pembahasan soal SNBT karya Om Jero yang menekankan logika ketimbang hafalan rumus semata.</div>
+              <div><strong>2. Rutin &amp; Karantina:</strong> Selain sesi rutin tiap hari Minggu (offline Dehoek Jakarta &amp; online), tersedia karantina intensif seperti Holiday Camp dan Supercamp.</div>
+              <div><strong>3. Sistem Pembinaan Terpadu:</strong> Memadukan bedah materi, evaluasi tryout, diskusi kelompok kecil, dan pengelolaan kegiatan yang tertib.</div>
             </div>
           </div>
 
-          <div class="story-box">
-            <div class="story-kicker">Nilai Utama</div>
-            <h3 class="story-title">Keunggulan Belajar Bersama Kami</h3>
+          <div class="bento-card bento-span-5 reveal-item">
+            <div class="bento-kicker">Keunggulan Inti</div>
+            <div class="bento-stat-pill">Logic Over Rote Memorization</div>
+            <h3 class="bento-title">Kenapa Cocok Buat Pejuang SNBT?</h3>
             <div class="story-list">
-              <div><strong>Fokus Logika &amp; Pola Soal:</strong> Membantu peserta mengenali pola soal dan struktur jebakan agar pengerjaan lebih akurat dan efisien waktu.</div>
-              <div><strong>Fleksibel Sesuai Kebutuhan Belajar:</strong> Bisa pilih bimbel mingguan rutin (Dehoek Jakarta atau online) maupun karantina fokus beberapa hari.</div>
-              <div><strong>Pendampingan &amp; Evaluasi Nyata:</strong> Hasil latihan dan tryout dipakai sebagai acuan perbaikan materi sekaligus pertimbangan pemilihan jurusan.</div>
+              <div><strong>Fokus Pola &amp; Jebakan:</strong> Kenali pola soal biar eksekusi makin tajam dan hemat waktu.</div>
+              <div><strong>Fleksibel Sesuai Fase:</strong> Bisa jaga ritme mingguan atau gas karantina di momen krusial.</div>
+              <div><strong>Evaluasi Berbasis Data:</strong> Skor tryout jadi pijakan perbaikan subtes &amp; rasionalisasi prodi.</div>
             </div>
           </div>
         </div>
@@ -1732,9 +1999,9 @@
         <p class="mt-sub">Dibimbing langsung oleh Om Jero dan tim pengajar spesialis subtes SNBT</p>
 
         <div class="mt-grid">
-          <div class="mt-card">
+          <div class="mt-card reveal-item">
             <div class="mt-avatar-ring">
-              <div class="mt-avatar-inner" style="background:#d9232e;">OJ</div>
+              <div class="mt-avatar-inner" style="background:#e11d2a;">OJ</div>
             </div>
             <div class="mt-name">Om Jero</div>
             <div class="mt-role">Lead Tutor &amp; Penulis Utama Wangsit</div>
@@ -1746,7 +2013,7 @@
             </ul>
           </div>
 
-          <div class="mt-card">
+          <div class="mt-card reveal-item">
             <div class="mt-avatar-ring">
               <div class="mt-avatar-inner">PK</div>
             </div>
@@ -1760,7 +2027,7 @@
             </ul>
           </div>
 
-          <div class="mt-card">
+          <div class="mt-card reveal-item">
             <div class="mt-avatar-ring">
               <div class="mt-avatar-inner">LB</div>
             </div>
@@ -1847,7 +2114,7 @@
         <div>
           <div class="ft-head">Tentang Wangsit</div>
           <ul class="ft-links">
-            <li><a href="#sec-milestone">Milestone &amp; Rekam Jejak</a></li>
+            <li><a href="#sec-milestone">Bento &amp; Rekam Jejak</a></li>
             <li><a href="#sec-milestone">Keunggulan Metode</a></li>
             <li><a href="#sec-tutor">Master Tutor &amp; Om Jero</a></li>
             <li><a href="#sec-faq">Pertanyaan Umum (FAQ)</a></li>
@@ -1864,6 +2131,16 @@
       </div>
     </footer>
   </main>
+
+  <div class="sticky-bottom-bar" id="sticky-bottom-bar" aria-label="Aksi cepat pendaftaran">
+    <div class="sticky-bottom-inner">
+      <div class="sticky-price-meta">
+        <div class="sticky-price-label" id="sticky-pkg-label">Estimasi Total</div>
+        <div class="sticky-price-val" id="sticky-price-val">Rp 2.000.000</div>
+      </div>
+      <button type="button" class="btn-gold-pill" onclick="sendCalcToWa()">Daftar / Kirim Estimasi →</button>
+    </div>
+  </div>
 
   <script>
     const ADMIN_WA_NUMBER = "628999327082";
@@ -1887,10 +2164,12 @@
       const active = isPromoActive();
       const banner = document.getElementById("promo-banner");
       const bestieBox = document.getElementById("sec-bestie");
+      const presets = document.getElementById("bestie-presets");
       const bestieRole = document.getElementById("bestie-role");
 
       if (banner) banner.style.display = active ? "" : "none";
       if (bestieBox) bestieBox.style.display = active ? "" : "none";
+      if (presets) presets.style.display = active ? "" : "none";
       if (!active && bestieRole && bestieRole.value !== "none") {
         bestieRole.value = "none";
         calcPublicFee();
@@ -1903,6 +2182,51 @@
         currency: "IDR",
         maximumFractionDigits: 0
       }).format(n);
+
+    let currentDisplayedAmount = null;
+    let counterRafId = null;
+
+    function animateCurrencyValue(targetValue) {
+      const totalEl = document.getElementById("pub-total-out");
+      const stickyValEl = document.getElementById("sticky-price-val");
+      if (!totalEl) return;
+
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (currentDisplayedAmount === null || prefersReduced) {
+        currentDisplayedAmount = targetValue;
+        const formatted = formatRp(targetValue);
+        totalEl.textContent = formatted;
+        if (stickyValEl) stickyValEl.textContent = formatted;
+        return;
+      }
+
+      if (counterRafId) cancelAnimationFrame(counterRafId);
+      const startValue = currentDisplayedAmount;
+      const diff = targetValue - startValue;
+      const duration = 280;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const nextVal = Math.round(startValue + diff * eased);
+        const formatted = formatRp(nextVal);
+        totalEl.textContent = formatted;
+        if (stickyValEl) stickyValEl.textContent = formatted;
+
+        if (progress < 1) {
+          counterRafId = requestAnimationFrame(step);
+        } else {
+          currentDisplayedAmount = targetValue;
+          const finalFormatted = formatRp(targetValue);
+          totalEl.textContent = finalFormatted;
+          if (stickyValEl) stickyValEl.textContent = finalFormatted;
+        }
+      }
+
+      counterRafId = requestAnimationFrame(step);
+    }
 
     function getBestieDiscountRate(pkgValue, qty, role) {
       if (!isPromoActive() || role === "none" || String(pkgValue) !== "3000000") {
@@ -1960,6 +2284,50 @@
       redirectToWhatsApp(msg);
     };
 
+    window.applyBestiePreset = function (presetKey) {
+      const pkgSel = document.getElementById("pub-pkg-select");
+      const qtyInput = document.getElementById("pub-qty");
+      const roleSel = document.getElementById("bestie-role");
+
+      if (presetKey !== "solo") {
+        pkgSel.value = "3000000";
+      }
+
+      if (presetKey === "solo") {
+        qtyInput.value = 1;
+        roleSel.value = "none";
+      } else if (presetKey === "duo-inviter") {
+        qtyInput.value = 2;
+        roleSel.value = "inviter";
+      } else if (presetKey === "squad-inviter") {
+        qtyInput.value = 5;
+        roleSel.value = "inviter";
+      } else if (presetKey === "invited-flat") {
+        qtyInput.value = 1;
+        roleSel.value = "invited";
+      }
+
+      syncPresetActiveState();
+      calcPublicFee();
+    };
+
+    window.syncPresetActiveState = function () {
+      const pkgVal = document.getElementById("pub-pkg-select").value;
+      const qty = clampQty(document.getElementById("pub-qty").value);
+      const role = document.getElementById("bestie-role").value;
+      const chips = document.querySelectorAll("#bestie-presets .preset-chip");
+
+      chips.forEach((chip) => {
+        const key = chip.dataset.preset;
+        let isMatch = false;
+        if (key === "solo" && qty === 1 && role === "none") isMatch = true;
+        if (key === "duo-inviter" && pkgVal === "3000000" && qty === 2 && role === "inviter") isMatch = true;
+        if (key === "squad-inviter" && pkgVal === "3000000" && qty === 5 && role === "inviter") isMatch = true;
+        if (key === "invited-flat" && pkgVal === "3000000" && qty === 1 && role === "invited") isMatch = true;
+        chip.classList.toggle("active", isMatch);
+      });
+    };
+
     window.calcPublicFee = function () {
       const pkgSel = document.getElementById("pub-pkg-select");
       const qtyInput = document.getElementById("pub-qty");
@@ -1979,9 +2347,9 @@
       const disc = getBestieDiscountRate(pkgSel.value, qty, role);
 
       const labelEl = document.getElementById("pub-total-label");
-      const totalEl = document.getElementById("pub-total-out");
       const discEl = document.getElementById("pub-disc-info");
       const groupEl = document.getElementById("pub-group-info");
+      const stickyLabelEl = document.getElementById("sticky-pkg-label");
 
       if (role === "inviter" && String(pkgSel.value) === "3000000" && isPromoActive()) {
         const inviterFee = Math.round(price * (1 - disc.rate));
@@ -1991,7 +2359,8 @@
         const groupCombined = inviterFee + friendsSubtotal;
 
         labelEl.textContent = "Estimasi Biaya Pengajak";
-        totalEl.textContent = formatRp(inviterFee);
+        if (stickyLabelEl) stickyLabelEl.textContent = "Holiday Camp · Biaya Pengajak";
+        animateCurrencyValue(inviterFee);
         discEl.textContent = disc.rate > 0
           ? `${disc.label} (dari ${formatRp(price)})`
           : disc.label;
@@ -2009,7 +2378,8 @@
         const groupCombined = invitedPerPersonFee * qty;
 
         labelEl.textContent = "Estimasi Biaya / Peserta (Yang Diajak)";
-        totalEl.textContent = formatRp(invitedPerPersonFee);
+        if (stickyLabelEl) stickyLabelEl.textContent = "Holiday Camp · Yang Diajak (Diskon 5%)";
+        animateCurrencyValue(invitedPerPersonFee);
         discEl.textContent = `${disc.label} (dari ${formatRp(price)}/peserta)`;
         groupEl.textContent = qty > 1
           ? `Total ${qty} peserta yang diajak (${qty} × ${formatRp(invitedPerPersonFee)}): ${formatRp(groupCombined)}`
@@ -2020,7 +2390,8 @@
       const subtotal = price * qty;
       const finalTotal = Math.round(subtotal * (1 - disc.rate));
       labelEl.textContent = "Estimasi Total";
-      totalEl.textContent = formatRp(finalTotal);
+      if (stickyLabelEl) stickyLabelEl.textContent = pkgSel.selectedOptions[0].text.split("—")[0].trim();
+      animateCurrencyValue(finalTotal);
       discEl.textContent = disc.rate > 0 ? `${disc.label} (dari ${formatRp(subtotal)})` : disc.label;
       groupEl.textContent = "";
     };
@@ -2072,6 +2443,7 @@
       const sel = document.getElementById("pub-pkg-select");
       if (sel && [...sel.options].some((o) => o.value === String(val))) {
         sel.value = String(val);
+        syncPresetActiveState();
         calcPublicFee();
       }
       if (paketCarousel) {
@@ -2129,6 +2501,39 @@
       themeBtn.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
     });
 
+    /* Scroll Reveal Observer */
+    const revealEls = document.querySelectorAll(".reveal-item");
+    if ("IntersectionObserver" in window && revealEls.length) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      );
+      revealEls.forEach((el, idx) => {
+        el.style.transitionDelay = `${Math.min(idx % 4, 3) * 65}ms`;
+        revealObserver.observe(el);
+      });
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    /* Sticky Bottom Action Bar Visibility */
+    const stickyBar = document.getElementById("sticky-bottom-bar");
+    const heroSection = document.querySelector(".rg-hero");
+    function updateStickyBar() {
+      if (!stickyBar || !heroSection) return;
+      const heroBottom = heroSection.getBoundingClientRect().bottom;
+      stickyBar.classList.toggle("visible", heroBottom < 40);
+    }
+    window.addEventListener("scroll", () => window.requestAnimationFrame(updateStickyBar), { passive: true });
+    updateStickyBar();
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker
@@ -2139,6 +2544,7 @@
 
     syncPromoBannerVisibility();
     setInterval(syncPromoBannerVisibility, 30000);
+    syncPresetActiveState();
     calcPublicFee();
     updateCarouselControls();
   </script>
