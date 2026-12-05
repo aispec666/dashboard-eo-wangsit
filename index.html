@@ -901,12 +901,46 @@
       font-size: 0.75rem;
       color: var(--muted);
       border-top: 1px dashed var(--line);
-      padding-top: 10px;
+      padding-top: 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .calc-note-block {
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+
+    .calc-note-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .calc-note-list {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .calc-note-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.45;
+    }
+
+    .calc-note-list li::before {
+      content: "•";
+      color: var(--wangsit-red);
+      font-weight: 900;
+      flex-shrink: 0;
     }
 
     .story-grid {
@@ -1528,7 +1562,14 @@
           </div>
 
           <div class="calc-note">
-            <span><strong>Catatan biaya:</strong> Bimbel Rutin Rp 2.000.000/bulan/anak (tiap hari Minggu, offline Dehoek Jakarta / online). Diskon progresif pengajak berlaku pada biaya 1 paket pengajak Holiday Camp SNBT (maks. 100 orang).</span>
+            <div class="calc-note-block">
+              <div class="calc-note-title">Catatan Biaya &amp; Ketentuan Promo:</div>
+              <ul class="calc-note-list">
+                <li><strong>Bimbel Rutin:</strong> Rp 2.000.000/bulan/anak (jadwal rutin tiap hari Minggu, pilihan offline di Dehoek Jakarta atau live online).</li>
+                <li><strong>Promo Bring Your Bestie (Holiday Camp SNBT):</strong> Pengajak mendapat diskon progresif (5% ajak 1 teman, 7,5% ajak 2–3 teman, 10% ajak 4+ teman) pada 1 paket biayanya.</li>
+                <li><strong>Peserta yang Diajak:</strong> Mendapat potongan <strong>flat 5%</strong> per peserta (menjadi Rp 2.850.000/peserta), berlaku hingga maksimal 100 peserta.</li>
+              </ul>
+            </div>
             <button type="button" class="btn-gold-pill" onclick="sendCalcToWa()">Kirim Estimasi ke WA Admin →</button>
           </div>
         </div>
@@ -1638,7 +1679,7 @@
               <span>▾</span>
             </button>
             <div class="faq-a">
-              Untuk program Holiday Camp (21–23 Desember 2026 di Kebayoran Park Hotel), yang mengajak mendapat diskon progresif pada biaya paketnya: 5% ajak 1 teman (total 2 orang), 7,5% ajak 2–3 teman (total 3–4 orang), dan 10% ajak 4+ teman (total 5 orang/lebih). Peserta yang diajak mendapat diskon 5%.
+              Untuk program Holiday Camp (21–23 Desember 2026 di Kebayoran Park Hotel), yang mengajak mendapat diskon progresif pada biaya paketnya: 5% ajak 1 teman (total 2 orang), 7,5% ajak 2–3 teman (total 3–4 orang), dan 10% ajak 4+ teman (total 5 orang/lebih). Peserta yang diajak mendapat diskon flat 5% per peserta.
             </div>
           </div>
 
@@ -1699,6 +1740,7 @@
   <script>
     const ADMIN_WA_NUMBER = "628999327082";
     const MAX_QTY = 100;
+    const INVITED_FLAT_DISCOUNT = 0.05;
 
     /* Promo tayang sampai 20 Desember 2026; berhenti otomatis mulai 21 Desember 2026 pukul 00:00:00 waktu lokal */
     const PROMO_END_AT = new Date(2026, 11, 21, 0, 0, 0);
@@ -1739,7 +1781,7 @@
         return { rate: 0, label: "", friendsInvited: 0 };
       }
       if (role === "invited") {
-        return { rate: 0.05, label: "Diskon 5% (Yang Diajak)", friendsInvited: 0 };
+        return { rate: INVITED_FLAT_DISCOUNT, label: "Diskon Flat 5% (Yang Diajak)", friendsInvited: 0 };
       }
       if (role === "inviter") {
         const friendsInvited = Math.max(0, qty - 1);
@@ -1809,7 +1851,8 @@
       if (role === "inviter" && String(pkgSel.value) === "3000000" && isPromoActive()) {
         const inviterFee = Math.round(price * (1 - disc.rate));
         const friendsCount = Math.max(0, qty - 1);
-        const friendsSubtotal = friendsCount * price;
+        const invitedPerPersonFee = Math.round(price * (1 - INVITED_FLAT_DISCOUNT));
+        const friendsSubtotal = friendsCount * invitedPerPersonFee;
         const groupCombined = inviterFee + friendsSubtotal;
 
         labelEl.textContent = "Estimasi Biaya Pengajak";
@@ -1819,10 +1862,23 @@
           : disc.label;
 
         if (friendsCount > 0) {
-          groupEl.textContent = `Total ${qty} org (1 pengajak ${formatRp(inviterFee)} + ${friendsCount} teman ${formatRp(friendsSubtotal)}): ${formatRp(groupCombined)}`;
+          groupEl.textContent = `Total rombongan ${qty} org (1 pengajak ${formatRp(inviterFee)} + ${friendsCount} teman diskon 5% @${formatRp(invitedPerPersonFee)}): ${formatRp(groupCombined)}`;
         } else {
           groupEl.textContent = `Total 1 orang (belum mengajak teman): ${formatRp(inviterFee)}`;
         }
+        return;
+      }
+
+      if (role === "invited" && String(pkgSel.value) === "3000000" && isPromoActive()) {
+        const invitedPerPersonFee = Math.round(price * (1 - INVITED_FLAT_DISCOUNT));
+        const groupCombined = invitedPerPersonFee * qty;
+
+        labelEl.textContent = "Estimasi Biaya / Peserta (Yang Diajak)";
+        totalEl.textContent = formatRp(invitedPerPersonFee);
+        discEl.textContent = `${disc.label} (dari ${formatRp(price)}/peserta)`;
+        groupEl.textContent = qty > 1
+          ? `Total ${qty} peserta yang diajak (${qty} × ${formatRp(invitedPerPersonFee)}): ${formatRp(groupCombined)}`
+          : "";
         return;
       }
 
