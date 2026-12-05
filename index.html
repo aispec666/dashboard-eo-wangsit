@@ -37,17 +37,17 @@
       --surface-soft: #152445;
       --line: #21345c;
       --text: #f8fafc;
-      --muted: #9fb0c9;
+      --muted: #b0c0d8;
 
-      --wangsit-navy: #3b82f6;
+      --wangsit-navy: #60a5fa;
       --wangsit-navy-2: #1d4ed8;
       --wangsit-navy-deep: #050a14;
       --wangsit-gold: #facc15;
       --wangsit-gold-bright: #fde047;
       --wangsit-gold-soft: rgba(250, 204, 21, 0.16);
-      --wangsit-red: #f43f5e;
-      --wangsit-red-soft: rgba(244, 63, 94, 0.16);
-      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --wangsit-red: #fb7185;
+      --wangsit-red-soft: rgba(251, 113, 133, 0.18);
+      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
     }
 
     * {
@@ -70,6 +70,11 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--wangsit-gold-bright);
+      outline-offset: 2px;
     }
 
     .wrap {
@@ -198,6 +203,10 @@
       color: var(--wangsit-gold-bright);
     }
 
+    @media (max-width: 900px) {
+      .rg-nav-link.secondary-nav { display: none; }
+    }
+
     .actions {
       display: flex;
       align-items: center;
@@ -218,6 +227,12 @@
       text-decoration: none;
       display: inline-block;
       white-space: nowrap;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-gold-pill:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
     }
 
     .btn-ghost-pill {
@@ -290,13 +305,16 @@
       max-width: 540px;
     }
 
+    .rg-lead-wrap {
+      max-width: 490px;
+    }
+
     .rg-lead-bar {
       display: flex;
       align-items: center;
       background: #ffffff;
       border-radius: 999px;
       padding: 5px 5px 5px 16px;
-      max-width: 490px;
       box-shadow: 0 10px 25px rgba(7, 23, 56, 0.35);
       gap: 8px;
     }
@@ -332,6 +350,19 @@
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .rg-lead-feedback {
+      margin-top: 7px;
+      padding-left: 12px;
+      font-size: 0.74rem;
+      color: #dbeafe;
+      min-height: 18px;
+    }
+
+    .rg-lead-feedback.error {
+      color: #fda4af;
+      font-weight: 700;
     }
 
     .hero-visual-card {
@@ -514,17 +545,22 @@
       place-items: center;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(11, 36, 84, 0.08);
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
     }
 
-    .carousel-btn:hover {
+    .carousel-btn:hover:not(:disabled) {
       background: var(--wangsit-gold);
       border-color: var(--wangsit-gold);
       color: #071738;
     }
 
-    .carousel-btn:active {
+    .carousel-btn:active:not(:disabled) {
       transform: scale(0.95);
+    }
+
+    .carousel-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
     }
 
     .paket-carousel {
@@ -712,20 +748,45 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.77rem;
+      gap: 8px;
+      font-size: 0.76rem;
       font-weight: 800;
-      color: var(--wangsit-navy);
-      text-decoration: none;
+      color: var(--text);
+    }
+
+    .pk-foot-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pk-calc-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.72rem;
       cursor: pointer;
+    }
+
+    .pk-calc-btn:hover {
+      border-color: var(--wangsit-gold);
     }
 
     .pk-foot-cta {
       background: var(--wangsit-gold);
       color: #071738;
+      border: none;
       padding: 5px 12px;
       border-radius: 999px;
+      font-family: inherit;
       font-weight: 900;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
+      cursor: pointer;
     }
 
     .carousel-dots {
@@ -824,13 +885,22 @@
       border-radius: 16px;
       padding: 18px 20px;
       box-shadow: var(--card-shadow);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.85fr);
+      gap: 16px 20px;
+      align-items: stretch;
       max-width: 100%;
       overflow: hidden;
+    }
+
+    @media (max-width: 820px) {
+      .calc-public-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-head {
+      grid-column: 1 / -1;
     }
 
     .calc-controls {
@@ -838,9 +908,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      flex: 1 1 320px;
       min-width: 0;
-      max-width: 100%;
     }
 
     .calc-select, .calc-num {
@@ -862,7 +930,7 @@
     }
 
     #bestie-role {
-      flex: 1 1 160px;
+      flex: 1 1 170px;
       text-overflow: ellipsis;
     }
 
@@ -874,16 +942,30 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .calc-summary-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: right;
+      min-width: 0;
+    }
+
     .calc-result-val {
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       font-weight: 900;
       color: var(--wangsit-navy);
       font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      margin-top: 2px;
     }
 
     .calc-disc-badge {
       display: inline-block;
-      margin-top: 2px;
+      margin-top: 4px;
       font-size: 0.72rem;
       font-weight: 800;
       color: var(--wangsit-red);
@@ -895,10 +977,11 @@
       font-weight: 700;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
+      line-height: 1.4;
     }
 
     .calc-note {
-      width: 100%;
+      grid-column: 1 / -1;
       font-size: 0.75rem;
       color: var(--muted);
       border-top: 1px dashed var(--line);
@@ -906,7 +989,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 14px;
     }
 
@@ -1153,6 +1236,14 @@
       cursor: pointer;
     }
 
+    .faq-chev {
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-chev {
+      transform: rotate(180deg);
+    }
+
     .faq-a {
       display: none;
       padding: 0 18px 14px;
@@ -1226,12 +1317,6 @@
     }
 
     @media (min-width: 768px) and (orientation: landscape) {
-      .calc-public-box {
-        align-items: center;
-      }
-      .calc-controls {
-        flex: 1 1 420px;
-      }
       .floating-dock {
         grid-template-columns: repeat(5, 1fr);
       }
@@ -1259,11 +1344,11 @@
         </div>
       </a>
 
-      <nav class="rg-nav">
+      <nav class="rg-nav" aria-label="Navigasi utama">
         <a href="#top" class="rg-nav-link">Beranda</a>
         <a href="#sec-program" class="rg-nav-link">Paket &amp; Biaya</a>
-        <a href="#sec-milestone" class="rg-nav-link">Milestone &amp; Keunggulan</a>
-        <a href="#sec-tutor" class="rg-nav-link">Master Tutor</a>
+        <a href="#sec-milestone" class="rg-nav-link secondary-nav">Milestone &amp; Keunggulan</a>
+        <a href="#sec-tutor" class="rg-nav-link secondary-nav">Master Tutor</a>
         <a href="#sec-faq" class="rg-nav-link">FAQ</a>
       </nav>
 
@@ -1284,11 +1369,16 @@
             Tersedia bimbel rutin bulanan (offline di Dehoek Jakarta &amp; online tiap Minggu) maupun karantina intensif. Menggabungkan bedah pola soal khas Wangsit, evaluasi tryout, dan pendampingan terarah menuju PTN.
           </p>
 
-          <form class="rg-lead-bar" id="daftar-cepat" onsubmit="handleQuickLead(event)">
-            <span class="rg-lead-prefix">+62</span>
-            <input type="tel" id="lead-phone" class="rg-lead-input" placeholder="Masukkan nomor WhatsApp siswa/ortu..." required />
-            <button type="submit" class="rg-lead-submit">Chat Admin WA &gt;</button>
-          </form>
+          <div class="rg-lead-wrap">
+            <form class="rg-lead-bar" id="daftar-cepat" onsubmit="handleQuickLead(event)" novalidate>
+              <span class="rg-lead-prefix">+62</span>
+              <input type="tel" id="lead-phone" class="rg-lead-input" placeholder="812xxxxxxxx (nomor WA siswa/ortu)" oninput="clearLeadFeedback()" required />
+              <button type="submit" class="rg-lead-submit">Chat Admin WA &gt;</button>
+            </form>
+            <div class="rg-lead-feedback" id="lead-feedback" role="status" aria-live="polite">
+              Langsung terhubung ke WA Admin sesuai paket yang sedang dipilih.
+            </div>
+          </div>
         </div>
 
         <div class="hero-visual-card">
@@ -1364,8 +1454,8 @@
           <h2 class="sec-h2">⭐ Etalase Paket &amp; Biaya <span class="accent-red">Pejuang SNBT</span></h2>
           <div class="carousel-nav-group">
             <span class="carousel-hint">Geser etalase →</span>
-            <button type="button" class="carousel-btn" onclick="scrollPaketCarousel(-1)" aria-label="Paket sebelumnya">‹</button>
-            <button type="button" class="carousel-btn" onclick="scrollPaketCarousel(1)" aria-label="Paket berikutnya">›</button>
+            <button type="button" class="carousel-btn" id="carousel-prev-btn" onclick="scrollPaketCarousel(-1)" aria-label="Paket sebelumnya">‹</button>
+            <button type="button" class="carousel-btn" id="carousel-next-btn" onclick="scrollPaketCarousel(1)" aria-label="Paket berikutnya">›</button>
           </div>
         </div>
 
@@ -1390,9 +1480,12 @@
                 </ul>
               </div>
             </div>
-            <div class="pk-foot" onclick="openWaWithPackage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)')">
+            <div class="pk-foot">
               <span>Tiap Minggu · Per Bulan</span>
-              <span class="pk-foot-cta">Daftar via WA →</span>
+              <div class="pk-foot-actions">
+                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('2000000')">Hitung</button>
+                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)')">Daftar WA →</button>
+              </div>
             </div>
           </div>
 
@@ -1416,9 +1509,12 @@
                 </ul>
               </div>
             </div>
-            <div class="pk-foot" onclick="openWaWithPackage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)')">
+            <div class="pk-foot">
               <span>Termasuk Full Board</span>
-              <span class="pk-foot-cta">Daftar via WA →</span>
+              <div class="pk-foot-actions">
+                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('3000000')">Hitung</button>
+                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)')">Daftar WA →</button>
+              </div>
             </div>
           </div>
 
@@ -1442,9 +1538,12 @@
                 </ul>
               </div>
             </div>
-            <div class="pk-foot" onclick="openWaWithPackage('Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)')">
+            <div class="pk-foot">
               <span>Drilling Intensif</span>
-              <span class="pk-foot-cta">Daftar via WA →</span>
+              <div class="pk-foot-actions">
+                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('4500000')">Hitung</button>
+                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)')">Daftar WA →</button>
+              </div>
             </div>
           </div>
 
@@ -1468,9 +1567,12 @@
                 </ul>
               </div>
             </div>
-            <div class="pk-foot" onclick="openWaWithPackage('Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)')">
+            <div class="pk-foot">
               <span>Evaluasi Skor</span>
-              <span class="pk-foot-cta">Daftar via WA →</span>
+              <div class="pk-foot-actions">
+                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('350000')">Hitung</button>
+                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)')">Daftar WA →</button>
+              </div>
             </div>
           </div>
 
@@ -1494,9 +1596,12 @@
                 </ul>
               </div>
             </div>
-            <div class="pk-foot" onclick="openWaWithPackage('Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)')">
+            <div class="pk-foot">
               <span>Kurikulum Inti</span>
-              <span class="pk-foot-cta">Pesan via WA →</span>
+              <div class="pk-foot-actions">
+                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('250000')">Hitung</button>
+                <button type="button" class="pk-foot-cta" onclick="openWaWithPackage('Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)')">Pesan WA →</button>
+              </div>
             </div>
           </div>
         </div>
@@ -1542,10 +1647,10 @@
           </div>
         </div>
 
-        <div class="calc-public-box">
-          <div style="min-width:0; max-width:100%;">
+        <div class="calc-public-box" id="calc-box">
+          <div class="calc-head">
             <div style="font-size:0.72rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;">Estimasi Biaya Paket</div>
-            <div style="font-size:0.95rem; font-weight:800;">Hitung Total Biaya &amp; Diskon Bring Your Bestie</div>
+            <div style="font-size:0.98rem; font-weight:800;">Hitung Total Biaya &amp; Diskon Bring Your Bestie</div>
           </div>
 
           <div class="calc-controls">
@@ -1556,8 +1661,8 @@
               <option value="350000">Tryout CBT &amp; Analisis — Rp 350.000/peserta</option>
               <option value="250000">Modul &amp; Bedah Pola — Rp 250.000/peserta</option>
             </select>
-            <input type="number" id="pub-qty" class="calc-num" value="1" min="1" max="100" oninput="calcPublicFee()" aria-label="Jumlah peserta atau anak" />
-            <span style="font-size:0.8rem; color:var(--muted);">anak/peserta (maks. 100)</span>
+            <input type="number" id="pub-qty" class="calc-num" value="1" min="1" max="100" oninput="calcPublicFee()" aria-label="Jumlah" />
+            <span style="font-size:0.8rem; color:var(--muted);" id="pub-qty-unit">bulan/anak (maks. 100)</span>
             <select id="bestie-role" class="calc-select" onchange="calcPublicFee()" aria-label="Skema promo Bestie">
               <option value="none">Tanpa Promo</option>
               <option value="inviter">Yang Mengajak (Progresif)</option>
@@ -1565,7 +1670,7 @@
             </select>
           </div>
 
-          <div style="text-align:right; min-width:0;">
+          <div class="calc-summary-card">
             <div style="font-size:0.72rem; color:var(--muted);" id="pub-total-label">Estimasi Total</div>
             <div class="calc-result-val" id="pub-total-out">Rp 2.000.000</div>
             <div class="calc-disc-badge" id="pub-disc-info"></div>
@@ -1679,7 +1784,7 @@
           <div class="faq-item open">
             <button type="button" class="faq-q" onclick="toggleFaq(this)">
               <span>Bagaimana jadwal, lokasi, dan biaya Bimbel Rutin offline maupun online?</span>
-              <span>▾</span>
+              <span class="faq-chev">▾</span>
             </button>
             <div class="faq-a">
               Bimbel Rutin diadakan tiap hari Minggu (seminggu sekali) dengan pilihan tatap muka di Dehoek, Jakarta atau kelas online, dengan biaya Rp 2.000.000 per bulan per anak.
@@ -1689,7 +1794,7 @@
           <div class="faq-item">
             <button type="button" class="faq-q" onclick="toggleFaq(this)">
               <span>Apa bedanya Bimbel Rutin dengan Holiday Camp &amp; Supercamp?</span>
-              <span>▾</span>
+              <span class="faq-chev">▾</span>
             </button>
             <div class="faq-a">
               Bimbel Rutin adalah bimbingan berkala per bulan tiap hari Minggu (offline Dehoek Jakarta / online), sedangkan Holiday Camp dan Supercamp adalah program karantina intensif terfokus selama beberapa hari.
@@ -1699,7 +1804,7 @@
           <div class="faq-item">
             <button type="button" class="faq-q" onclick="toggleFaq(this)">
               <span>Bagaimana skema promo Bring Your Bestie di Holiday Camp Road to SNBT 2027?</span>
-              <span>▾</span>
+              <span class="faq-chev">▾</span>
             </button>
             <div class="faq-a">
               Untuk program Holiday Camp (21–23 Desember 2026 di Kebayoran Park Hotel), yang mengajak mendapat diskon progresif pada biaya paketnya: 5% ajak 1 teman (total 2 orang), 7,5% ajak 2–3 teman (total 3–4 orang), dan 10% ajak 4+ teman (total 5 orang/lebih). Peserta yang diajak mendapat diskon flat 5% per peserta.
@@ -1709,7 +1814,7 @@
           <div class="faq-item">
             <button type="button" class="faq-q" onclick="toggleFaq(this)">
               <span>Bagaimana sistem pengawasan dan keamanan peserta selama program berlangsung?</span>
-              <span>▾</span>
+              <span class="faq-chev">▾</span>
             </button>
             <div class="faq-a">
               Peserta didampingi oleh tim pengajar dan panitia dengan jadwal kegiatan yang jelas, aturan area/jam belajar yang terarah, serta perhatian terhadap kenyamanan dan keselamatan selama berada di lokasi.
@@ -1850,17 +1955,24 @@
       const disc = getBestieDiscountRate(pkgVal, qty, role);
       const promoLine = disc.label ? `\n• Promo Bestie: ${disc.label}` : "";
       const groupLine = groupText ? `\n• ${groupText}` : "";
-      const msg = `Halo Admin Bimbel Wangsit, saya ingin konfirmasi kuota & pendaftaran:\n• Paket: ${pkgText}\n• Jumlah Anak/Peserta: ${qty} orang${promoLine}\n• Estimasi Biaya: ${total}${groupLine}\n\nMohon info langkah selanjutnya.`;
+      const unitLabel = String(pkgVal) === "2000000" ? "bulan/anak" : "peserta";
+      const msg = `Halo Admin Bimbel Wangsit, saya ingin konfirmasi kuota & pendaftaran:\n• Paket: ${pkgText}\n• Jumlah (${unitLabel}): ${qty}${promoLine}\n• Estimasi Biaya: ${total}${groupLine}\n\nMohon info langkah selanjutnya.`;
       redirectToWhatsApp(msg);
     };
 
     window.calcPublicFee = function () {
       const pkgSel = document.getElementById("pub-pkg-select");
       const qtyInput = document.getElementById("pub-qty");
+      const unitEl = document.getElementById("pub-qty-unit");
       const price = Math.max(0, Number(pkgSel.value) || 0);
       const qty = clampQty(qtyInput.value);
       if (qtyInput.value !== "" && String(qty) !== String(Number(qtyInput.value))) {
         qtyInput.value = qty;
+      }
+
+      const isMonthlyPkg = String(pkgSel.value) === "2000000";
+      if (unitEl) {
+        unitEl.textContent = isMonthlyPkg ? "bulan/anak (maks. 100)" : "peserta (maks. 100)";
       }
 
       const role = document.getElementById("bestie-role").value;
@@ -1915,14 +2027,20 @@
 
     const paketCarousel = document.getElementById("paket-carousel");
     const paketDots = document.querySelectorAll("#paket-dots .c-dot");
+    const prevBtn = document.getElementById("carousel-prev-btn");
+    const nextBtn = document.getElementById("carousel-next-btn");
 
-    function updatePaketDots() {
+    function updateCarouselControls() {
       if (!paketCarousel) return;
       const cards = paketCarousel.querySelectorAll(".paket-card");
       if (!cards.length) return;
       const step = cards[0].offsetWidth + 16;
       const idx = Math.min(cards.length - 1, Math.max(0, Math.round(paketCarousel.scrollLeft / step)));
       paketDots.forEach((d, i) => d.classList.toggle("active", i === idx));
+
+      const maxScroll = Math.max(0, paketCarousel.scrollWidth - paketCarousel.clientWidth - 4);
+      if (prevBtn) prevBtn.disabled = paketCarousel.scrollLeft <= 4;
+      if (nextBtn) nextBtn.disabled = paketCarousel.scrollLeft >= maxScroll;
     }
 
     window.goToPaketSlide = function (index) {
@@ -1945,8 +2063,9 @@
 
     if (paketCarousel) {
       paketCarousel.addEventListener("scroll", () => {
-        window.requestAnimationFrame(updatePaketDots);
+        window.requestAnimationFrame(updateCarouselControls);
       }, { passive: true });
+      window.addEventListener("resize", updateCarouselControls);
     }
 
     window.selectPkgFilter = function (val) {
@@ -1962,17 +2081,45 @@
       }
     };
 
+    window.jumpToCalcWithPkg = function (val) {
+      selectPkgFilter(val);
+      const calcBox = document.getElementById("calc-box");
+      if (calcBox) {
+        calcBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+
     window.toggleFaq = function (btn) {
       const item = btn.closest(".faq-item");
       if (item) item.classList.toggle("open");
     };
 
+    window.clearLeadFeedback = function () {
+      const fb = document.getElementById("lead-feedback");
+      if (fb) {
+        fb.classList.remove("error");
+        fb.textContent = "Langsung terhubung ke WA Admin sesuai paket yang sedang dipilih.";
+      }
+    };
+
     window.handleQuickLead = function (e) {
       e.preventDefault();
-      const rawPhone = document.getElementById("lead-phone").value.trim().replace(/^0+/, "");
+      const inputEl = document.getElementById("lead-phone");
+      const fb = document.getElementById("lead-feedback");
+      const cleaned = inputEl.value.replace(/\D/g, "").replace(/^0+/, "");
+
+      if (cleaned.length < 8 || cleaned.length > 14) {
+        if (fb) {
+          fb.classList.add("error");
+          fb.textContent = "Masukkan nomor WhatsApp aktif (8–14 digit angka tanpa 0 di depan).";
+        }
+        inputEl.focus();
+        return;
+      }
+
+      clearLeadFeedback();
       const pkgText = document.getElementById("pub-pkg-select").selectedOptions[0].text;
-      if (!rawPhone) return;
-      const msg = `Halo Admin Bimbel Wangsit, saya calon peserta/orang tua (+62 ${rawPhone}) ingin meminta info jadwal & kuota untuk:\n• Paket: ${pkgText}`;
+      const msg = `Halo Admin Bimbel Wangsit, saya calon peserta/orang tua (+62 ${cleaned}) ingin meminta info jadwal & kuota untuk:\n• Paket: ${pkgText}`;
       redirectToWhatsApp(msg);
     };
 
@@ -1993,6 +2140,7 @@
     syncPromoBannerVisibility();
     setInterval(syncPromoBannerVisibility, 30000);
     calcPublicFee();
+    updateCarouselControls();
   </script>
 </body>
 </html>
