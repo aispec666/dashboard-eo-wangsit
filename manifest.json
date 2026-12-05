@@ -5,7 +5,7 @@
   "start_url": "./dashboard-eo-wangsit/index.html",
   "scope": "./dashboard-eo-wangsit",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#071738",
   "theme_color": "#0b2454",
   "lang": "id",
