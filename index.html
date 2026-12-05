@@ -217,6 +217,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
       text-decoration: none;
       display: inline-block;
+      white-space: nowrap;
     }
 
     .btn-ghost-pill {
@@ -692,17 +693,17 @@
     }
 
     .pk-bullets li {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      line-height: 1.4;
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 6px;
+      align-items: start;
+      line-height: 1.42;
     }
 
     .pk-bullets li::before {
       content: "✓";
       color: var(--wangsit-red);
       font-weight: 900;
-      flex-shrink: 0;
     }
 
     .pk-foot {
@@ -901,46 +902,56 @@
       font-size: 0.75rem;
       color: var(--muted);
       border-top: 1px dashed var(--line);
-      padding-top: 12px;
+      padding-top: 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 14px;
     }
 
     .calc-note-block {
-      flex: 1 1 360px;
+      flex: 1 1 420px;
       min-width: 0;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
 
     .calc-note-title {
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 5px;
+      margin-bottom: 8px;
     }
 
     .calc-note-list {
       list-style: none;
       display: grid;
-      gap: 4px;
-      font-size: 0.74rem;
+      gap: 7px;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
     .calc-note-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      line-height: 1.45;
+      display: grid;
+      grid-template-columns: 12px 1fr;
+      gap: 6px;
+      align-items: start;
+      line-height: 1.5;
     }
 
     .calc-note-list li::before {
       content: "•";
       color: var(--wangsit-red);
       font-weight: 900;
-      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    .calc-note-item-body strong {
+      color: var(--text);
+      margin-right: 3px;
     }
 
     .story-grid {
@@ -1563,11 +1574,23 @@
 
           <div class="calc-note">
             <div class="calc-note-block">
-              <div class="calc-note-title">Catatan Biaya &amp; Ketentuan Promo:</div>
+              <div class="calc-note-title">Catatan Biaya &amp; Ketentuan Promo</div>
               <ul class="calc-note-list">
-                <li><strong>Bimbel Rutin:</strong> Rp 2.000.000/bulan/anak (jadwal rutin tiap hari Minggu, pilihan offline di Dehoek Jakarta atau live online).</li>
-                <li><strong>Promo Bring Your Bestie (Holiday Camp SNBT):</strong> Pengajak mendapat diskon progresif (5% ajak 1 teman, 7,5% ajak 2–3 teman, 10% ajak 4+ teman) pada 1 paket biayanya.</li>
-                <li><strong>Peserta yang Diajak:</strong> Mendapat potongan <strong>flat 5%</strong> per peserta (menjadi Rp 2.850.000/peserta), berlaku hingga maksimal 100 peserta.</li>
+                <li>
+                  <div class="calc-note-item-body">
+                    <strong>Bimbel Rutin:</strong> Rp 2.000.000/bulan/anak (jadwal rutin tiap hari Minggu, pilihan offline di Dehoek Jakarta atau live online).
+                  </div>
+                </li>
+                <li>
+                  <div class="calc-note-item-body">
+                    <strong>Promo Bring Your Bestie:</strong> Berlaku untuk Holiday Camp SNBT. Pengajak mendapat diskon progresif pada 1 paket biayanya: 5% (ajak 1 teman), 7,5% (ajak 2–3 teman), dan 10% (ajak 4+ teman).
+                  </div>
+                </li>
+                <li>
+                  <div class="calc-note-item-body">
+                    <strong>Peserta yang Diajak:</strong> Mendapat diskon flat 5% per peserta (Rp 2.850.000/peserta), dengan batas input maksimal 100 peserta.
+                  </div>
+                </li>
               </ul>
             </div>
             <button type="button" class="btn-gold-pill" onclick="sendCalcToWa()">Kirim Estimasi ke WA Admin →</button>
