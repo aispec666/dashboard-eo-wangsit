@@ -472,7 +472,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .sec-h2 {
@@ -488,63 +488,98 @@
 
     .sec-h2 .accent-red { color: var(--wangsit-red); }
 
-    .program-pills {
+    .carousel-nav-group {
       display: inline-flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
     }
 
-    .prog-pill {
-      font-family: inherit;
-      font-size: 0.76rem;
+    .carousel-hint {
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 6px 13px;
-      border-radius: 999px;
+      color: var(--muted);
+    }
+
+    .carousel-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       border: 1px solid var(--line);
       background: var(--surface);
-      color: var(--muted);
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .prog-pill.active {
-      background: var(--wangsit-gold-soft);
-      color: var(--wangsit-navy);
-      border-color: var(--wangsit-gold);
-    }
-
-    .paket-grid {
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 900;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(11, 36, 84, 0.08);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .carousel-btn:hover {
+      background: var(--wangsit-gold);
+      border-color: var(--wangsit-gold);
+      color: #071738;
+    }
+
+    .carousel-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Etalase Putar Horizontal (Home Screen Style) */
+    .paket-carousel {
+      display: flex;
       gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 14px;
+      scrollbar-width: none;
     }
 
-    @media (max-width: 960px) {
-      .paket-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 560px) {
-      .paket-grid { grid-template-columns: 1fr; }
+    .paket-carousel::-webkit-scrollbar {
+      display: none;
     }
 
     .paket-card {
-      border-radius: 16px;
-      padding: 16px;
+      flex: 0 0 calc(46% - 8px);
+      min-width: 320px;
+      scroll-snap-align: start;
+      border-radius: 18px;
+      padding: 20px;
       border: 1px solid var(--line);
       box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .paket-card:hover { transform: translateY(-2px); }
+    .paket-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--wangsit-gold);
+    }
 
-    .pk-navy { background: linear-gradient(180deg, #e6eefc 0%, var(--surface) 60%); }
-    .pk-gold { background: linear-gradient(180deg, #fff6d1 0%, var(--surface) 60%); }
-    .pk-red { background: linear-gradient(180deg, #ffe4e6 0%, var(--surface) 60%); }
-    .pk-slate { background: linear-gradient(180deg, #eef2f8 0%, var(--surface) 60%); }
-    .pk-mint { background: linear-gradient(180deg, #e3f5ee 0%, var(--surface) 60%); }
+    @media (max-width: 720px) {
+      .paket-card {
+        flex: 0 0 86%;
+        min-width: 270px;
+        padding: 18px;
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .paket-card {
+        flex: 0 0 calc(38% - 10px);
+      }
+    }
+
+    .pk-navy { background: linear-gradient(180deg, #e6eefc 0%, var(--surface) 55%); }
+    .pk-gold { background: linear-gradient(180deg, #fff6d1 0%, var(--surface) 55%); }
+    .pk-red { background: linear-gradient(180deg, #ffe4e6 0%, var(--surface) 55%); }
+    .pk-slate { background: linear-gradient(180deg, #eef2f8 0%, var(--surface) 55%); }
+    .pk-mint { background: linear-gradient(180deg, #e3f5ee 0%, var(--surface) 55%); }
 
     body.dark .pk-navy,
     body.dark .pk-gold,
@@ -552,6 +587,15 @@
     body.dark .pk-slate,
     body.dark .pk-mint {
       background: var(--surface);
+    }
+
+    .pk-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .pk-top-tag {
@@ -564,7 +608,6 @@
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
       width: fit-content;
     }
 
@@ -573,65 +616,143 @@
       color: #071738;
     }
 
+    .pk-badge-fit {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--wangsit-red);
+      background: var(--wangsit-red-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
     .pk-subbrand {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 800;
       color: var(--wangsit-red);
       margin-bottom: 3px;
     }
 
     .pk-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      line-height: 1.3;
-      margin-bottom: 6px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 8px;
       color: var(--text);
     }
 
     .pk-price {
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: var(--wangsit-navy);
       background: var(--wangsit-gold-soft);
       display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
       font-variant-numeric: tabular-nums;
     }
 
     .pk-desc {
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      line-height: 1.48;
+    }
+
+    .pk-highlight-box {
+      background: rgba(11, 36, 84, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+    }
+
+    body.dark .pk-highlight-box {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .pk-highlight-label {
+      font-size: 0.69rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--wangsit-navy);
+      margin-bottom: 7px;
+    }
+
+    body.dark .pk-highlight-label {
+      color: var(--wangsit-gold-bright);
     }
 
     .pk-bullets {
       list-style: none;
-      font-size: 0.75rem;
+      font-size: 0.77rem;
       color: var(--text);
       display: grid;
-      gap: 4px;
-      margin-bottom: 14px;
+      gap: 6px;
+    }
+
+    .pk-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.4;
     }
 
     .pk-bullets li::before {
-      content: "• ";
+      content: "✓";
       color: var(--wangsit-red);
       font-weight: 900;
+      flex-shrink: 0;
     }
 
     .pk-foot {
-      padding-top: 10px;
+      padding-top: 11px;
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.77rem;
       font-weight: 800;
       color: var(--wangsit-navy);
       text-decoration: none;
       cursor: pointer;
+    }
+
+    .pk-foot-cta {
+      background: var(--wangsit-gold);
+      color: #071738;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.74rem;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .c-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    body.dark .c-dot {
+      background: #334155;
+    }
+
+    .c-dot.active {
+      width: 24px;
+      background: var(--wangsit-red);
     }
 
     .bestie-box {
@@ -1036,12 +1157,10 @@
     .ft-links a:hover { color: var(--wangsit-gold-bright); }
 
     .rg-hero-grid > *,
-    .paket-grid > *,
     .floating-dock > * {
       min-width: 0;
     }
 
-    /* Penyesuaian tampilan landscape di tablet / layar lebar pendek */
     @media (orientation: landscape) and (max-height: 540px) {
       .rg-hero {
         padding: 22px 0 56px;
@@ -1063,9 +1182,6 @@
       }
       .floating-dock {
         grid-template-columns: repeat(5, 1fr);
-      }
-      .paket-grid {
-        grid-template-columns: repeat(3, 1fr);
       }
     }
   </style>
@@ -1193,109 +1309,157 @@
     <div class="wrap">
       <section class="sec-block" id="sec-program">
         <div class="sec-header-row">
-          <h2 class="sec-h2">⭐ Paket &amp; Biaya per Peserta <span class="accent-red">Pejuang SNBT</span></h2>
-          <div class="program-pills">
-            <a href="#sec-program" class="prog-pill active">Semua Paket</a>
-            <a href="#sec-milestone" class="prog-pill">Milestone Wangsit</a>
-            <a href="#sec-tutor" class="prog-pill">Profil Tutor</a>
+          <h2 class="sec-h2">⭐ Etalase Paket &amp; Biaya <span class="accent-red">Pejuang SNBT</span></h2>
+          <div class="carousel-nav-group">
+            <span class="carousel-hint">Geser etalase →</span>
+            <button type="button" class="carousel-btn" onclick="scrollPaketCarousel(-1)" aria-label="Paket sebelumnya">‹</button>
+            <button type="button" class="carousel-btn" onclick="scrollPaketCarousel(1)" aria-label="Paket berikutnya">›</button>
           </div>
         </div>
 
-        <div class="paket-grid">
-          <div class="paket-card pk-mint">
+        <div class="paket-carousel" id="paket-carousel">
+          <!-- Paket 1 -->
+          <div class="paket-card pk-mint" data-pkg-val="2000000">
             <div>
-              <span class="pk-top-tag">Bimbel Bulanan · Tiap Minggu</span>
+              <div class="pk-head-row">
+                <span class="pk-top-tag">Bimbel Bulanan · Tiap Minggu</span>
+                <span class="pk-badge-fit">Fleksibel Offline / Online</span>
+              </div>
               <div class="pk-subbrand">Offline Dehoek Jakarta &amp; Online</div>
               <h3 class="pk-title">Bimbel Rutin (Offline &amp; Online)</h3>
               <div class="pk-price">Rp 2.000.000 / bulan / anak</div>
-              <p class="pk-desc">Bimbingan belajar rutin mingguan (1x tiap hari Minggu) dengan opsi tatap muka di Dehoek Jakarta atau online.</p>
-              <ul class="pk-bullets">
-                <li>Jadwal rutin tiap hari Minggu (seminggu sekali)</li>
-                <li>Pilihan kelas offline di Dehoek, Jakarta atau kelas online</li>
-                <li>Pendampingan konsep &amp; latihan pola soal berkesinambungan</li>
-              </ul>
+              <p class="pk-desc">Bimbingan belajar rutin mingguan (1x tiap hari Minggu) untuk membangun ritme belajar konsisten tanpa mengganggu jadwal sekolah.</p>
+              <div class="pk-highlight-box">
+                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <ul class="pk-bullets">
+                  <li>Jadwal rutin tiap hari Minggu (4x pertemuan intensif per bulan)</li>
+                  <li>Bebas pilih kelas tatap muka di Dehoek Jakarta atau live online</li>
+                  <li>Bedah konsep dasar hingga latihan soal bertingkat tiap subtes</li>
+                  <li>Pantauan progres belajar berkala langsung bersama tim tutor</li>
+                </ul>
+              </div>
             </div>
             <div class="pk-foot" onclick="openWaWithPackage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)')">
               <span>Tiap Minggu · Per Bulan</span>
-              <span>Daftar via WA →</span>
+              <span class="pk-foot-cta">Daftar via WA →</span>
             </div>
           </div>
 
-          <div class="paket-card pk-navy">
+          <!-- Paket 2 -->
+          <div class="paket-card pk-navy" data-pkg-val="3000000">
             <div>
-              <span class="pk-top-tag">21–23 Des · Kebayoran Park Hotel</span>
-              <div class="pk-subbrand">Bimbel Wangsit</div>
+              <div class="pk-head-row">
+                <span class="pk-top-tag">21–23 Des · Kebayoran Park Hotel</span>
+                <span class="pk-badge-fit">Promo Bestie Up To 10%</span>
+              </div>
+              <div class="pk-subbrand">Bimbel Wangsit · Holiday Camp</div>
               <h3 class="pk-title">Holiday Camp &amp; Tryout SNBT</h3>
               <div class="pk-price">Rp 3.000.000 / peserta</div>
-              <p class="pk-desc">Holiday Camp Road to SNBT 2027 · Karantina intensif untuk mengunci strategi subtes.</p>
-              <ul class="pk-bullets">
-                <li>Akomodasi kamar hotel &amp; konsumsi penuh selama program</li>
-                <li>Kelas bedah soal bersama Om Jero &amp; tim tutor</li>
-                <li>Modul cetak Wangsit &amp; tryout evaluasi harian</li>
-              </ul>
+              <p class="pk-desc">Karantina liburan 3 hari 2 malam untuk mengunci peta materi, strategi pengerjaan subtes, dan simulasi skor SNBT 2027.</p>
+              <div class="pk-highlight-box">
+                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <ul class="pk-bullets">
+                  <li>Full board: menginap di Kebayoran Park Hotel + makan &amp; coffee break</li>
+                  <li>Kelas tatap muka langsung &amp; bedah pola soal bersama Om Jero</li>
+                  <li>Paket modul cetak resmi Wangsit &amp; tryout evaluasi harian</li>
+                  <li>Pendampingan kelompok kecil &amp; pengawasan panitia 24 jam</li>
+                </ul>
+              </div>
             </div>
             <div class="pk-foot" onclick="openWaWithPackage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)')">
               <span>Termasuk Full Board</span>
-              <span>Daftar via WA →</span>
+              <span class="pk-foot-cta">Daftar via WA →</span>
             </div>
           </div>
 
-          <div class="paket-card pk-gold">
+          <!-- Paket 3 -->
+          <div class="paket-card pk-gold" data-pkg-val="4500000">
             <div>
-              <span class="pk-top-tag">Karantina Penuh</span>
-              <div class="pk-subbrand">Bimbel Wangsit</div>
+              <div class="pk-head-row">
+                <span class="pk-top-tag">Karantina Penuh</span>
+                <span class="pk-badge-fit">Fokus Tempur UTBK</span>
+              </div>
+              <div class="pk-subbrand">Bimbel Wangsit · Supercamp</div>
               <h3 class="pk-title">Supercamp Intensif Jelang UTBK</h3>
               <div class="pk-price">Rp 4.500.000 / peserta</div>
-              <p class="pk-desc">Program karantina lanjutan dengan intensitas latihan soal lebih padat menjelang ujian.</p>
-              <ul class="pk-bullets">
-                <li>Sesi kelas pagi–malam &amp; drilling soal terprediksi</li>
-                <li>Review kesalahan tryout per subtes secara berkala</li>
-                <li>Pendampingan mentor &amp; pengawasan jadwal ketat</li>
-              </ul>
+              <p class="pk-desc">Program karantina lanjutan dengan volume drilling soal prediksi lebih padat dan pembinaan mental menjelang hari H ujian.</p>
+              <div class="pk-highlight-box">
+                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <ul class="pk-bullets">
+                  <li>Belajar terfokus pagi–malam dengan target penguasaan tiap subtes</li>
+                  <li>Drilling soal HOTS &amp; bedah pola jebakan UTBK terkini</li>
+                  <li>Klinik personal untuk membedah kesalahan tryout per peserta</li>
+                  <li>Strategi penguncian prodi &amp; PTN berbasis skor simulasi</li>
+                </ul>
+              </div>
             </div>
             <div class="pk-foot" onclick="openWaWithPackage('Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)')">
               <span>Drilling Intensif</span>
-              <span>Daftar via WA →</span>
+              <span class="pk-foot-cta">Daftar via WA →</span>
             </div>
           </div>
 
-          <div class="paket-card pk-red">
+          <!-- Paket 4 -->
+          <div class="paket-card pk-red" data-pkg-val="350000">
             <div>
-              <span class="pk-top-tag">Simulasi &amp; Evaluasi</span>
-              <div class="pk-subbrand">Bimbel Wangsit</div>
+              <div class="pk-head-row">
+                <span class="pk-top-tag">Simulasi &amp; Evaluasi</span>
+                <span class="pk-badge-fit">Pemetaan Peluang PTN</span>
+              </div>
+              <div class="pk-subbrand">Bimbel Wangsit · Tryout</div>
               <h3 class="pk-title">Tryout CBT &amp; Analisis Jurusan</h3>
               <div class="pk-price">Rp 350.000 / peserta</div>
-              <p class="pk-desc">Uji kesiapan skor per subtes sekaligus pemetaan target program studi dan PTN.</p>
-              <ul class="pk-bullets">
-                <li>Simulasi soal berwaktu sesuai pola SNBT</li>
-                <li>Rekap skor &amp; analisis titik lemah per subtes</li>
-                <li>Sesi konsultasi strategi pemilihan jurusan</li>
-              </ul>
+              <p class="pk-desc">Uji kesiapan skor secara objektif dengan sistem CBT berwaktu sekaligus pemetaan target program studi dan PTN impian.</p>
+              <div class="pk-highlight-box">
+                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <ul class="pk-bullets">
+                  <li>Simulasi CBT berwaktu sesuai komposisi &amp; bobot soal SNBT</li>
+                  <li>Rapor diagnostik skor lengkap &amp; pemetaan subtes terlemah</li>
+                  <li>Pembahasan soal kunci agar peserta paham alur berpikir cepat</li>
+                  <li>Sesi konsultasi rasionalisasi pemilihan prodi &amp; kampus</li>
+                </ul>
+              </div>
             </div>
             <div class="pk-foot" onclick="openWaWithPackage('Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)')">
               <span>Evaluasi Skor</span>
-              <span>Daftar via WA →</span>
+              <span class="pk-foot-cta">Daftar via WA →</span>
             </div>
           </div>
 
-          <div class="paket-card pk-slate">
+          <!-- Paket 5 -->
+          <div class="paket-card pk-slate" data-pkg-val="250000">
             <div>
-              <span class="pk-top-tag">Materi Cetak</span>
-              <div class="pk-subbrand">Bimbel Wangsit</div>
+              <div class="pk-head-row">
+                <span class="pk-top-tag">Materi Cetak</span>
+                <span class="pk-badge-fit">Belajar Mandiri Terarah</span>
+              </div>
+              <div class="pk-subbrand">Bimbel Wangsit · Modul</div>
               <h3 class="pk-title">Paket Modul &amp; Bedah Pola Soal</h3>
               <div class="pk-price">Rp 250.000 / peserta</div>
-              <p class="pk-desc">Bahan belajar mandiri terstruktur untuk melatih pola logika dan ketepatan waktu.</p>
-              <ul class="pk-bullets">
-                <li>Ringkasan konsep inti &amp; contoh soal berpola</li>
-                <li>Latihan bertahap dari dasar hingga penalaran tinggi</li>
-                <li>Cocok sebagai pendamping belajar harian di rumah</li>
-              </ul>
+              <p class="pk-desc">Bahan belajar mandiri terstruktur khas Wangsit untuk melatih ketajaman logika, pengenalan pola, dan efisiensi waktu.</p>
+              <div class="pk-highlight-box">
+                <div class="pk-highlight-label">Keunggulan Utama Paket</div>
+                <ul class="pk-bullets">
+                  <li>Ringkasan konsep inti &amp; pola soal khas tulisan Om Jero</li>
+                  <li>Latihan soal bertahap dari level dasar hingga penalaran tinggi</li>
+                  <li>Dilengkapi trik pengerjaan ringkas tanpa hafalan rumus panjang</li>
+                  <li>Ideal untuk penguatan harian di rumah maupun pendamping bimbel</li>
+                </ul>
+              </div>
             </div>
             <div class="pk-foot" onclick="openWaWithPackage('Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)')">
               <span>Kurikulum Inti</span>
-              <span>Pesan via WA →</span>
+              <span class="pk-foot-cta">Pesan via WA →</span>
             </div>
           </div>
+        </div>
+
+        <div class="carousel-dots" id="paket-dots" aria-label="Navigasi halaman etalase paket">
+          <button type="button" class="c-dot active" onclick="goToPaketSlide(0)" aria-label="Paket 1"></button>
+          <button type="button" class="c-dot" onclick="goToPaketSlide(1)" aria-label="Paket 2"></button>
+          <button type="button" class="c-dot" onclick="goToPaketSlide(2)" aria-label="Paket 3"></button>
+          <button type="button" class="c-dot" onclick="goToPaketSlide(3)" aria-label="Paket 4"></button>
+          <button type="button" class="c-dot" onclick="goToPaketSlide(4)" aria-label="Paket 5"></button>
         </div>
 
         <div class="bestie-box" id="sec-bestie">
@@ -1622,11 +1786,53 @@
       }
     };
 
+    /* Kontrol Etalase Putar Paket */
+    const paketCarousel = document.getElementById("paket-carousel");
+    const paketDots = document.querySelectorAll("#paket-dots .c-dot");
+
+    function updatePaketDots() {
+      if (!paketCarousel) return;
+      const cards = paketCarousel.querySelectorAll(".paket-card");
+      if (!cards.length) return;
+      const step = cards[0].offsetWidth + 16;
+      const idx = Math.min(cards.length - 1, Math.max(0, Math.round(paketCarousel.scrollLeft / step)));
+      paketDots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    window.goToPaketSlide = function (index) {
+      if (!paketCarousel) return;
+      const cards = paketCarousel.querySelectorAll(".paket-card");
+      if (!cards[index]) return;
+      const targetLeft = cards[index].offsetLeft - paketCarousel.offsetLeft;
+      paketCarousel.scrollTo({ left: targetLeft, behavior: "smooth" });
+    };
+
+    window.scrollPaketCarousel = function (dir) {
+      if (!paketCarousel) return;
+      const cards = paketCarousel.querySelectorAll(".paket-card");
+      if (!cards.length) return;
+      const step = cards[0].offsetWidth + 16;
+      const currentIdx = Math.round(paketCarousel.scrollLeft / step);
+      const nextIdx = Math.min(cards.length - 1, Math.max(0, currentIdx + dir));
+      goToPaketSlide(nextIdx);
+    };
+
+    if (paketCarousel) {
+      paketCarousel.addEventListener("scroll", () => {
+        window.requestAnimationFrame(updatePaketDots);
+      }, { passive: true });
+    }
+
     window.selectPkgFilter = function (val) {
       const sel = document.getElementById("pub-pkg-select");
       if (sel && [...sel.options].some((o) => o.value === String(val))) {
         sel.value = String(val);
         calcPublicFee();
+      }
+      if (paketCarousel) {
+        const cards = [...paketCarousel.querySelectorAll(".paket-card")];
+        const matchIdx = cards.findIndex((c) => c.dataset.pkgVal === String(val));
+        if (matchIdx >= 0) goToPaketSlide(matchIdx);
       }
     };
 
