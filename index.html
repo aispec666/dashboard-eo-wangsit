@@ -708,6 +708,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      max-width: 100%;
+      overflow: hidden;
     }
 
     .calc-controls {
@@ -715,6 +717,9 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
+      flex: 1 1 320px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .calc-select, .calc-num {
@@ -726,10 +731,23 @@
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 8px 12px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    #pub-pkg-select {
+      width: 100%;
+      text-overflow: ellipsis;
+    }
+
+    #bestie-role {
+      flex: 1 1 160px;
+      text-overflow: ellipsis;
     }
 
     .calc-num {
       width: 74px;
+      flex: 0 0 74px;
       text-align: center;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
@@ -1286,7 +1304,7 @@
         </div>
 
         <div class="calc-public-box">
-          <div>
+          <div style="min-width:0; max-width:100%;">
             <div style="font-size:0.72rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;">Estimasi Biaya Paket</div>
             <div style="font-size:0.95rem; font-weight:800;">Hitung Total Biaya &amp; Diskon Bring Your Bestie</div>
           </div>
@@ -1308,7 +1326,7 @@
             </select>
           </div>
 
-          <div style="text-align:right;">
+          <div style="text-align:right; min-width:0;">
             <div style="font-size:0.72rem; color:var(--muted);">Estimasi Total</div>
             <div class="calc-result-val" id="pub-total-out">Rp 2.000.000</div>
             <div class="calc-disc-badge" id="pub-disc-info"></div>
