@@ -2229,7 +2229,7 @@
     </div>
   </div>
 
-  <!-- Package Detail Bottom Sheet (Dengan Opsi Kamar / Tipe Kelas Otomatis) -->
+  <!-- Package Detail Bottom Sheet Drawer (Dengan Opsi Kamar / Tipe Kelas Otomatis) -->
   <div class="sheet-backdrop" id="pkg-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onclick="handleBackdropClick(event, 'pkg-sheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -2241,7 +2241,6 @@
         <button type="button" class="sheet-close-btn" onclick="closePackageSheet()" aria-label="Tutup rincian">✕</button>
       </div>
 
-      <!-- Pilihan Varian Otomatis (Kamar untuk Holiday Camp / Offline-Online untuk Bimbel Rutin) -->
       <div class="variant-picker-box" id="sheet-variant-box">
         <span class="variant-picker-label" id="sheet-variant-label">Pilih Opsi Paket</span>
         <div class="variant-grid-2" id="sheet-variant-options"></div>
@@ -2287,6 +2286,12 @@
       </div>
 
       <form id="wangsit-reg-form" class="reg-form-grid" onsubmit="handleRegistrationSubmit(event)" novalidate>
+        <!-- Honeypot field anti-bot -->
+        <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+          <label for="reg-website-hp">Website</label>
+          <input type="text" id="reg-website-hp" name="website_url" tabindex="-1" autocomplete="off" />
+        </div>
+
         <div class="reg-field-card">
           <label class="reg-label" for="reg-pkg-select">PROGRAM / PAKET PENDAFTARAN <span class="reg-req">*</span></label>
           <select id="reg-pkg-select" class="reg-select" onchange="handleRegPackageChange()">
@@ -2297,14 +2302,12 @@
             <option value="locked_modul" disabled>Paket Modul — Slot Habis (*)</option>
           </select>
 
-          <!-- Pilihan Kamar / Tipe Kelas Otomatis Muncul Sesuai Paket -->
           <div class="variant-picker-box" style="margin-top:6px;">
             <span class="variant-picker-label" id="reg-variant-label">PILIH OPSI KAMAR <span class="reg-req">*</span></span>
             <div class="variant-grid-2" id="reg-variant-options"></div>
           </div>
         </div>
 
-        <!-- Opsi Pembayaran (Khusus Holiday Camp: Lunas vs Angsuran 50% sebelum tgl 17) -->
         <div class="reg-field-card" id="reg-payment-field">
           <span class="reg-label">OPSI SKEMA PEMBAYARAN HOLIDAY CAMP <span class="reg-req">*</span></span>
           <div class="reg-radio-group" id="reg-payment-group">
@@ -2369,7 +2372,6 @@
           </div>
         </div>
 
-        <!-- Khusus Holiday Camp Opsi Sharing Berdua -->
         <div class="reg-field-card" id="reg-roommate-field">
           <label class="reg-label" for="reg-roommate">Request teman kamar (sekamar hanya 2 orang) *opsional</label>
           <input type="text" id="reg-roommate" class="reg-input" placeholder="Tulis nama teman satu kamar (opsional)" />
@@ -2419,8 +2421,8 @@
   </div>
 
   <script>
-    const ADMIN_WA_NUMBER = "628999327082";
-    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxmPdBS1Wrt0Q4BIzhBYfBeVKgQkDIUf7oU7YH6h3MEUiTrSVkQYYfE0m7FXswss62o/exec";
+    const ADMIN_WA_NUMBER = "6281219550717";
+    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwt4JSOp6ZqkFcsXgBqkzoKIlES6ZTsEMkiWs9xtqdf8zYHU4UN59d2N0VsgLTDsYOx/exec";
     const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB (batas aman payload POST Google Apps Script)
 
     const PROGRAM_CATALOG = {
@@ -2512,6 +2514,8 @@
     let activeRegVariantKey = "sharing";
     let lastModalTriggerEl = null;
     let isSubmittingReg = false;
+    let lastRegSubmitAt = 0;
+    let lastLeadSubmitAt = 0;
 
     function formatRupiah(num) {
       return "Rp " + Number(num || 0).toLocaleString("id-ID");
@@ -2820,6 +2824,12 @@
       e.preventDefault();
       if (isSubmittingReg) return;
 
+      const now = Date.now();
+      if (now - lastRegSubmitAt < 5000) {
+        showRegStatus("err", "Tunggu beberapa detik sebelum mengirim pendaftaran lagi.", false);
+        return;
+      }
+
       const pkgSel = document.getElementById("reg-pkg-select");
       const chosenOpt = pkgSel ? pkgSel.selectedOptions[0] : null;
       if (!chosenOpt || chosenOpt.disabled) {
@@ -2831,6 +2841,7 @@
       const variant = pkg.variants[activeRegVariantKey];
       const isSharingRoom = activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing";
 
+      const honeypotVal = document.getElementById("reg-website-hp")?.value.trim() || "";
       const email = document.getElementById("reg-email").value.trim();
       const fullname = document.getElementById("reg-fullname").value.trim();
       const nickname = document.getElementById("reg-nickname").value.trim();
@@ -2922,6 +2933,7 @@
         const requestPayload = {
           action: "register_full",
           source: "page_pendaftaran_form",
+          website_url: honeypotVal,
           phone: "+62" + waPesertaDigits,
           pkg: variant.waLabel,
           qty: 1,
@@ -2953,6 +2965,7 @@
           body: JSON.stringify(requestPayload)
         });
 
+        lastRegSubmitAt = Date.now();
         showRegStatus(
           "ok",
           `Pendaftaran berhasil! Data ${fullname} (${variant.shortTitle} · ${paymentLabel}) dan file "${photoFile.name}" sudah masuk ke Spreadsheet & Google Drive.`,
@@ -3048,8 +3061,17 @@
 
     window.handleQuickLead = function (e) {
       e.preventDefault();
-      const inputEl = document.getElementById("lead-phone");
+      const now = Date.now();
       const fb = document.getElementById("lead-feedback");
+      if (now - lastLeadSubmitAt < 3000) {
+        if (fb) {
+          fb.classList.add("error");
+          fb.textContent = "Tunggu sebentar sebelum mengirim nomor WA lagi.";
+        }
+        return;
+      }
+
+      const inputEl = document.getElementById("lead-phone");
       const cleaned = normalizePhoneDigits(inputEl.value);
 
       if (!isValidPhoneDigits(cleaned)) {
@@ -3062,9 +3084,12 @@
       }
 
       clearLeadFeedback();
+      lastLeadSubmitAt = now;
 
       logLeadToSheet({
+        action: "quick_lead",
         source: "quick_lead_hero",
+        website_url: "",
         phone: "+62" + cleaned,
         pkg: "Umum / Konsultasi Program",
         qty: 1,
