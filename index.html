@@ -1628,6 +1628,10 @@
       gap: 6px;
     }
 
+    .reg-field-card.hidden-field {
+      display: none;
+    }
+
     .reg-label {
       font-size: 0.78rem;
       font-weight: 800;
@@ -1950,7 +1954,7 @@
               <span>Per Bulan</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('2000000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)')">Daftar →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)', false)">Daftar →</button>
               </div>
             </div>
           </div>
@@ -1979,7 +1983,7 @@
               <span>Full Board</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('3000000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)')">Daftar →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)', true)">Daftar →</button>
               </div>
             </div>
           </div>
@@ -2008,7 +2012,7 @@
               <span>Intensif</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('4500000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)')">Daftar →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)', true)">Daftar →</button>
               </div>
             </div>
           </div>
@@ -2037,7 +2041,7 @@
               <span>Evaluasi Skor</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('350000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)')">Daftar →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)', false)">Daftar →</button>
               </div>
             </div>
           </div>
@@ -2066,7 +2070,7 @@
               <span>Kurikulum Inti</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('250000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)')">Pesan →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)', false)">Pesan →</button>
               </div>
             </div>
           </div>
@@ -2482,7 +2486,8 @@
           </div>
         </div>
 
-        <div class="reg-field-card">
+        <!-- Khusus Holiday Camp dan Supercamp -->
+        <div class="reg-field-card" id="reg-roommate-field">
           <label class="reg-label" for="reg-roommate">Request teman kamar (sekamar hanya 2 orang) *opsional</label>
           <input type="text" id="reg-roommate" class="reg-input" placeholder="Jawaban Anda" />
         </div>
@@ -2535,6 +2540,7 @@
     const PROMO_END_AT = new Date(2026, 11, 21, 0, 0, 0);
 
     let activeRegistrationPackage = "Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)";
+    let activeIsCampPackage = true;
 
     const PACKAGE_DETAILS = {
       rutin: {
@@ -2542,6 +2548,7 @@
         title: "Bimbel Rutin (Offline & Online)",
         priceText: "Rp 2.000.000 / bulan / anak",
         pkgValue: "2000000",
+        isCamp: false,
         waLabel: "Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)",
         desc: "Bimbingan belajar rutin mingguan (1x tiap hari Minggu) untuk membangun ritme belajar konsisten tanpa mengganggu jadwal sekolah.",
         bullets: [
@@ -2556,6 +2563,7 @@
         title: "Holiday Camp & Tryout SNBT",
         priceText: "Rp 3.000.000 / peserta",
         pkgValue: "3000000",
+        isCamp: true,
         waLabel: "Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)",
         desc: "Karantina liburan 3 hari 2 malam untuk mengunci peta materi, strategi pengerjaan subtes, dan simulasi skor SNBT 2027.",
         bullets: [
@@ -2570,6 +2578,7 @@
         title: "Supercamp Intensif Jelang UTBK",
         priceText: "Rp 4.500.000 / peserta",
         pkgValue: "4500000",
+        isCamp: true,
         waLabel: "Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)",
         desc: "Program karantina lanjutan dengan volume drilling soal prediksi lebih padat dan pembinaan mental menjelang hari H ujian.",
         bullets: [
@@ -2584,6 +2593,7 @@
         title: "Tryout CBT & Analisis Jurusan",
         priceText: "Rp 350.000 / peserta",
         pkgValue: "350000",
+        isCamp: false,
         waLabel: "Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)",
         desc: "Uji kesiapan skor secara objektif dengan sistem CBT berwaktu sekaligus pemetaan target program studi dan PTN impian.",
         bullets: [
@@ -2598,6 +2608,7 @@
         title: "Paket Modul & Bedah Pola Soal",
         priceText: "Rp 250.000 / peserta",
         pkgValue: "250000",
+        isCamp: false,
         waLabel: "Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)",
         desc: "Bahan belajar mandiri terstruktur khas Wangsit untuk melatih ketajaman logika, pengenalan pola, dan efisiensi waktu.",
         bullets: [
@@ -2737,15 +2748,29 @@
       redirectToWhatsApp(msg);
     };
 
-    window.openRegistrationPage = function (pkgName) {
+    function isCampPackageName(pkgName) {
+      const lower = String(pkgName || "").toLowerCase();
+      return lower.includes("holiday camp") || lower.includes("supercamp");
+    }
+
+    window.openRegistrationPage = function (pkgName, isCampFlag) {
       activeRegistrationPackage = pkgName || activeRegistrationPackage;
+      activeIsCampPackage = typeof isCampFlag === "boolean" ? isCampFlag : isCampPackageName(activeRegistrationPackage);
+
       const badgeEl = document.getElementById("reg-selected-pkg-badge");
       const statusBox = document.getElementById("reg-status-box");
+      const roommateField = document.getElementById("reg-roommate-field");
+      const roommateInput = document.getElementById("reg-roommate");
+
       if (badgeEl) badgeEl.textContent = `Paket: ${activeRegistrationPackage}`;
+      if (roommateField) roommateField.classList.toggle("hidden-field", !activeIsCampPackage);
+      if (roommateInput && !activeIsCampPackage) roommateInput.value = "";
+
       if (statusBox) {
         statusBox.className = "reg-status";
         statusBox.textContent = "";
       }
+
       const modal = document.getElementById("reg-page-modal");
       if (modal) modal.classList.add("open");
     };
@@ -2774,7 +2799,7 @@
       const waOrtu = document.getElementById("reg-wa-ortu").value.trim();
       const genderEl = document.querySelector('input[name="reg-gender"]:checked');
       const gender = genderEl ? genderEl.value : "";
-      const roommate = document.getElementById("reg-roommate").value.trim();
+      const roommate = activeIsCampPackage ? document.getElementById("reg-roommate").value.trim() : "";
       const major = document.getElementById("reg-major").value.trim();
       const photoInput = document.getElementById("reg-photo");
       const photoFile = photoInput && photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
@@ -2800,17 +2825,21 @@
         return;
       }
 
-      const extraSummary = [
+      const parts = [
         `Email: ${email}`,
         `Nama: ${fullname} (${nickname})`,
         `Sekolah: ${school}`,
         `Gender: ${gender}`,
-        `WA Ortu: ${waOrtu} (${parentName})`,
-        `Kamar: ${roommate || "-"}`,
+        `WA Ortu: ${waOrtu} (${parentName})`
+      ];
+      if (activeIsCampPackage) {
+        parts.push(`Kamar: ${roommate || "-"}`);
+      }
+      parts.push(
         `Prodi: ${major.replace(/\s+/g, " ")}`,
         `File Foto: ${photoFile.name} (${Math.round(photoFile.size / 1024)} KB)`,
         `Setuju: Ya`
-      ].join(" | ");
+      );
 
       logLeadToSheet({
         source: "page_pendaftaran_form",
@@ -2819,7 +2848,7 @@
         qty: 1,
         promo: "Sesuai Form",
         total: "-",
-        extra: extraSummary
+        extra: parts.join(" | ")
       });
 
       showRegStatus(
@@ -3074,7 +3103,7 @@
 
       document.getElementById("sheet-reg-btn").onclick = () => {
         closePackageSheet();
-        openRegistrationPage(data.waLabel);
+        openRegistrationPage(data.waLabel, data.isCamp);
       };
 
       backdrop.classList.add("open");
