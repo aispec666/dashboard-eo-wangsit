@@ -31,8 +31,10 @@
       --wangsit-gold-soft: #fff6d1;
       --wangsit-red: #d9232e;
       --wangsit-red-soft: #ffe5e7;
+      --ok-bg: #e7f8ef;
+      --ok-text: #0f5132;
       --card-shadow: 0 8px 24px rgba(9, 30, 71, 0.06);
-      --glass: rgba(255, 255, 255, 0.9);
+      --glass: rgba(255, 255, 255, 0.92);
     }
 
     body.dark {
@@ -51,8 +53,10 @@
       --wangsit-gold-soft: rgba(250, 204, 21, 0.15);
       --wangsit-red: #fb7185;
       --wangsit-red-soft: rgba(251, 113, 133, 0.16);
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-text: #86efac;
       --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
-      --glass: rgba(14, 25, 48, 0.9);
+      --glass: rgba(14, 25, 48, 0.92);
     }
 
     * {
@@ -75,7 +79,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 74px;
+      padding-bottom: 78px;
     }
 
     h1, h2, h3, .brand-title, .pk-price, .calc-result-val, .mt-name, .sheet-title {
@@ -83,7 +87,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--wangsit-gold-bright);
+      outline: 2.5px solid var(--wangsit-gold-bright);
       outline-offset: 2px;
     }
 
@@ -250,14 +254,17 @@
       font-size: 0.78rem;
       font-weight: 800;
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 9px 16px;
       cursor: pointer;
       border: none;
       background: linear-gradient(135deg, var(--wangsit-gold-bright) 0%, var(--wangsit-gold) 100%);
       color: #071738;
       box-shadow: 0 3px 12px rgba(245, 184, 0, 0.25);
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       white-space: nowrap;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
     }
@@ -276,7 +283,7 @@
       font-size: 0.75rem;
       font-weight: 700;
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 7px 12px;
       cursor: pointer;
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.06);
@@ -577,8 +584,8 @@
     }
 
     .carousel-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -747,7 +754,7 @@
       font-family: inherit;
       font-size: 0.75rem;
       font-weight: 800;
-      padding: 8px 12px;
+      padding: 9px 12px;
       border-radius: 12px;
       cursor: pointer;
       display: flex;
@@ -783,7 +790,7 @@
       background: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--line);
-      padding: 5px 11px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-family: inherit;
       font-weight: 800;
@@ -799,7 +806,7 @@
       background: var(--wangsit-gold);
       color: #071738;
       border: none;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-family: inherit;
       font-weight: 900;
@@ -947,7 +954,7 @@
       font-family: inherit;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface-soft);
@@ -1363,7 +1370,7 @@
       text-align: left;
       background: transparent;
       border: none;
-      padding: 14px 18px;
+      padding: 15px 18px;
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 800;
@@ -1514,8 +1521,8 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(4, 10, 24, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(4, 10, 24, 0.68);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1530,6 +1537,12 @@
 
     .sheet-backdrop.open {
       display: flex;
+      animation: fadeBackdrop 0.18s ease-out;
+    }
+
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .sheet-panel {
@@ -1542,7 +1555,13 @@
       border: 1px solid var(--line);
       border-radius: 22px 22px 18px 18px;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+      animation: slidePanelUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slidePanelUp {
+      from { transform: translateY(14px); opacity: 0.85; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     .reg-panel {
@@ -1563,18 +1582,20 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
     }
 
     .sheet-title {
       font-size: 1.15rem;
       font-weight: 900;
       line-height: 1.25;
+      margin-top: 2px;
     }
 
     .sheet-close-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--line);
       background: var(--surface-soft);
@@ -1583,6 +1604,44 @@
       font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
+    }
+
+    .sheet-close-btn:hover {
+      border-color: var(--wangsit-gold);
+    }
+
+    /* UX Stepper inside Registration Modal */
+    .reg-stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .reg-stepper { grid-template-columns: 1fr; }
+    }
+
+    .reg-step-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+
+    .reg-step-pill strong {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .reg-step-pill.active {
+      border-color: var(--wangsit-gold);
+      background: var(--wangsit-gold-soft);
     }
 
     .sheet-bullets {
@@ -1611,6 +1670,7 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: flex-end;
+      padding-top: 8px;
     }
 
     .reg-form-grid {
@@ -1619,13 +1679,28 @@
       margin-top: 12px;
     }
 
+    .reg-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .reg-two-col { grid-template-columns: 1fr; }
+    }
+
     .reg-field-card {
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       display: grid;
       gap: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .reg-field-card:focus-within {
+      border-color: var(--wangsit-gold);
     }
 
     .reg-field-card.hidden-field {
@@ -1659,34 +1734,38 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 10px 12px;
     }
 
     .reg-textarea {
-      min-height: 76px;
+      min-height: 80px;
       resize: vertical;
     }
 
     .reg-radio-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       padding-top: 2px;
       font-size: 0.8rem;
       font-weight: 700;
     }
 
-    .reg-radio-group label {
+    .reg-radio-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
       cursor: pointer;
     }
 
     .reg-checkbox-row {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
+      gap: 10px;
       font-size: 0.76rem;
       font-weight: 700;
       line-height: 1.45;
@@ -1694,25 +1773,46 @@
     }
 
     .reg-checkbox-row input {
-      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
       flex-shrink: 0;
     }
 
+    .reg-file-meta {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 18px;
+    }
+
+    .reg-gform-banner {
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
     .reg-gform-link {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       color: var(--wangsit-navy);
       text-decoration: underline;
-      display: inline-block;
-      margin-top: 4px;
     }
 
     .reg-status {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
       display: none;
+      line-height: 1.5;
     }
 
     .reg-status.show {
@@ -1722,11 +1822,24 @@
     .reg-status.err {
       background: var(--wangsit-red-soft);
       color: var(--wangsit-red);
+      border: 1px solid rgba(217, 35, 46, 0.25);
     }
 
     .reg-status.ok {
-      background: var(--wangsit-gold-soft);
-      color: var(--wangsit-navy);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid rgba(15, 81, 50, 0.22);
+    }
+
+    .reg-after-actions {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .reg-after-actions.show {
+      display: flex;
     }
 
     .reveal-item {
@@ -1743,6 +1856,7 @@
     @media (prefers-reduced-motion: reduce) {
       .promo-marquee-track { animation: none; }
       .reveal-item { opacity: 1; transform: none; transition: none; }
+      .sheet-backdrop.open, .sheet-panel { animation: none; }
       html { scroll-behavior: auto; }
     }
 
@@ -2420,7 +2534,7 @@
         </div>
         <button type="button" class="sheet-close-btn" onclick="closePackageSheet()" aria-label="Tutup rincian">✕</button>
       </div>
-      <div class="pk-price" id="sheet-price">Rp 0</div>
+      <div class="pk-price" id="sheet-price" style="margin-top:12px;">Rp 0</div>
       <p class="pk-desc" id="sheet-desc" style="margin-bottom:4px;"></p>
       <ul class="sheet-bullets" id="sheet-bullets"></ul>
       <div class="sheet-footer-actions">
@@ -2442,54 +2556,75 @@
         <button type="button" class="sheet-close-btn" onclick="closeRegistrationPage()" aria-label="Tutup halaman pendaftaran">✕</button>
       </div>
 
+      <div class="reg-stepper" aria-label="Alur pendaftaran">
+        <div class="reg-step-pill active">
+          <strong>1. Isi Data Peserta</strong>
+          <span>Lengkapi identitas &amp; pilihan prodi</span>
+        </div>
+        <div class="reg-step-pill">
+          <strong>2. Rekap ke Sheet</strong>
+          <span>Data tersimpan otomatis ke rekap</span>
+        </div>
+        <div class="reg-step-pill">
+          <strong>3. File Foto di GForm</strong>
+          <span>Upload file foto ke Drive via GForm</span>
+        </div>
+      </div>
+
       <form id="wangsit-reg-form" class="reg-form-grid" onsubmit="handleRegistrationSubmit(event)" novalidate>
         <div class="reg-field-card">
           <label class="reg-label" for="reg-email">Email <span class="reg-req">*</span></label>
-          <input type="email" id="reg-email" class="reg-input" placeholder="Email Anda" required />
+          <input type="email" id="reg-email" class="reg-input" placeholder="nama@email.com" required />
         </div>
 
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-fullname">NAMA LENGKAP <span class="reg-req">*</span></label>
-          <input type="text" id="reg-fullname" class="reg-input" placeholder="Jawaban Anda" required />
+        <div class="reg-two-col">
+          <div class="reg-field-card">
+            <label class="reg-label" for="reg-fullname">NAMA LENGKAP <span class="reg-req">*</span></label>
+            <input type="text" id="reg-fullname" class="reg-input" placeholder="Sesuai identitas/rapor" required />
+          </div>
+
+          <div class="reg-field-card">
+            <label class="reg-label" for="reg-nickname">NAMA PANGGILAN <span class="reg-req">*</span></label>
+            <input type="text" id="reg-nickname" class="reg-input" placeholder="Nama panggilan sehari-hari" required />
+          </div>
         </div>
 
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-nickname">NAMA PANGGILAN <span class="reg-req">*</span></label>
-          <input type="text" id="reg-nickname" class="reg-input" placeholder="Jawaban Anda" required />
+        <div class="reg-two-col">
+          <div class="reg-field-card">
+            <label class="reg-label" for="reg-school">ASAL SEKOLAH <span class="reg-req">*</span></label>
+            <input type="text" id="reg-school" class="reg-input" placeholder="Contoh: SMAN 8 Jakarta" required />
+          </div>
+
+          <div class="reg-field-card">
+            <label class="reg-label" for="reg-wa-peserta">NOMOR WHATSAPP PESERTA <span class="reg-req">*</span></label>
+            <input type="tel" id="reg-wa-peserta" class="reg-input" placeholder="08xxxxxxxxxx / 628xxxxxxxxxx" required />
+          </div>
         </div>
 
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-school">ASAL SEKOLAH <span class="reg-req">*</span></label>
-          <input type="text" id="reg-school" class="reg-input" placeholder="Jawaban Anda" required />
-        </div>
+        <div class="reg-two-col">
+          <div class="reg-field-card">
+            <label class="reg-label" for="reg-parent-name">NAMA PANGGILAN ORANG TUA <span class="reg-req">*</span></label>
+            <input type="text" id="reg-parent-name" class="reg-input" placeholder="Bunda / Ayah / Mama / Papa" required />
+          </div>
 
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-wa-peserta">NOMOR WHATSAPP PESERTA <span class="reg-req">*</span></label>
-          <input type="tel" id="reg-wa-peserta" class="reg-input" placeholder="08xxxxxxxxxx / 628xxxxxxxxxx" required />
-        </div>
-
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-parent-name">NAMA PANGGILAN ORANG TUA <span class="reg-req">*</span></label>
-          <input type="text" id="reg-parent-name" class="reg-input" placeholder="Jawaban Anda" required />
-        </div>
-
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-wa-ortu">NOMOR WHATSAPP ORANG TUA <span class="reg-req">*</span></label>
-          <input type="tel" id="reg-wa-ortu" class="reg-input" placeholder="08xxxxxxxxxx / 628xxxxxxxxxx" required />
+          <div class="reg-field-card">
+            <label class="reg-label" for="reg-wa-ortu">NOMOR WHATSAPP ORANG TUA <span class="reg-req">*</span></label>
+            <input type="tel" id="reg-wa-ortu" class="reg-input" placeholder="08xxxxxxxxxx / 628xxxxxxxxxx" required />
+          </div>
         </div>
 
         <div class="reg-field-card">
           <span class="reg-label">JENIS KELAMIN <span class="reg-req">*</span></span>
           <div class="reg-radio-group">
-            <label><input type="radio" name="reg-gender" value="PEREMPUAN" required /> PEREMPUAN</label>
-            <label><input type="radio" name="reg-gender" value="LAKI LAKI" required /> LAKI LAKI</label>
+            <label class="reg-radio-pill"><input type="radio" name="reg-gender" value="PEREMPUAN" required /> PEREMPUAN</label>
+            <label class="reg-radio-pill"><input type="radio" name="reg-gender" value="LAKI LAKI" required /> LAKI LAKI</label>
           </div>
         </div>
 
         <!-- Khusus Holiday Camp dan Supercamp -->
         <div class="reg-field-card" id="reg-roommate-field">
           <label class="reg-label" for="reg-roommate">Request teman kamar (sekamar hanya 2 orang) *opsional</label>
-          <input type="text" id="reg-roommate" class="reg-input" placeholder="Jawaban Anda" />
+          <input type="text" id="reg-roommate" class="reg-input" placeholder="Tulis nama teman satu kamar (opsional)" />
         </div>
 
         <div class="reg-field-card">
@@ -2498,16 +2633,20 @@
 1. Akuntansi - Universitas Indonesia
 2. Ilmu Administrasi Fiskal - Unpad
 3. (kalau tidak ambil pilihan ketiga "-")</div>
-          <textarea id="reg-major" class="reg-textarea" placeholder="Jawaban Anda" required></textarea>
+          <textarea id="reg-major" class="reg-textarea" placeholder="Tulis urutan pilihan prodi & PTN kamu" required></textarea>
         </div>
 
         <div class="reg-field-card">
           <label class="reg-label" for="reg-photo">FOTO DIRI (formal/bebas) <span class="reg-req">*</span></label>
           <div class="reg-help">Upload 1 file yang didukung: PDF, document, drawing, atau image. Maks 10 MB.</div>
-          <input type="file" id="reg-photo" class="reg-input" accept=".pdf,.doc,.docx,image/*" required />
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7hrSIAj3jPaCGRZgto8aqXsftotXlKiAm3o5VNVxMTNAftA/viewform" target="_blank" rel="noopener" class="reg-gform-link">
-            Buka Form Google Resmi (jika ingin upload langsung ke Form Drive) →
-          </a>
+          <input type="file" id="reg-photo" class="reg-input" accept=".pdf,.doc,.docx,image/*" onchange="updatePhotoFileMeta()" required />
+          <div class="reg-file-meta" id="reg-photo-meta">Belum ada file dipilih.</div>
+          <div class="reg-gform-banner">
+            <span class="reg-help" style="margin:0;">Ingin file langsung masuk ke respon Google Form asli?</span>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7hrSIAj3jPaCGRZgto8aqXsftotXlKiAm3o5VNVxMTNAftA/viewform" target="_blank" rel="noopener" class="reg-gform-link">
+              Buka Google Form Resmi →
+            </a>
+          </div>
         </div>
 
         <div class="reg-field-card">
@@ -2521,8 +2660,15 @@
 
         <div class="reg-status" id="reg-status-box" role="status" aria-live="polite"></div>
 
+        <div class="reg-after-actions" id="reg-after-actions">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7hrSIAj3jPaCGRZgto8aqXsftotXlKiAm3o5VNVxMTNAftA/viewform" target="_blank" rel="noopener" class="btn-gold-pill">
+            Upload Foto di Google Form →
+          </a>
+          <button type="button" class="pk-calc-btn" onclick="openWaAdmin()">Konfirmasi ke WA Admin</button>
+        </div>
+
         <div class="sheet-footer-actions">
-          <button type="button" class="pk-calc-btn" onclick="closeRegistrationPage()">Batal</button>
+          <button type="button" class="pk-calc-btn" onclick="closeRegistrationPage()">Tutup</button>
           <button type="submit" class="btn-gold-pill" id="reg-submit-btn">Kirim Pendaftaran →</button>
         </div>
       </form>
@@ -2753,12 +2899,32 @@
       return lower.includes("holiday camp") || lower.includes("supercamp");
     }
 
+    window.updatePhotoFileMeta = function () {
+      const photoInput = document.getElementById("reg-photo");
+      const metaEl = document.getElementById("reg-photo-meta");
+      if (!photoInput || !metaEl) return;
+
+      const file = photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
+      if (!file) {
+        metaEl.textContent = "Belum ada file dipilih.";
+        return;
+      }
+
+      const sizeKb = (file.size / 1024).toFixed(1);
+      if (file.size > MAX_FILE_BYTES) {
+        metaEl.textContent = `${file.name} (${sizeKb} KB) — Melebihi batas 10 MB!`;
+      } else {
+        metaEl.textContent = `File terpilih: ${file.name} (${sizeKb} KB)`;
+      }
+    };
+
     window.openRegistrationPage = function (pkgName, isCampFlag) {
       activeRegistrationPackage = pkgName || activeRegistrationPackage;
       activeIsCampPackage = typeof isCampFlag === "boolean" ? isCampFlag : isCampPackageName(activeRegistrationPackage);
 
       const badgeEl = document.getElementById("reg-selected-pkg-badge");
       const statusBox = document.getElementById("reg-status-box");
+      const afterActions = document.getElementById("reg-after-actions");
       const roommateField = document.getElementById("reg-roommate-field");
       const roommateInput = document.getElementById("reg-roommate");
 
@@ -2770,6 +2936,9 @@
         statusBox.className = "reg-status";
         statusBox.textContent = "";
       }
+      if (afterActions) {
+        afterActions.classList.remove("show");
+      }
 
       const modal = document.getElementById("reg-page-modal");
       if (modal) modal.classList.add("open");
@@ -2780,11 +2949,15 @@
       if (modal) modal.classList.remove("open");
     };
 
-    function showRegStatus(type, text) {
+    function showRegStatus(type, text, showAfterActions = false) {
       const box = document.getElementById("reg-status-box");
+      const afterActions = document.getElementById("reg-after-actions");
       if (!box) return;
       box.className = `reg-status show ${type}`;
       box.textContent = text;
+      if (afterActions) {
+        afterActions.classList.toggle("show", Boolean(showAfterActions));
+      }
     }
 
     window.handleRegistrationSubmit = function (e) {
@@ -2806,22 +2979,22 @@
       const agreed = document.getElementById("reg-agree").checked;
 
       if (!email || !fullname || !nickname || !school || !waPeserta || !parentName || !waOrtu || !gender || !major) {
-        showRegStatus("err", "Lengkapi semua pertanyaan wajib bertanda (*).");
+        showRegStatus("err", "Lengkapi semua pertanyaan wajib bertanda (*).", false);
         return;
       }
 
       if (!photoFile) {
-        showRegStatus("err", "Pilih file FOTO DIRI terlebih dahulu (maks. 10 MB).");
+        showRegStatus("err", "Pilih file FOTO DIRI terlebih dahulu (maks. 10 MB).", false);
         return;
       }
 
       if (photoFile.size > MAX_FILE_BYTES) {
-        showRegStatus("err", "Ukuran file FOTO DIRI melebihi batas maksimal 10 MB.");
+        showRegStatus("err", "Ukuran file FOTO DIRI melebihi batas maksimal 10 MB.", false);
         return;
       }
 
       if (!agreed) {
-        showRegStatus("err", "Centang pernyataan persetujuan terlebih dahulu.");
+        showRegStatus("err", "Centang pernyataan persetujuan terlebih dahulu.", false);
         return;
       }
 
@@ -2853,7 +3026,8 @@
 
       showRegStatus(
         "ok",
-        `Data pendaftaran ${fullname} sudah dikirim ke Spreadsheet. Jika file foto "${photoFile.name}" belum diupload lewat Form Google resmi, klik link di atas untuk mengupload file ke Drive.`
+        `Tercatat! Data pendaftaran ${fullname} sudah dikirim ke rekap Spreadsheet. Karena upload file ke tab respons Google Form hanya bisa dilakukan langsung di halaman Google Form resmi, klik tombol di bawah untuk mengupload "${photoFile.name}".`,
+        true
       );
     };
 
