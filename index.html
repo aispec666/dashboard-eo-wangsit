@@ -82,7 +82,7 @@
       padding-bottom: 78px;
     }
 
-    h1, h2, h3, .brand-title, .pk-price, .calc-result-val, .mt-name, .sheet-title {
+    h1, h2, h3, .brand-title, .pk-price, .mt-name, .sheet-title {
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
     }
 
@@ -95,66 +95,6 @@
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 18px;
-    }
-
-    /* Promo Ticker */
-    .promo-strip {
-      background: var(--wangsit-navy-deep);
-      color: #ffffff;
-      border-bottom: 2px solid var(--wangsit-gold);
-      padding: 7px 0;
-      font-size: 0.75rem;
-      overflow: hidden;
-    }
-
-    .promo-marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 26s linear infinite;
-    }
-
-    .promo-strip:hover .promo-marquee-track {
-      animation-play-state: paused;
-    }
-
-    .promo-marquee-group {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      padding-right: 24px;
-      white-space: nowrap;
-    }
-
-    .promo-pill-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .promo-badge-tag {
-      background: var(--wangsit-red);
-      color: #ffffff;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      letter-spacing: 0.03em;
-    }
-
-    .promo-cta-mini {
-      background: var(--wangsit-gold);
-      color: #071738;
-      border: none;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-decoration: none;
     }
 
     /* Topbar */
@@ -729,10 +669,8 @@
 
     /* Disable all interactive controls inside Coming Soon / Locked cards */
     .paket-card.is-coming-soon .pk-detail-trigger,
-    .paket-card.is-coming-soon .pk-calc-btn,
     .paket-card.is-coming-soon .pk-foot-cta,
     .paket-card.is-locked-soldout .pk-detail-trigger,
-    .paket-card.is-locked-soldout .pk-calc-btn,
     .paket-card.is-locked-soldout .pk-foot-cta {
       pointer-events: none;
       cursor: not-allowed;
@@ -743,10 +681,8 @@
     }
 
     body.dark .paket-card.is-coming-soon .pk-detail-trigger,
-    body.dark .paket-card.is-coming-soon .pk-calc-btn,
     body.dark .paket-card.is-coming-soon .pk-foot-cta,
     body.dark .paket-card.is-locked-soldout .pk-detail-trigger,
-    body.dark .paket-card.is-locked-soldout .pk-calc-btn,
     body.dark .paket-card.is-locked-soldout .pk-foot-cta {
       background: #1e293b;
       color: #94a3b8;
@@ -880,22 +816,6 @@
       flex-shrink: 0;
     }
 
-    .pk-calc-btn {
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--line);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.72rem;
-      cursor: pointer;
-    }
-
-    .pk-calc-btn:hover {
-      border-color: var(--wangsit-gold);
-    }
-
     .pk-foot-cta {
       background: var(--wangsit-gold);
       color: #071738;
@@ -933,278 +853,6 @@
     .c-dot.active {
       width: 24px;
       background: var(--wangsit-red);
-    }
-
-    /* Bestie Promo Box */
-    .bestie-box {
-      margin-top: 18px;
-      background: linear-gradient(120deg, #06132e 0%, #0e2c66 65%, #163e8a 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 214, 46, 0.45);
-      border-radius: 20px;
-      padding: 18px 20px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .bestie-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .bestie-badge {
-      background: var(--wangsit-red);
-      color: #ffffff;
-      font-size: 0.69rem;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .bestie-tiers {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 740px) {
-      .bestie-tiers { grid-template-columns: 1fr; }
-    }
-
-    .bestie-card {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .bestie-card-title {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: var(--wangsit-gold-bright);
-      margin-bottom: 6px;
-    }
-
-    .bestie-list {
-      list-style: none;
-      font-size: 0.78rem;
-      color: #e2e8f0;
-      display: grid;
-      gap: 4px;
-    }
-
-    /* Interactive Calculator */
-    .calc-public-box {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--wangsit-gold);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: var(--card-shadow);
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.9fr);
-      gap: 16px 20px;
-      align-items: stretch;
-      max-width: 100%;
-      overflow: hidden;
-    }
-
-    @media (max-width: 820px) {
-      .calc-public-box {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .calc-head {
-      grid-column: 1 / -1;
-    }
-
-    .calc-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .calc-row-inline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .calc-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .preset-chip {
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .preset-chip.active {
-      background: var(--wangsit-navy);
-      color: #ffffff;
-      border-color: var(--wangsit-navy);
-    }
-
-    body.dark .preset-chip.active {
-      background: var(--wangsit-gold);
-      color: #071738;
-      border-color: var(--wangsit-gold);
-    }
-
-    .calc-select, .calc-num {
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 12px;
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    #pub-pkg-select {
-      width: 100%;
-      text-overflow: ellipsis;
-    }
-
-    #bestie-role {
-      flex: 1 1 170px;
-      text-overflow: ellipsis;
-    }
-
-    .calc-num {
-      width: 74px;
-      flex: 0 0 74px;
-      text-align: center;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .calc-summary-card {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 15px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .calc-breakdown-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-      gap: 8px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .calc-breakdown-row strong.saving-text {
-      color: var(--wangsit-red);
-    }
-
-    .calc-total-divider {
-      border-top: 1px dashed var(--line);
-      padding-top: 8px;
-      text-align: right;
-    }
-
-    .calc-result-val {
-      font-size: 1.32rem;
-      font-weight: 900;
-      color: var(--wangsit-navy);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.25;
-      margin-top: 2px;
-    }
-
-    .calc-group-sub {
-      margin-top: 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.4;
-      text-align: right;
-    }
-
-    .calc-note {
-      grid-column: 1 / -1;
-      font-size: 0.75rem;
-      color: var(--muted);
-      border-top: 1px dashed var(--line);
-      padding-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .calc-note-block {
-      flex: 1 1 420px;
-      min-width: 0;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .calc-note-title {
-      font-size: 0.77rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .calc-note-list {
-      list-style: none;
-      display: grid;
-      gap: 7px;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .calc-note-list li {
-      display: grid;
-      grid-template-columns: 12px 1fr;
-      gap: 6px;
-      align-items: start;
-      line-height: 1.5;
-    }
-
-    .calc-note-list li::before {
-      content: "•";
-      color: var(--wangsit-red);
-      font-weight: 900;
-      line-height: 1.4;
-    }
-
-    .calc-note-item-body strong {
-      color: var(--text);
-      margin-right: 3px;
     }
 
     /* Bento Grid */
@@ -1598,10 +1246,9 @@
 
     .sticky-price-val {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.96rem;
-      font-weight: 900;
+      font-size: 0.9rem;
+      font-weight: 800;
       color: var(--text);
-      font-variant-numeric: tabular-nums;
     }
 
     .sticky-actions {
@@ -1609,18 +1256,6 @@
       align-items: center;
       gap: 7px;
       flex-shrink: 0;
-    }
-
-    .sticky-sim-btn {
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--text);
-      cursor: pointer;
     }
 
     /* Package Detail Bottom Sheet Drawer & Registration Page Modal */
@@ -1777,6 +1412,22 @@
       gap: 8px;
       justify-content: flex-end;
       padding-top: 8px;
+    }
+
+    .btn-secondary-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary-soft:hover {
+      border-color: var(--wangsit-gold);
     }
 
     .reg-form-grid {
@@ -1964,7 +1615,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .promo-marquee-track { animation: none; }
       .reveal-item { opacity: 1; transform: none; transition: none; }
       .sheet-backdrop.open, .sheet-panel { animation: none; }
       html { scroll-behavior: auto; }
@@ -1995,37 +1645,6 @@
   </style>
 </head>
 <body id="top">
-  <div class="promo-strip" id="promo-banner">
-    <div class="promo-marquee-track">
-      <div class="promo-marquee-group">
-        <span class="promo-pill-item">
-          <span class="promo-badge-tag">BRING YOUR BESTIE · UP TO 10% OFF</span>
-          <span><strong>HOLIDAY CAMP ROAD TO SNBT 2027</strong> · 21–23 Des 2026 · Kebayoran Park Hotel</span>
-          <a href="#sec-bestie" class="promo-cta-mini">Cek Diskon Bestie &gt;</a>
-        </span>
-        <span class="promo-pill-item">
-          <span>Ajak 1–4+ Teman Diskon Progresif · Yang Diajak Flat 5% Off</span>
-        </span>
-        <span class="promo-pill-item">
-          <span>Bimbel Rutin Tiap Minggu · Offline Dehoek Jakarta &amp; Online</span>
-        </span>
-      </div>
-      <div class="promo-marquee-group" aria-hidden="true">
-        <span class="promo-pill-item">
-          <span class="promo-badge-tag">BRING YOUR BESTIE · UP TO 10% OFF</span>
-          <span><strong>HOLIDAY CAMP ROAD TO SNBT 2027</strong> · 21–23 Des 2026 · Kebayoran Park Hotel</span>
-          <a href="#sec-bestie" class="promo-cta-mini">Cek Diskon Bestie &gt;</a>
-        </span>
-        <span class="promo-pill-item">
-          <span>Ajak 1–4+ Teman Diskon Progresif · Yang Diajak Flat 5% Off</span>
-        </span>
-        <span class="promo-pill-item">
-          <span>Bimbel Rutin Tiap Minggu · Offline Dehoek Jakarta &amp; Online</span>
-        </span>
-      </div>
-    </div>
-  </div>
-
   <header class="topbar">
     <div class="topbar-inner">
       <a href="#top" class="brand">
@@ -2070,7 +1689,7 @@
               <button type="submit" class="rg-lead-submit">Gas Chat WA &gt;</button>
             </form>
             <div class="rg-lead-feedback" id="lead-feedback" role="status" aria-live="polite">
-              Langsung terhubung ke WA Admin sesuai paket yang sedang dipilih.
+              Langsung terhubung ke WA Admin untuk info jadwal dan kuota program.
             </div>
           </div>
         </div>
@@ -2111,7 +1730,7 @@
             </li>
           </ul>
           <a href="#sec-program" class="btn-gold-pill" style="width:100%; text-align:center;">
-            Eksplor Paket &amp; Hitung Biaya →
+            Eksplor Paket Program →
           </a>
         </div>
       </div>
@@ -2119,11 +1738,11 @@
 
     <div class="floating-dock-wrap">
       <div class="floating-dock">
-        <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('3000000')">
+        <a href="#sec-program" class="dock-item" onclick="selectPkgSlide('3000000')">
           <div class="dock-ico" style="background:#d9232e; color:#ffffff;">SNBT</div>
           <div class="dock-text">Holiday Camp Intensif</div>
         </a>
-        <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('2000000')">
+        <a href="#sec-program" class="dock-item" onclick="selectPkgSlide('2000000')">
           <div class="dock-ico" style="background:#0f766e; color:#ffffff;">REG</div>
           <div class="dock-text">Bimbel Rutin (Minggu)</div>
         </a>
@@ -2154,12 +1773,12 @@
         </div>
 
         <div class="paket-carousel" id="paket-carousel">
-          <!-- 1. Holiday Camp (Dipindahkan ke awal sebelum Bimbel Rutin) -->
+          <!-- 1. Holiday Camp -->
           <div class="paket-card reveal-item" data-pkg-val="3000000">
             <div>
               <div class="pk-head-row">
                 <span class="pk-top-tag">21–23 Des · Kebayoran Park Hotel</span>
-                <span class="pk-badge-fit">Bestie Up To 10%</span>
+                <span class="pk-badge-fit">Karantina 3H2M</span>
               </div>
               <div class="pk-subbrand">Bimbel Wangsit · Holiday Camp</div>
               <h3 class="pk-title">Holiday Camp &amp; Tryout SNBT</h3>
@@ -2178,7 +1797,6 @@
             <div class="pk-foot">
               <span>Full Board</span>
               <div class="pk-foot-actions">
-                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('3000000')">Hitung</button>
                 <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)', true, this)">Daftar →</button>
               </div>
             </div>
@@ -2208,7 +1826,6 @@
             <div class="pk-foot">
               <span>Per Bulan</span>
               <div class="pk-foot-actions">
-                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('2000000')">Hitung</button>
                 <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)', false, this)">Daftar →</button>
               </div>
             </div>
@@ -2308,116 +1925,6 @@
           <button type="button" class="c-dot" onclick="goToPaketSlide(2)" aria-label="Paket 3"></button>
           <button type="button" class="c-dot" onclick="goToPaketSlide(3)" aria-label="Paket 4"></button>
           <button type="button" class="c-dot" onclick="goToPaketSlide(4)" aria-label="Paket 5"></button>
-        </div>
-
-        <div class="bestie-box reveal-item" id="sec-bestie">
-          <div class="bestie-top">
-            <div>
-              <span class="bestie-badge">BRING YOUR BESTIE!</span>
-              <div style="font-size:1rem; font-weight:900; margin-top:6px;">
-                Holiday Camp Road to SNBT 2027 · Ajak Circle Lu, Diskon Sampai 10%
-              </div>
-            </div>
-            <div style="font-size:0.75rem; color:#ffd62e; font-weight:800;">
-              21–23 Desember 2026 · Kebayoran Park Hotel
-            </div>
-          </div>
-
-          <div class="bestie-tiers">
-            <div class="bestie-card">
-              <div class="bestie-card-title">Untuk yang Mengajak (Diskon Progresif)</div>
-              <ul class="bestie-list">
-                <li>• Ajak 1 Teman (2 orang total): <strong>Diskon 5%</strong></li>
-                <li>• Ajak 2–3 Teman (3–4 orang total): <strong>Diskon 7,5%</strong></li>
-                <li>• Ajak 4+ Teman (5 orang/lebih): <strong>Diskon 10%</strong></li>
-              </ul>
-            </div>
-            <div class="bestie-card">
-              <div class="bestie-card-title">Untuk yang Diajak (Diskon Flat)</div>
-              <ul class="bestie-list">
-                <li>• Gabung bersama teman yang mengajak: <strong>Diskon 5%</strong></li>
-                <li>• Berlaku untuk pendaftaran Holiday Camp Road to SNBT 2027</li>
-                <li>• Pakai preset cepat di kalkulator bawah buat cek hitungan</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="calc-public-box reveal-item" id="calc-box">
-          <div class="calc-head">
-            <div style="font-size:0.72rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;">Simulasi Biaya Interaktif</div>
-            <div style="font-size:0.98rem; font-weight:800;">Hitung Total Biaya &amp; Diskon Bring Your Bestie</div>
-          </div>
-
-          <div class="calc-controls">
-            <select id="pub-pkg-select" class="calc-select" onchange="calcPublicFee()">
-              <option value="3000000">Holiday Camp SNBT — Rp 3.000.000/peserta</option>
-              <option value="2000000">Bimbel Rutin (Minggu · Dehoek/Online) — Rp 2.000.000/bulan/anak</option>
-              <option value="coming_supercamp" disabled>Supercamp Intensif — Coming Soon (*)</option>
-              <option value="coming_tryout" disabled>Tryout CBT &amp; Analisis — Coming Soon (*)</option>
-              <option value="locked_modul" disabled>Modul &amp; Bedah Pola — Slot Habis (*)</option>
-            </select>
-
-            <div class="calc-presets" id="bestie-presets" aria-label="Preset cepat kalkulator">
-              <button type="button" class="preset-chip active" data-preset="solo" onclick="applyBestiePreset('solo')">1 Orang</button>
-              <button type="button" class="preset-chip" data-preset="duo-inviter" onclick="applyBestiePreset('duo-inviter')">Pengajak +1 Teman (5%)</button>
-              <button type="button" class="preset-chip" data-preset="squad-inviter" onclick="applyBestiePreset('squad-inviter')">Pengajak +4 Teman (10%)</button>
-              <button type="button" class="preset-chip" data-preset="invited-flat" onclick="applyBestiePreset('invited-flat')">Yang Diajak (Flat 5%)</button>
-            </div>
-
-            <div class="calc-row-inline">
-              <input type="number" id="pub-qty" class="calc-num" value="1" min="1" max="100" oninput="syncPresetActiveState(); calcPublicFee();" aria-label="Jumlah" />
-              <span style="font-size:0.8rem; color:var(--muted);" id="pub-qty-unit">peserta (maks. 100)</span>
-              <select id="bestie-role" class="calc-select" onchange="syncPresetActiveState(); calcPublicFee();" aria-label="Skema promo Bestie">
-                <option value="none">Tanpa Promo</option>
-                <option value="inviter">Yang Mengajak (Progresif)</option>
-                <option value="invited">Yang Diajak (Diskon 5%)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="calc-summary-card">
-            <div>
-              <div class="calc-breakdown-row">
-                <span>Acuan Biaya</span>
-                <strong id="calc-base-out">Rp 3.000.000</strong>
-              </div>
-              <div class="calc-breakdown-row" style="margin-top:4px;">
-                <span id="calc-disc-label">Potongan Promo</span>
-                <strong class="saving-text" id="calc-disc-out">Rp 0</strong>
-              </div>
-            </div>
-
-            <div class="calc-total-divider">
-              <div style="font-size:0.71rem; color:var(--muted);" id="pub-total-label">Estimasi Total</div>
-              <div class="calc-result-val" id="pub-total-out">Rp 3.000.000</div>
-              <div class="calc-group-sub" id="pub-group-info"></div>
-            </div>
-          </div>
-
-          <div class="calc-note">
-            <div class="calc-note-block">
-              <div class="calc-note-title">Catatan Biaya &amp; Ketentuan Promo</div>
-              <ul class="calc-note-list">
-                <li>
-                  <div class="calc-note-item-body">
-                    <strong>Bimbel Rutin:</strong> Rp 2.000.000/bulan/anak (jadwal rutin tiap hari Minggu, pilihan offline di Dehoek Jakarta atau live online).
-                  </div>
-                </li>
-                <li>
-                  <div class="calc-note-item-body">
-                    <strong>Promo Bring Your Bestie (Holiday Camp):</strong> Diskon progresif berlaku pada biaya paket pengajak—5% (ajak 1 teman), 7,5% (ajak 2–3 teman), dan 10% (ajak 4+ teman).
-                  </div>
-                </li>
-                <li>
-                  <div class="calc-note-item-body">
-                    <strong>Peserta yang Diajak:</strong> Mendapat diskon flat 5% per peserta (Rp 2.850.000/peserta). Input jumlah maksimal 100.
-                  </div>
-                </li>
-              </ul>
-            </div>
-            <button type="button" class="btn-gold-pill" onclick="sendCalcToWa()">Kirim Estimasi ke WA Admin →</button>
-          </div>
         </div>
       </section>
 
@@ -2563,11 +2070,11 @@
 
           <div class="faq-item">
             <button type="button" class="faq-q" onclick="toggleFaq(this)">
-              <span>Bagaimana skema promo Bring Your Bestie di Holiday Camp Road to SNBT 2027?</span>
+              <span>Kapan dan di mana pelaksanaan Holiday Camp Road to SNBT 2027?</span>
               <span class="faq-chev">▾</span>
             </button>
             <div class="faq-a">
-              Untuk program Holiday Camp (21–23 Desember 2026 di Kebayoran Park Hotel), yang mengajak mendapat diskon progresif pada biaya paketnya: 5% ajak 1 teman (total 2 orang), 7,5% ajak 2–3 teman (total 3–4 orang), dan 10% ajak 4+ teman (total 5 orang/lebih). Peserta yang diajak mendapat diskon flat 5% per peserta.
+              Holiday Camp Road to SNBT 2027 dijadwalkan pada 21–23 Desember 2026 bertempat di Kebayoran Park Hotel dengan biaya Rp 3.000.000 per peserta.
             </div>
           </div>
 
@@ -2596,8 +2103,8 @@
         <div>
           <div class="ft-head">Paket &amp; Program</div>
           <ul class="ft-links">
-            <li><a href="#sec-program" onclick="selectPkgFilter('3000000')">Holiday Camp SNBT</a></li>
-            <li><a href="#sec-program" onclick="selectPkgFilter('2000000')">Bimbel Rutin (Minggu)</a></li>
+            <li><a href="#sec-program" onclick="selectPkgSlide('3000000')">Holiday Camp SNBT</a></li>
+            <li><a href="#sec-program" onclick="selectPkgSlide('2000000')">Bimbel Rutin (Minggu)</a></li>
             <li><span class="ft-muted">Supercamp Intensif (Coming Soon)</span></li>
             <li><span class="ft-muted">Tryout CBT &amp; Analisis (Coming Soon)</span></li>
             <li><span class="ft-muted">Modul &amp; Bedah Pola (Slot Habis)</span></li>
@@ -2628,12 +2135,11 @@
   <div class="sticky-bottom-bar" id="sticky-bottom-bar" aria-label="Aksi cepat pendaftaran">
     <div class="sticky-bottom-inner">
       <div class="sticky-price-meta">
-        <div class="sticky-price-label" id="sticky-pkg-label">Estimasi Total</div>
-        <div class="sticky-price-val" id="sticky-price-val">Rp 3.000.000</div>
+        <div class="sticky-price-label">Bimbel Wangsit · Om Jero</div>
+        <div class="sticky-price-val">Siap Daftar SNBT 2027</div>
       </div>
       <div class="sticky-actions">
-        <button type="button" class="sticky-sim-btn" onclick="scrollToCalculator()">Simulasi</button>
-        <button type="button" class="btn-gold-pill" onclick="sendCalcToWa()">Daftar WA →</button>
+        <button type="button" class="btn-gold-pill" onclick="openRegistrationPage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)', true, this)">Daftar Sekarang →</button>
       </div>
     </div>
   </div>
@@ -2653,7 +2159,6 @@
       <p class="pk-desc" id="sheet-desc" style="margin-bottom:4px;"></p>
       <ul class="sheet-bullets" id="sheet-bullets"></ul>
       <div class="sheet-footer-actions">
-        <button type="button" class="pk-calc-btn" id="sheet-calc-btn">Hitung Biaya</button>
         <button type="button" class="btn-gold-pill" id="sheet-reg-btn">Form Pendaftaran →</button>
       </div>
     </div>
@@ -2790,12 +2295,12 @@
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7hrSIAj3jPaCGRZgto8aqXsftotXlKiAm3o5VNVxMTNAftA/viewform" target="_blank" rel="noopener" class="btn-gold-pill">
             Upload Foto di Google Form →
           </a>
-          <button type="button" class="pk-calc-btn" onclick="openWaAdmin()">Konfirmasi ke WA Admin</button>
-          <button type="button" class="pk-calc-btn" onclick="resetRegistrationFormOnly()">Daftar Peserta Lain</button>
+          <button type="button" class="btn-secondary-soft" onclick="openWaAdmin()">Konfirmasi ke WA Admin</button>
+          <button type="button" class="btn-secondary-soft" onclick="resetRegistrationFormOnly()">Daftar Peserta Lain</button>
         </div>
 
         <div class="sheet-footer-actions">
-          <button type="button" class="pk-calc-btn" onclick="closeRegistrationPage()">Tutup</button>
+          <button type="button" class="btn-secondary-soft" onclick="closeRegistrationPage()">Tutup</button>
           <button type="submit" class="btn-gold-pill" id="reg-submit-btn">Kirim Pendaftaran →</button>
         </div>
       </form>
@@ -2805,10 +2310,7 @@
   <script>
     const ADMIN_WA_NUMBER = "628999327082";
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxry5xcKjnw338CJ56AJNY8Pr_mjw2InwmdZ6cdSVkP_N99m5YBID1UGVXIl0id-s9w/exec";
-    const MAX_QTY = 100;
-    const INVITED_FLAT_DISCOUNT = 0.05;
     const MAX_FILE_BYTES = 10 * 1024 * 1024;
-    const PROMO_END_AT = new Date(2026, 11, 21, 0, 0, 0);
 
     let activeRegistrationPackage = "Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)";
     let activeIsCampPackage = true;
@@ -2848,16 +2350,6 @@
       }
     };
 
-    function isPromoActive() {
-      return new Date() < PROMO_END_AT;
-    }
-
-    function clampQty(rawVal) {
-      const parsed = Math.round(Number(rawVal));
-      if (!Number.isFinite(parsed) || parsed < 1) return 1;
-      return Math.min(MAX_QTY, parsed);
-    }
-
     function isValidEmail(val) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || "").trim());
     }
@@ -2868,97 +2360,6 @@
 
     function isValidPhoneDigits(digits) {
       return digits.length >= 8 && digits.length <= 14;
-    }
-
-    function syncPromoBannerVisibility() {
-      const active = isPromoActive();
-      const banner = document.getElementById("promo-banner");
-      const bestieBox = document.getElementById("sec-bestie");
-      const presets = document.getElementById("bestie-presets");
-      const bestieRole = document.getElementById("bestie-role");
-
-      if (banner) banner.style.display = active ? "" : "none";
-      if (bestieBox) bestieBox.style.display = active ? "" : "none";
-      if (presets) presets.style.display = active ? "" : "none";
-      if (!active && bestieRole && bestieRole.value !== "none") {
-        bestieRole.value = "none";
-        calcPublicFee();
-      }
-    }
-
-    const formatRp = (n) =>
-      new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0
-      }).format(n);
-
-    let currentDisplayedAmount = null;
-    let counterRafId = null;
-
-    function animateCurrencyValue(targetValue) {
-      const totalEl = document.getElementById("pub-total-out");
-      const stickyValEl = document.getElementById("sticky-price-val");
-      if (!totalEl) return;
-
-      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (currentDisplayedAmount === null || prefersReduced) {
-        currentDisplayedAmount = targetValue;
-        const formatted = formatRp(targetValue);
-        totalEl.textContent = formatted;
-        if (stickyValEl) stickyValEl.textContent = formatted;
-        return;
-      }
-
-      if (counterRafId) cancelAnimationFrame(counterRafId);
-      const startValue = currentDisplayedAmount;
-      const diff = targetValue - startValue;
-      const duration = 260;
-      const startTime = performance.now();
-
-      function step(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const nextVal = Math.round(startValue + diff * eased);
-        const formatted = formatRp(nextVal);
-        totalEl.textContent = formatted;
-        if (stickyValEl) stickyValEl.textContent = formatted;
-
-        if (progress < 1) {
-          counterRafId = requestAnimationFrame(step);
-        } else {
-          currentDisplayedAmount = targetValue;
-          const finalFormatted = formatRp(targetValue);
-          totalEl.textContent = finalFormatted;
-          if (stickyValEl) stickyValEl.textContent = finalFormatted;
-        }
-      }
-
-      counterRafId = requestAnimationFrame(step);
-    }
-
-    function getBestieDiscountRate(pkgValue, qty, role) {
-      if (!isPromoActive() || role === "none" || String(pkgValue) !== "3000000") {
-        return { rate: 0, label: "", friendsInvited: 0 };
-      }
-      if (role === "invited") {
-        return { rate: INVITED_FLAT_DISCOUNT, label: "Flat 5% (Yang Diajak)", friendsInvited: 0 };
-      }
-      if (role === "inviter") {
-        const friendsInvited = Math.max(0, qty - 1);
-        if (friendsInvited >= 4) {
-          return { rate: 0.10, label: `10% Pengajak (${qty} org · ajak ${friendsInvited} teman)`, friendsInvited };
-        }
-        if (friendsInvited >= 2) {
-          return { rate: 0.075, label: `7,5% Pengajak (${qty} org · ajak ${friendsInvited} teman)`, friendsInvited };
-        }
-        if (friendsInvited >= 1) {
-          return { rate: 0.05, label: `5% Pengajak (${qty} org · ajak 1 teman)`, friendsInvited };
-        }
-        return { rate: 0, label: "Isi ≥2 org untuk diskon pengajak", friendsInvited: 0 };
-      }
-      return { rate: 0, label: "", friendsInvited: 0 };
     }
 
     function logLeadToSheet(payload) {
@@ -3192,7 +2593,7 @@
         phone: "+62" + waPesertaDigits,
         pkg: selectedPkg,
         qty: 1,
-        promo: "Sesuai Form",
+        promo: "-",
         total: "-",
         extra: parts.join(" | ")
       });
@@ -3205,158 +2606,6 @@
           true
         );
       }, 220);
-    };
-
-    window.sendCalcToWa = function () {
-      const pkgSel = document.getElementById("pub-pkg-select");
-      const pkgVal = pkgSel.value;
-      const pkgText = pkgSel.selectedOptions[0].text;
-      const qtyInput = document.getElementById("pub-qty");
-      const qty = clampQty(qtyInput.value);
-      qtyInput.value = qty;
-
-      const role = document.getElementById("bestie-role").value;
-      const total = document.getElementById("pub-total-out").textContent;
-      const groupText = document.getElementById("pub-group-info").textContent;
-      const disc = getBestieDiscountRate(pkgVal, qty, role);
-      const promoLine = disc.label ? `\n• Promo Bestie: ${disc.label}` : "";
-      const groupLine = groupText ? `\n• ${groupText}` : "";
-      const unitLabel = String(pkgVal) === "2000000" ? "bulan/anak" : "peserta";
-
-      logLeadToSheet({
-        source: "kalkulator_estimasi",
-        phone: "-",
-        pkg: pkgText,
-        qty: qty,
-        promo: disc.label || "Tanpa Promo",
-        total: total,
-        extra: groupText || ""
-      });
-
-      const msg = `Halo Admin Bimbel Wangsit, saya ingin konfirmasi kuota & pendaftaran:\n• Paket: ${pkgText}\n• Jumlah (${unitLabel}): ${qty}${promoLine}\n• Estimasi Biaya: ${total}${groupLine}\n\nMohon info langkah selanjutnya.`;
-      redirectToWhatsApp(msg);
-    };
-
-    window.applyBestiePreset = function (presetKey) {
-      const pkgSel = document.getElementById("pub-pkg-select");
-      const qtyInput = document.getElementById("pub-qty");
-      const roleSel = document.getElementById("bestie-role");
-
-      if (presetKey !== "solo") {
-        pkgSel.value = "3000000";
-      }
-
-      if (presetKey === "solo") {
-        qtyInput.value = 1;
-        roleSel.value = "none";
-      } else if (presetKey === "duo-inviter") {
-        qtyInput.value = 2;
-        roleSel.value = "inviter";
-      } else if (presetKey === "squad-inviter") {
-        qtyInput.value = 5;
-        roleSel.value = "inviter";
-      } else if (presetKey === "invited-flat") {
-        qtyInput.value = 1;
-        roleSel.value = "invited";
-      }
-
-      syncPresetActiveState();
-      calcPublicFee();
-    };
-
-    window.syncPresetActiveState = function () {
-      const pkgVal = document.getElementById("pub-pkg-select").value;
-      const qty = clampQty(document.getElementById("pub-qty").value);
-      const role = document.getElementById("bestie-role").value;
-      const chips = document.querySelectorAll("#bestie-presets .preset-chip");
-
-      chips.forEach((chip) => {
-        const key = chip.dataset.preset;
-        let isMatch = false;
-        if (key === "solo" && qty === 1 && role === "none") isMatch = true;
-        if (key === "duo-inviter" && pkgVal === "3000000" && qty === 2 && role === "inviter") isMatch = true;
-        if (key === "squad-inviter" && pkgVal === "3000000" && qty === 5 && role === "inviter") isMatch = true;
-        if (key === "invited-flat" && pkgVal === "3000000" && qty === 1 && role === "invited") isMatch = true;
-        chip.classList.toggle("active", isMatch);
-      });
-    };
-
-    window.calcPublicFee = function () {
-      const pkgSel = document.getElementById("pub-pkg-select");
-      const qtyInput = document.getElementById("pub-qty");
-      const unitEl = document.getElementById("pub-qty-unit");
-      const price = Math.max(0, Number(pkgSel.value) || 0);
-      const qty = clampQty(qtyInput.value);
-      if (qtyInput.value !== "" && String(qty) !== String(Number(qtyInput.value))) {
-        qtyInput.value = qty;
-      }
-
-      const isMonthlyPkg = String(pkgSel.value) === "2000000";
-      if (unitEl) {
-        unitEl.textContent = isMonthlyPkg ? "bulan/anak (maks. 100)" : "peserta (maks. 100)";
-      }
-
-      const role = document.getElementById("bestie-role").value;
-      const disc = getBestieDiscountRate(pkgSel.value, qty, role);
-
-      const baseOut = document.getElementById("calc-base-out");
-      const discLabelEl = document.getElementById("calc-disc-label");
-      const discOut = document.getElementById("calc-disc-out");
-      const labelEl = document.getElementById("pub-total-label");
-      const groupEl = document.getElementById("pub-group-info");
-      const stickyLabelEl = document.getElementById("sticky-pkg-label");
-
-      if (role === "inviter" && String(pkgSel.value) === "3000000" && isPromoActive()) {
-        const inviterFee = Math.round(price * (1 - disc.rate));
-        const inviterSaving = price - inviterFee;
-        const friendsCount = Math.max(0, qty - 1);
-        const invitedPerPersonFee = Math.round(price * (1 - INVITED_FLAT_DISCOUNT));
-        const friendsSubtotal = friendsCount * invitedPerPersonFee;
-        const groupCombined = inviterFee + friendsSubtotal;
-
-        if (baseOut) baseOut.textContent = formatRp(price);
-        if (discLabelEl) discLabelEl.textContent = disc.label || "Potongan Promo";
-        if (discOut) discOut.textContent = inviterSaving > 0 ? `- ${formatRp(inviterSaving)}` : "Rp 0";
-        labelEl.textContent = "Estimasi Biaya Pengajak";
-        if (stickyLabelEl) stickyLabelEl.textContent = "Holiday Camp · Biaya Pengajak";
-        animateCurrencyValue(inviterFee);
-
-        if (friendsCount > 0) {
-          groupEl.textContent = `Total rombongan ${qty} org (1 pengajak ${formatRp(inviterFee)} + ${friendsCount} teman diskon 5% @${formatRp(invitedPerPersonFee)}): ${formatRp(groupCombined)}`;
-        } else {
-          groupEl.textContent = `Total 1 orang (belum mengajak teman): ${formatRp(inviterFee)}`;
-        }
-        return;
-      }
-
-      if (role === "invited" && String(pkgSel.value) === "3000000" && isPromoActive()) {
-        const invitedPerPersonFee = Math.round(price * (1 - INVITED_FLAT_DISCOUNT));
-        const perPersonSaving = price - invitedPerPersonFee;
-        const groupCombined = invitedPerPersonFee * qty;
-
-        if (baseOut) baseOut.textContent = formatRp(price);
-        if (discLabelEl) discLabelEl.textContent = disc.label;
-        if (discOut) discOut.textContent = perPersonSaving > 0 ? `- ${formatRp(perPersonSaving)}` : "Rp 0";
-        labelEl.textContent = "Estimasi Biaya / Peserta (Yang Diajak)";
-        if (stickyLabelEl) stickyLabelEl.textContent = "Holiday Camp · Yang Diajak (Diskon 5%)";
-        animateCurrencyValue(invitedPerPersonFee);
-        groupEl.textContent = qty > 1
-          ? `Total ${qty} peserta yang diajak (${qty} × ${formatRp(invitedPerPersonFee)}): ${formatRp(groupCombined)}`
-          : "";
-        return;
-      }
-
-      const subtotal = price * qty;
-      const savingAmount = Math.round(subtotal * disc.rate);
-      const finalTotal = subtotal - savingAmount;
-
-      if (baseOut) baseOut.textContent = formatRp(subtotal);
-      if (discLabelEl) discLabelEl.textContent = disc.label || "Potongan Promo";
-      if (discOut) discOut.textContent = savingAmount > 0 ? `- ${formatRp(savingAmount)}` : "Rp 0";
-      labelEl.textContent = "Estimasi Total";
-      if (stickyLabelEl) stickyLabelEl.textContent = pkgSel.selectedOptions[0].text.split("—")[0].trim();
-      animateCurrencyValue(finalTotal);
-      groupEl.textContent = "";
     };
 
     const paketCarousel = document.getElementById("paket-carousel");
@@ -3395,38 +2644,19 @@
       goToPaketSlide(nextIdx);
     };
 
+    window.selectPkgSlide = function (val) {
+      if (!paketCarousel) return;
+      const cards = [...paketCarousel.querySelectorAll(".paket-card")];
+      const matchIdx = cards.findIndex((c) => c.dataset.pkgVal === String(val));
+      if (matchIdx >= 0) goToPaketSlide(matchIdx);
+    };
+
     if (paketCarousel) {
       paketCarousel.addEventListener("scroll", () => {
         window.requestAnimationFrame(updateCarouselControls);
       }, { passive: true });
       window.addEventListener("resize", updateCarouselControls);
     }
-
-    window.selectPkgFilter = function (val) {
-      const sel = document.getElementById("pub-pkg-select");
-      if (sel && [...sel.options].some((o) => !o.disabled && o.value === String(val))) {
-        sel.value = String(val);
-        syncPresetActiveState();
-        calcPublicFee();
-      }
-      if (paketCarousel) {
-        const cards = [...paketCarousel.querySelectorAll(".paket-card")];
-        const matchIdx = cards.findIndex((c) => c.dataset.pkgVal === String(val));
-        if (matchIdx >= 0) goToPaketSlide(matchIdx);
-      }
-    };
-
-    window.jumpToCalcWithPkg = function (val) {
-      selectPkgFilter(val);
-      scrollToCalculator();
-    };
-
-    window.scrollToCalculator = function () {
-      const calcBox = document.getElementById("calc-box");
-      if (calcBox) {
-        calcBox.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    };
 
     /* Package Bottom Sheet Logic (Hanya untuk paket aktif) */
     window.openPackageSheet = function (key, triggerEl) {
@@ -3447,11 +2677,6 @@
         li.textContent = b;
         listEl.appendChild(li);
       });
-
-      document.getElementById("sheet-calc-btn").onclick = () => {
-        closePackageSheet();
-        jumpToCalcWithPkg(data.pkgValue);
-      };
 
       document.getElementById("sheet-reg-btn").onclick = () => {
         const regBtnTrigger = lastModalTriggerEl;
@@ -3494,7 +2719,7 @@
       const fb = document.getElementById("lead-feedback");
       if (fb) {
         fb.classList.remove("error");
-        fb.textContent = "Langsung terhubung ke WA Admin sesuai paket yang sedang dipilih.";
+        fb.textContent = "Langsung terhubung ke WA Admin untuk info jadwal dan kuota program.";
       }
     };
 
@@ -3514,19 +2739,18 @@
       }
 
       clearLeadFeedback();
-      const pkgText = document.getElementById("pub-pkg-select").selectedOptions[0].text;
 
       logLeadToSheet({
         source: "quick_lead_hero",
         phone: "+62" + cleaned,
-        pkg: pkgText,
+        pkg: "Umum / Konsultasi Program",
         qty: 1,
-        promo: "N/A",
+        promo: "-",
         total: "-",
         extra: ""
       });
 
-      const msg = `Halo Admin Bimbel Wangsit, saya calon peserta/orang tua (+62 ${cleaned}) ingin meminta info jadwal & kuota untuk:\n• Paket: ${pkgText}`;
+      const msg = `Halo Admin Bimbel Wangsit, saya calon peserta/orang tua (+62 ${cleaned}) ingin meminta info jadwal & kuota program Bimbel Wangsit.`;
       redirectToWhatsApp(msg);
     };
 
@@ -3559,26 +2783,11 @@
 
     const stickyBar = document.getElementById("sticky-bottom-bar");
     const heroSection = document.querySelector(".rg-hero");
-    const calcBoxEl = document.getElementById("calc-box");
-    let isCalcInView = false;
-
-    if ("IntersectionObserver" in window && calcBoxEl) {
-      const calcObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            isCalcInView = entry.isIntersecting;
-            updateStickyBar();
-          });
-        },
-        { threshold: 0.25 }
-      );
-      calcObserver.observe(calcBoxEl);
-    }
 
     function updateStickyBar() {
       if (!stickyBar || !heroSection) return;
       const heroBottom = heroSection.getBoundingClientRect().bottom;
-      const shouldShow = heroBottom < 40 && !isCalcInView;
+      const shouldShow = heroBottom < 40;
       stickyBar.classList.toggle("visible", shouldShow);
     }
     window.addEventListener("scroll", () => window.requestAnimationFrame(updateStickyBar), { passive: true });
@@ -3592,10 +2801,6 @@
       });
     }
 
-    syncPromoBannerVisibility();
-    setInterval(syncPromoBannerVisibility, 30000);
-    syncPresetActiveState();
-    calcPublicFee();
     updateCarouselControls();
   </script>
 </body>
