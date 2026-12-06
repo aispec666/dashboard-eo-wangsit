@@ -1642,24 +1642,14 @@
       color: var(--wangsit-red);
     }
 
-    .reg-gform-banner {
+    .reg-drive-note {
       background: var(--surface);
       border: 1px dashed var(--line);
       border-radius: 11px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      padding: 9px 12px;
+      font-size: 0.73rem;
+      color: var(--muted);
       margin-top: 2px;
-    }
-
-    .reg-gform-link {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--wangsit-navy);
-      text-decoration: underline;
     }
 
     .reg-status {
@@ -2269,7 +2259,7 @@
     </div>
   </div>
 
-  <!-- Dedicated Registration Page Modal -->
+  <!-- Dedicated Registration Page Modal (Langsung ke Spreadsheet & Google Drive, Tanpa GForm) -->
   <div class="sheet-backdrop" id="reg-page-modal" role="dialog" aria-modal="true" aria-labelledby="reg-page-title" onclick="handleBackdropClick(event, 'reg-page-modal')">
     <div class="sheet-panel reg-panel">
       <div class="sheet-handle"></div>
@@ -2287,12 +2277,12 @@
           <span>Lengkapi identitas &amp; pilihan prodi</span>
         </div>
         <div class="reg-step-pill">
-          <strong>2. Rekap ke Sheet</strong>
-          <span>Data tersimpan otomatis ke rekap</span>
+          <strong>2. Upload Foto Diri</strong>
+          <span>Tersimpan otomatis ke Google Drive</span>
         </div>
         <div class="reg-step-pill">
-          <strong>3. File Foto di GForm</strong>
-          <span>Upload file foto ke Drive via GForm</span>
+          <strong>3. Rekap Spreadsheet</strong>
+          <span>Langsung masuk satu sheet dengan lead</span>
         </div>
       </div>
 
@@ -2396,14 +2386,11 @@
 
         <div class="reg-field-card">
           <label class="reg-label" for="reg-photo">FOTO DIRI (formal/bebas) <span class="reg-req">*</span></label>
-          <div class="reg-help">Upload 1 file yang didukung: PDF, document, drawing, atau image. Maks 10 MB.</div>
+          <div class="reg-help">Upload 1 file yang didukung: PDF, document, atau image (JPG/PNG/WEBP). Maks 5 MB.</div>
           <input type="file" id="reg-photo" class="reg-input" accept=".pdf,.doc,.docx,image/*" onchange="updatePhotoFileMeta()" required />
           <div class="reg-file-meta" id="reg-photo-meta">Belum ada file dipilih.</div>
-          <div class="reg-gform-banner">
-            <span class="reg-help" style="margin:0;">Ingin file langsung masuk ke respon Google Form asli?</span>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7hrSIAj3jPaCGRZgto8aqXsftotXlKiAm3o5VNVxMTNAftA/viewform" target="_blank" rel="noopener" class="reg-gform-link">
-              Buka Google Form Resmi →
-            </a>
+          <div class="reg-drive-note">
+            File otomatis diunggah ke folder Google Drive panitia dan tautan file langsung tercatat di Spreadsheet saat tombol kirim ditekan.
           </div>
         </div>
 
@@ -2419,10 +2406,7 @@
         <div class="reg-status" id="reg-status-box" role="status" aria-live="polite"></div>
 
         <div class="reg-after-actions" id="reg-after-actions">
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7hrSIAj3jPaCGRZgto8aqXsftotXlKiAm3o5VNVxMTNAftA/viewform" target="_blank" rel="noopener" class="btn-gold-pill">
-            Upload Foto di Google Form →
-          </a>
-          <button type="button" class="btn-secondary-soft" onclick="openWaAdmin()">Konfirmasi ke WA Admin</button>
+          <button type="button" class="btn-gold-pill" onclick="openWaAdmin()">Konfirmasi ke WA Admin →</button>
           <button type="button" class="btn-secondary-soft" onclick="resetRegistrationFormOnly()">Daftar Peserta Lain</button>
         </div>
 
@@ -2437,7 +2421,7 @@
   <script>
     const ADMIN_WA_NUMBER = "628999327082";
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxry5xcKjnw338CJ56AJNY8Pr_mjw2InwmdZ6cdSVkP_N99m5YBID1UGVXIl0id-s9w/exec";
-    const MAX_FILE_BYTES = 10 * 1024 * 1024;
+    const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB (batas aman payload POST Google Apps Script)
 
     const PROGRAM_CATALOG = {
       holiday: {
@@ -2543,6 +2527,32 @@
 
     function isValidPhoneDigits(digits) {
       return digits.length >= 8 && digits.length <= 14;
+    }
+
+    function readFileAsBase64Payload(file) {
+      return new Promise((resolve, reject) => {
+        if (!file) {
+          reject(new Error("File foto diri belum dipilih."));
+          return;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+          reject(new Error("Ukuran file foto diri melebihi batas 5 MB."));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const rawResult = String(reader.result || "");
+          const base64Data = rawResult.includes(",") ? rawResult.split(",")[1] : rawResult;
+          resolve({
+            name: file.name,
+            mimeType: file.type || "application/octet-stream",
+            size: file.size,
+            base64: base64Data
+          });
+        };
+        reader.onerror = () => reject(new Error("Gagal membaca file foto dari perangkat."));
+        reader.readAsDataURL(file);
+      });
     }
 
     function logLeadToSheet(payload) {
@@ -2732,12 +2742,12 @@
         return;
       }
 
-      const sizeKb = (file.size / 1024).toFixed(1);
+      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
       if (file.size > MAX_FILE_BYTES) {
-        metaEl.textContent = `${file.name} (${sizeKb} KB) — Melebihi batas 10 MB!`;
+        metaEl.textContent = `${file.name} (${sizeMb} MB) — Melebihi batas maksimal 5 MB!`;
         metaEl.classList.add("warn");
       } else {
-        metaEl.textContent = `File terpilih: ${file.name} (${sizeKb} KB)`;
+        metaEl.textContent = `Siap diunggah ke Drive: ${file.name} (${sizeMb} MB)`;
         metaEl.classList.remove("warn");
       }
     };
@@ -2802,11 +2812,11 @@
       const btn = document.getElementById("reg-submit-btn");
       if (btn) {
         btn.disabled = state;
-        btn.textContent = state ? "Mengirim..." : "Kirim Pendaftaran →";
+        btn.textContent = state ? "Mengunggah ke Drive & Menyimpan..." : "Kirim Pendaftaran →";
       }
     }
 
-    window.handleRegistrationSubmit = function (e) {
+    window.handleRegistrationSubmit = async function (e) {
       e.preventDefault();
       if (isSubmittingReg) return;
 
@@ -2859,12 +2869,12 @@
       }
 
       if (!photoFile) {
-        showRegStatus("err", "Pilih file FOTO DIRI terlebih dahulu (maks. 10 MB).", false);
+        showRegStatus("err", "Pilih file FOTO DIRI terlebih dahulu (maks. 5 MB).", false);
         return;
       }
 
       if (photoFile.size > MAX_FILE_BYTES) {
-        showRegStatus("err", "Ukuran file FOTO DIRI melebihi batas maksimal 10 MB.", false);
+        showRegStatus("err", "Ukuran file FOTO DIRI melebihi batas maksimal 5 MB.", false);
         return;
       }
 
@@ -2888,42 +2898,87 @@
 
       setRegSubmitting(true);
 
-      const parts = [
-        `Opsi: ${variant.shortTitle}`,
-        `Bayar: ${paymentLabel}`,
-        `Email: ${email}`,
-        `Nama: ${fullname} (${nickname})`,
-        `Sekolah: ${school}`,
-        `Gender: ${gender}`,
-        `WA Ortu: +62${waOrtuDigits} (${parentName})`
-      ];
-      if (isSharingRoom) {
-        parts.push(`Kamar: ${roommate || "-"}`);
-      }
-      parts.push(
-        `Prodi: ${major.replace(/\s+/g, " ")}`,
-        `File Foto: ${photoFile.name} (${Math.round(photoFile.size / 1024)} KB)`,
-        `Setuju: Ya`
-      );
+      try {
+        const photoPayload = await readFileAsBase64Payload(photoFile);
 
-      logLeadToSheet({
-        source: "page_pendaftaran_form",
-        phone: "+62" + waPesertaDigits,
-        pkg: variant.waLabel,
-        qty: 1,
-        promo: paymentLabel,
-        total: formatRupiah(dueNow),
-        extra: parts.join(" | ")
-      });
+        const parts = [
+          `Opsi: ${variant.shortTitle}`,
+          `Bayar: ${paymentLabel}`,
+          `Email: ${email}`,
+          `Nama: ${fullname} (${nickname})`,
+          `Sekolah: ${school}`,
+          `Gender: ${gender}`,
+          `WA Ortu: +62${waOrtuDigits} (${parentName})`
+        ];
+        if (isSharingRoom) {
+          parts.push(`Kamar: ${roommate || "-"}`);
+        }
+        parts.push(
+          `Prodi: ${major.replace(/\s+/g, " ")}`,
+          `File Foto: ${photoFile.name} (${Math.round(photoFile.size / 1024)} KB)`,
+          `Setuju: Ya`
+        );
 
-      setTimeout(() => {
-        setRegSubmitting(false);
+        const requestPayload = {
+          action: "register_full",
+          source: "page_pendaftaran_form",
+          phone: "+62" + waPesertaDigits,
+          pkg: variant.waLabel,
+          qty: 1,
+          promo: paymentLabel,
+          total: formatRupiah(dueNow),
+          extra: parts.join(" | "),
+          // Field terstruktur untuk tab Pendaftaran Lengkap & upload file langsung ke Google Drive
+          paket_program: pkg.title,
+          opsi_varian: variant.shortTitle,
+          skema_pembayaran: paymentLabel,
+          nominal_tagihan: dueNow,
+          email: email,
+          nama_lengkap: fullname,
+          nama_panggilan: nickname,
+          asal_sekolah: school,
+          no_wa_peserta: "+62" + waPesertaDigits,
+          nama_orang_tua: parentName,
+          no_wa_orang_tua: "+62" + waOrtuDigits,
+          jenis_kelamin: gender,
+          request_teman_kamar: isSharingRoom ? (roommate || "-") : "-",
+          pilihan_kampus_jurusan: major,
+          persetujuan: "SETUJU",
+          file_foto_diri: photoPayload
+        };
+
+        const response = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify(requestPayload)
+        });
+
+        let serverJson = null;
+        try {
+          serverJson = await response.json();
+        } catch (_) {
+          // Jika response berupa redirect/opaque text namun status HTTP sukses, tetap anggap terkirim
+        }
+
+        if (!response.ok || (serverJson && serverJson.status === "error")) {
+          throw new Error((serverJson && serverJson.message) || "Server gagal memproses pendaftaran.");
+        }
+
+        const driveUrlInfo = serverJson && serverJson.fileUrl ? ` Link berkas Drive otomatis ditautkan di sheet.` : "";
         showRegStatus(
           "ok",
-          `Tercatat! Data pendaftaran ${fullname} (${variant.shortTitle} · ${paymentLabel}) sudah dikirim ke rekap Spreadsheet. Karena upload file ke tab respons Google Form hanya bisa dilakukan langsung di halaman Google Form resmi, klik tombol di bawah untuk mengupload "${photoFile.name}".`,
+          `Pendaftaran berhasil! Data ${fullname} (${variant.shortTitle} · ${paymentLabel}) langsung masuk ke Spreadsheet yang sama dengan lead WA, dan file "${photoFile.name}" sudah tersimpan ke Google Drive.${driveUrlInfo}`,
           true
         );
-      }, 220);
+      } catch (err) {
+        showRegStatus(
+          "err",
+          `Gagal mengirim pendaftaran: ${err.message || "Periksa koneksi internet lalu coba kirim ulang."}`,
+          false
+        );
+      } finally {
+        setRegSubmitting(false);
+      }
     };
 
     const paketCarousel = document.getElementById("paket-carousel");
