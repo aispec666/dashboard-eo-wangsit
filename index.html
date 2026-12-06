@@ -266,16 +266,21 @@
       justify-content: center;
       gap: 6px;
       white-space: nowrap;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn-gold-pill:hover {
+    .btn-gold-pill:hover:not(:disabled) {
       filter: brightness(1.04);
       transform: translateY(-1px);
     }
 
-    .btn-gold-pill:active {
+    .btn-gold-pill:active:not(:disabled) {
       transform: scale(0.96);
+    }
+
+    .btn-gold-pill:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .btn-ghost-pill {
@@ -523,9 +528,15 @@
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .dock-item:hover {
+    .dock-item:hover:not(.dock-disabled) {
       transform: translateY(-2px);
       border-color: var(--wangsit-gold);
+    }
+
+    .dock-item.dock-disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+      pointer-events: none;
     }
 
     .dock-ico {
@@ -624,7 +635,6 @@
       display: none;
     }
 
-    /* Compact Card with Progressive Disclosure */
     .paket-card {
       flex: 0 0 calc(46% - 8px);
       min-width: 310px;
@@ -640,7 +650,7 @@
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .paket-card:hover {
+    .paket-card:hover:not(.is-coming-soon):not(.is-locked-soldout) {
       transform: translateY(-3px);
       border-color: var(--wangsit-gold);
     }
@@ -657,6 +667,90 @@
       .paket-card {
         flex: 0 0 calc(38% - 10px);
       }
+    }
+
+    /* Coming Soon State */
+    .paket-card.is-coming-soon {
+      background: var(--surface-soft);
+      border-style: dashed;
+      opacity: 0.78;
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    .paket-card.is-coming-soon .pk-top-tag {
+      background: #475569;
+      color: #f8fafc;
+    }
+
+    .paket-card.is-coming-soon .pk-badge-fit {
+      background: rgba(71, 85, 105, 0.16);
+      color: #475569;
+    }
+
+    body.dark .paket-card.is-coming-soon .pk-badge-fit {
+      color: #cbd5e1;
+    }
+
+    .paket-card.is-coming-soon .pk-price {
+      background: rgba(100, 116, 139, 0.16);
+      color: var(--muted);
+    }
+
+    /* Locked / Slot Habis Grayscale State */
+    .paket-card.is-locked-soldout {
+      background: #e9edf3;
+      border-color: #cbd5e1;
+      filter: grayscale(100%);
+      opacity: 0.68;
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    body.dark .paket-card.is-locked-soldout {
+      background: #111827;
+      border-color: #334155;
+    }
+
+    .paket-card.is-locked-soldout .pk-top-tag {
+      background: #4b5563;
+      color: #f3f4f6;
+    }
+
+    .paket-card.is-locked-soldout .pk-badge-fit {
+      background: #d1d5db;
+      color: #374151;
+    }
+
+    .paket-card.is-locked-soldout .pk-price {
+      background: #d1d5db;
+      color: #374151;
+    }
+
+    /* Disable all interactive controls inside Coming Soon / Locked cards */
+    .paket-card.is-coming-soon .pk-detail-trigger,
+    .paket-card.is-coming-soon .pk-calc-btn,
+    .paket-card.is-coming-soon .pk-foot-cta,
+    .paket-card.is-locked-soldout .pk-detail-trigger,
+    .paket-card.is-locked-soldout .pk-calc-btn,
+    .paket-card.is-locked-soldout .pk-foot-cta {
+      pointer-events: none;
+      cursor: not-allowed;
+      background: #cbd5e1;
+      color: #475569;
+      border-color: #cbd5e1;
+      box-shadow: none;
+    }
+
+    body.dark .paket-card.is-coming-soon .pk-detail-trigger,
+    body.dark .paket-card.is-coming-soon .pk-calc-btn,
+    body.dark .paket-card.is-coming-soon .pk-foot-cta,
+    body.dark .paket-card.is-locked-soldout .pk-detail-trigger,
+    body.dark .paket-card.is-locked-soldout .pk-calc-btn,
+    body.dark .paket-card.is-locked-soldout .pk-foot-cta {
+      background: #1e293b;
+      color: #94a3b8;
+      border-color: #334155;
     }
 
     .pk-head-row {
@@ -1174,7 +1268,7 @@
 
     .story-list strong { color: var(--text); }
 
-    /* Social Proof / Alumni & Activity Slots */
+    /* Highlight Grid (#sec-proof) */
     .proof-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1209,10 +1303,18 @@
       width: fit-content;
     }
 
-    .proof-placeholder-text {
+    .proof-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    .proof-text {
       font-size: 0.8rem;
       color: var(--muted);
       line-height: 1.5;
+      margin-top: 4px;
     }
 
     .proof-meta {
@@ -1446,6 +1548,11 @@
 
     .ft-links a:hover { color: var(--wangsit-gold-bright); }
 
+    .ft-links .ft-muted {
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
     /* Sticky Bottom Action Bar */
     .sticky-bottom-bar {
       position: fixed;
@@ -1610,7 +1717,6 @@
       border-color: var(--wangsit-gold);
     }
 
-    /* UX Stepper inside Registration Modal */
     .reg-stepper {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1726,7 +1832,7 @@
       white-space: pre-line;
     }
 
-    .reg-input, .reg-textarea {
+    .reg-input, .reg-textarea, .reg-select {
       width: 100%;
       font-family: inherit;
       font-size: 0.82rem;
@@ -1784,6 +1890,10 @@
       font-weight: 700;
       color: var(--text);
       min-height: 18px;
+    }
+
+    .reg-file-meta.warn {
+      color: var(--wangsit-red);
     }
 
     .reg-gform-banner {
@@ -1931,7 +2041,7 @@
       <nav class="rg-nav" aria-label="Navigasi utama">
         <a href="#top" class="rg-nav-link">Beranda</a>
         <a href="#sec-program" class="rg-nav-link">Paket &amp; Biaya</a>
-        <a href="#sec-proof" class="rg-nav-link secondary-nav">Jejak &amp; Suasana</a>
+        <a href="#sec-proof" class="rg-nav-link secondary-nav">Format &amp; Suasana</a>
         <a href="#sec-tutor" class="rg-nav-link secondary-nav">Master Tutor</a>
         <a href="#sec-faq" class="rg-nav-link">FAQ</a>
       </nav>
@@ -2009,18 +2119,18 @@
 
     <div class="floating-dock-wrap">
       <div class="floating-dock">
-        <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('2000000')">
-          <div class="dock-ico" style="background:#0f766e; color:#ffffff;">REG</div>
-          <div class="dock-text">Bimbel Rutin (Minggu)</div>
-        </a>
         <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('3000000')">
           <div class="dock-ico" style="background:#d9232e; color:#ffffff;">SNBT</div>
           <div class="dock-text">Holiday Camp Intensif</div>
         </a>
-        <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('4500000')">
-          <div class="dock-ico" style="background:#0b2454; color:#ffd62e;">CAMP</div>
-          <div class="dock-text">Supercamp Karantina</div>
+        <a href="#sec-program" class="dock-item" onclick="selectPkgFilter('2000000')">
+          <div class="dock-ico" style="background:#0f766e; color:#ffffff;">REG</div>
+          <div class="dock-text">Bimbel Rutin (Minggu)</div>
         </a>
+        <span class="dock-item dock-disabled" aria-disabled="true">
+          <div class="dock-ico" style="background:#64748b; color:#ffffff;">SOON</div>
+          <div class="dock-text">Supercamp (Coming Soon)</div>
+        </span>
         <a href="#sec-tutor" class="dock-item">
           <div class="dock-ico" style="background:#f5b800; color:#071738;">JERO</div>
           <div class="dock-text">Tutor &amp; Mentor Inti</div>
@@ -2044,35 +2154,7 @@
         </div>
 
         <div class="paket-carousel" id="paket-carousel">
-          <div class="paket-card reveal-item" data-pkg-val="2000000">
-            <div>
-              <div class="pk-head-row">
-                <span class="pk-top-tag">Bimbel Bulanan · Tiap Minggu</span>
-                <span class="pk-badge-fit">Offline Dehoek / Online</span>
-              </div>
-              <div class="pk-subbrand">Ritme Konsisten Tiap Pekan</div>
-              <h3 class="pk-title">Bimbel Rutin (Offline &amp; Online)</h3>
-              <div class="pk-price">Rp 2.000.000 / bulan / anak</div>
-              <p class="pk-desc">Bimbingan belajar rutin tiap hari Minggu untuk membangun ritme belajar konsisten.</p>
-              <div class="pk-chip-row">
-                <span class="pk-mini-chip">Tiap Minggu</span>
-                <span class="pk-mini-chip">Dehoek / Online</span>
-                <span class="pk-mini-chip">Evaluasi Rutin</span>
-              </div>
-              <button type="button" class="pk-detail-trigger" onclick="openPackageSheet('rutin')">
-                <span>Lihat rincian fasilitas &amp; jadwal</span>
-                <span>Buka →</span>
-              </button>
-            </div>
-            <div class="pk-foot">
-              <span>Per Bulan</span>
-              <div class="pk-foot-actions">
-                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('2000000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)', false)">Daftar →</button>
-              </div>
-            </div>
-          </div>
-
+          <!-- 1. Holiday Camp (Dipindahkan ke awal sebelum Bimbel Rutin) -->
           <div class="paket-card reveal-item" data-pkg-val="3000000">
             <div>
               <div class="pk-head-row">
@@ -2088,7 +2170,7 @@
                 <span class="pk-mini-chip">Modul &amp; Tryout</span>
                 <span class="pk-mini-chip">Sesi Om Jero</span>
               </div>
-              <button type="button" class="pk-detail-trigger" onclick="openPackageSheet('holiday')">
+              <button type="button" class="pk-detail-trigger" onclick="openPackageSheet('holiday', this)">
                 <span>Lihat rincian fasilitas &amp; jadwal</span>
                 <span>Buka →</span>
               </button>
@@ -2097,94 +2179,124 @@
               <span>Full Board</span>
               <div class="pk-foot-actions">
                 <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('3000000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)', true)">Daftar →</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)', true, this)">Daftar →</button>
               </div>
             </div>
           </div>
 
-          <div class="paket-card reveal-item" data-pkg-val="4500000">
+          <!-- 2. Bimbel Rutin Offline / Online -->
+          <div class="paket-card reveal-item" data-pkg-val="2000000">
             <div>
               <div class="pk-head-row">
-                <span class="pk-top-tag">Karantina Penuh</span>
-                <span class="pk-badge-fit">Mode Tempur UTBK</span>
+                <span class="pk-top-tag">Bimbel Bulanan · Tiap Minggu</span>
+                <span class="pk-badge-fit">Offline Dehoek / Online</span>
+              </div>
+              <div class="pk-subbrand">Ritme Konsisten Tiap Pekan</div>
+              <h3 class="pk-title">Bimbel Rutin (Offline &amp; Online)</h3>
+              <div class="pk-price">Rp 2.000.000 / bulan / anak</div>
+              <p class="pk-desc">Bimbingan belajar rutin tiap hari Minggu untuk membangun ritme belajar konsisten.</p>
+              <div class="pk-chip-row">
+                <span class="pk-mini-chip">Tiap Minggu</span>
+                <span class="pk-mini-chip">Dehoek / Online</span>
+                <span class="pk-mini-chip">Evaluasi Rutin</span>
+              </div>
+              <button type="button" class="pk-detail-trigger" onclick="openPackageSheet('rutin', this)">
+                <span>Lihat rincian fasilitas &amp; jadwal</span>
+                <span>Buka →</span>
+              </button>
+            </div>
+            <div class="pk-foot">
+              <span>Per Bulan</span>
+              <div class="pk-foot-actions">
+                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('2000000')">Hitung</button>
+                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)', false, this)">Daftar →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Supercamp (Coming Soon - Non-interaktif & Harga "*") -->
+          <div class="paket-card is-coming-soon reveal-item" aria-disabled="true">
+            <div>
+              <div class="pk-head-row">
+                <span class="pk-top-tag">Coming Soon</span>
+                <span class="pk-badge-fit">Segera Dibuka</span>
               </div>
               <div class="pk-subbrand">Bimbel Wangsit · Supercamp</div>
               <h3 class="pk-title">Supercamp Intensif Jelang UTBK</h3>
-              <div class="pk-price">Rp 4.500.000 / peserta</div>
+              <div class="pk-price">*</div>
               <p class="pk-desc">Program karantina lanjutan dengan drilling soal intensif &amp; klinik analisis skor.</p>
               <div class="pk-chip-row">
                 <span class="pk-mini-chip">Drilling HOTS</span>
                 <span class="pk-mini-chip">Klinik Skor</span>
                 <span class="pk-mini-chip">Strategi Prodi</span>
               </div>
-              <button type="button" class="pk-detail-trigger" onclick="openPackageSheet('supercamp')">
-                <span>Lihat rincian fasilitas &amp; jadwal</span>
-                <span>Buka →</span>
+              <button type="button" class="pk-detail-trigger" disabled aria-disabled="true">
+                <span>Pendaftaran belum dibuka</span>
+                <span>Coming Soon</span>
               </button>
             </div>
             <div class="pk-foot">
-              <span>Intensif</span>
+              <span>Coming Soon</span>
               <div class="pk-foot-actions">
-                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('4500000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)', true)">Daftar →</button>
+                <button type="button" class="pk-foot-cta" disabled aria-disabled="true">Coming Soon</button>
               </div>
             </div>
           </div>
 
-          <div class="paket-card reveal-item" data-pkg-val="350000">
+          <!-- 4. Tryout CBT (Coming Soon - Non-interaktif & Harga "*") -->
+          <div class="paket-card is-coming-soon reveal-item" aria-disabled="true">
             <div>
               <div class="pk-head-row">
-                <span class="pk-top-tag">Simulasi &amp; Evaluasi</span>
-                <span class="pk-badge-fit">Cek Peluang PTN</span>
+                <span class="pk-top-tag">Coming Soon</span>
+                <span class="pk-badge-fit">Segera Dibuka</span>
               </div>
               <div class="pk-subbrand">Bimbel Wangsit · Tryout</div>
               <h3 class="pk-title">Tryout CBT &amp; Analisis Jurusan</h3>
-              <div class="pk-price">Rp 350.000 / peserta</div>
+              <div class="pk-price">*</div>
               <p class="pk-desc">Simulasi berwaktu berbasis pola SNBT lengkap dengan pemetaan peluang jurusan.</p>
               <div class="pk-chip-row">
                 <span class="pk-mini-chip">Sistem Berwaktu</span>
                 <span class="pk-mini-chip">Rapor Subtes</span>
                 <span class="pk-mini-chip">Arah Jurusan</span>
               </div>
-              <button type="button" class="pk-detail-trigger" onclick="openPackageSheet('tryout')">
-                <span>Lihat rincian fasilitas &amp; jadwal</span>
-                <span>Buka →</span>
+              <button type="button" class="pk-detail-trigger" disabled aria-disabled="true">
+                <span>Jadwal &amp; sesi segera diumumkan</span>
+                <span>Coming Soon</span>
               </button>
             </div>
             <div class="pk-foot">
-              <span>Evaluasi Skor</span>
+              <span>Coming Soon</span>
               <div class="pk-foot-actions">
-                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('350000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)', false)">Daftar →</button>
+                <button type="button" class="pk-foot-cta" disabled aria-disabled="true">Coming Soon</button>
               </div>
             </div>
           </div>
 
-          <div class="paket-card reveal-item" data-pkg-val="250000">
+          <!-- 5. Paket Modul (Terkunci / Slot Habis - Abu-abu, Non-interaktif & Harga "*") -->
+          <div class="paket-card is-locked-soldout reveal-item" aria-disabled="true">
             <div>
               <div class="pk-head-row">
-                <span class="pk-top-tag">Materi Cetak</span>
-                <span class="pk-badge-fit">Belajar Mandiri</span>
+                <span class="pk-top-tag">Terkunci · Slot Habis</span>
+                <span class="pk-badge-fit">Kuota Penuh</span>
               </div>
               <div class="pk-subbrand">Bimbel Wangsit · Modul</div>
               <h3 class="pk-title">Paket Modul &amp; Bedah Pola Soal</h3>
-              <div class="pk-price">Rp 250.000 / peserta</div>
+              <div class="pk-price">*</div>
               <p class="pk-desc">Materi ringkas khas Wangsit untuk melatih pengenalan pola &amp; ketepatan waktu.</p>
               <div class="pk-chip-row">
                 <span class="pk-mini-chip">Pola Soal Inti</span>
                 <span class="pk-mini-chip">Latihan Bertingkat</span>
                 <span class="pk-mini-chip">Trik Ringkas</span>
               </div>
-              <button type="button" class="pk-detail-trigger" onclick="openPackageSheet('modul')">
-                <span>Lihat rincian fasilitas &amp; jadwal</span>
-                <span>Buka →</span>
+              <button type="button" class="pk-detail-trigger" disabled aria-disabled="true">
+                <span>Slot habis / akses dikunci</span>
+                <span>Terkunci</span>
               </button>
             </div>
             <div class="pk-foot">
-              <span>Kurikulum Inti</span>
+              <span>Slot Habis</span>
               <div class="pk-foot-actions">
-                <button type="button" class="pk-calc-btn" onclick="jumpToCalcWithPkg('250000')">Hitung</button>
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)', false)">Pesan →</button>
+                <button type="button" class="pk-foot-cta" disabled aria-disabled="true">Slot Habis</button>
               </div>
             </div>
           </div>
@@ -2239,11 +2351,11 @@
 
           <div class="calc-controls">
             <select id="pub-pkg-select" class="calc-select" onchange="calcPublicFee()">
-              <option value="2000000">Bimbel Rutin (Minggu · Dehoek/Online) — Rp 2.000.000/bulan/anak</option>
               <option value="3000000">Holiday Camp SNBT — Rp 3.000.000/peserta</option>
-              <option value="4500000">Supercamp Intensif — Rp 4.500.000/peserta</option>
-              <option value="350000">Tryout CBT &amp; Analisis — Rp 350.000/peserta</option>
-              <option value="250000">Modul &amp; Bedah Pola — Rp 250.000/peserta</option>
+              <option value="2000000">Bimbel Rutin (Minggu · Dehoek/Online) — Rp 2.000.000/bulan/anak</option>
+              <option value="coming_supercamp" disabled>Supercamp Intensif — Coming Soon (*)</option>
+              <option value="coming_tryout" disabled>Tryout CBT &amp; Analisis — Coming Soon (*)</option>
+              <option value="locked_modul" disabled>Modul &amp; Bedah Pola — Slot Habis (*)</option>
             </select>
 
             <div class="calc-presets" id="bestie-presets" aria-label="Preset cepat kalkulator">
@@ -2255,7 +2367,7 @@
 
             <div class="calc-row-inline">
               <input type="number" id="pub-qty" class="calc-num" value="1" min="1" max="100" oninput="syncPresetActiveState(); calcPublicFee();" aria-label="Jumlah" />
-              <span style="font-size:0.8rem; color:var(--muted);" id="pub-qty-unit">bulan/anak (maks. 100)</span>
+              <span style="font-size:0.8rem; color:var(--muted);" id="pub-qty-unit">peserta (maks. 100)</span>
               <select id="bestie-role" class="calc-select" onchange="syncPresetActiveState(); calcPublicFee();" aria-label="Skema promo Bestie">
                 <option value="none">Tanpa Promo</option>
                 <option value="inviter">Yang Mengajak (Progresif)</option>
@@ -2268,7 +2380,7 @@
             <div>
               <div class="calc-breakdown-row">
                 <span>Acuan Biaya</span>
-                <strong id="calc-base-out">Rp 2.000.000</strong>
+                <strong id="calc-base-out">Rp 3.000.000</strong>
               </div>
               <div class="calc-breakdown-row" style="margin-top:4px;">
                 <span id="calc-disc-label">Potongan Promo</span>
@@ -2278,7 +2390,7 @@
 
             <div class="calc-total-divider">
               <div style="font-size:0.71rem; color:var(--muted);" id="pub-total-label">Estimasi Total</div>
-              <div class="calc-result-val" id="pub-total-out">Rp 2.000.000</div>
+              <div class="calc-result-val" id="pub-total-out">Rp 3.000.000</div>
               <div class="calc-group-sub" id="pub-group-info"></div>
             </div>
           </div>
@@ -2294,12 +2406,12 @@
                 </li>
                 <li>
                   <div class="calc-note-item-body">
-                    <strong>Promo Bring Your Bestie:</strong> Berlaku untuk Holiday Camp SNBT. Pengajak mendapat diskon progresif pada 1 paket biayanya: 5% (ajak 1 teman), 7,5% (ajak 2–3 teman), dan 10% (ajak 4+ teman).
+                    <strong>Promo Bring Your Bestie (Holiday Camp):</strong> Diskon progresif berlaku pada biaya paket pengajak—5% (ajak 1 teman), 7,5% (ajak 2–3 teman), dan 10% (ajak 4+ teman).
                   </div>
                 </li>
                 <li>
                   <div class="calc-note-item-body">
-                    <strong>Peserta yang Diajak:</strong> Mendapat diskon flat 5% per peserta (Rp 2.850.000/peserta), dengan batas input maksimal 100 peserta.
+                    <strong>Peserta yang Diajak:</strong> Mendapat diskon flat 5% per peserta (Rp 2.850.000/peserta). Input jumlah maksimal 100.
                   </div>
                 </li>
               </ul>
@@ -2337,37 +2449,40 @@
 
       <section class="sec-block" id="sec-proof">
         <div class="sec-header-row">
-          <h2 class="sec-h2">📌 Jejak Alumni &amp; Suasana Kegiatan <span class="accent-red">(Slot Data Resmi)</span></h2>
+          <h2 class="sec-h2">📌 Format Belajar &amp; <span class="accent-red">Suasana Program</span></h2>
         </div>
         <div class="proof-grid">
           <div class="proof-card reveal-item">
             <div>
-              <span class="proof-slot-tag">Slot Testimoni Alumni</span>
-              <p class="proof-placeholder-text" style="margin-top:8px;">
-                [Siap diisi kutipan testimoni alumni terverifikasi, target PTN/program studi, serta ringkasan progres belajar selama mengikuti program.]
+              <span class="proof-slot-tag">Karantina Holiday Camp</span>
+              <div class="proof-title">Fokus Penuh di Lingkungan Terarah</div>
+              <p class="proof-text">
+                Kombinasi sesi kelas, diskusi kelompok kecil, simulasi soal, dan pendampingan panitia untuk memaksimalkan jam belajar efektif.
               </p>
             </div>
-            <div class="proof-meta">Sumber: Arsip Resmi Bimbel Wangsit</div>
+            <div class="proof-meta">Lokasi Camp: Kebayoran Park Hotel</div>
           </div>
 
           <div class="proof-card reveal-item">
             <div>
-              <span class="proof-slot-tag">Slot Dokumentasi Kelas</span>
-              <p class="proof-placeholder-text" style="margin-top:8px;">
-                [Siap diisi foto suasana sesi belajar mingguan di Dehoek Jakarta atau kelas online beserta catatan alur diskusi.]
+              <span class="proof-slot-tag">Sesi Rutin Mingguan</span>
+              <div class="proof-title">Ritme Terjaga Tiap Hari Minggu</div>
+              <p class="proof-text">
+                Membahas pola soal dan evaluasi bertahap tanpa menumpuk materi di akhir pekan sebelum ujian, baik di Dehoek Jakarta maupun kelas online.
               </p>
             </div>
-            <div class="proof-meta">Lokasi: Dehoek Jakarta &amp; Kelas Online</div>
+            <div class="proof-meta">Cocok untuk konsistensi jangka menengah</div>
           </div>
 
           <div class="proof-card reveal-item">
             <div>
-              <span class="proof-slot-tag">Slot Dokumentasi Camp</span>
-              <p class="proof-placeholder-text" style="margin-top:8px;">
-                [Siap diisi dokumentasi kegiatan karantina/camp dan evaluasi tryout peserta sesuai jadwal program.]
+              <span class="proof-slot-tag">Tryout &amp; Pemetaan Jurusan</span>
+              <div class="proof-title">Ukur Kesiapan &amp; Arah Pilihan Prodi</div>
+              <p class="proof-text">
+                Membantu siswa membaca kekuatan tiap subtes dan menyusun urutan pilihan jurusan serta PTN secara lebih terukur.
               </p>
             </div>
-            <div class="proof-meta">Program: Holiday Camp &amp; Supercamp</div>
+            <div class="proof-meta">Evaluasi berbasis rapor subtes</div>
           </div>
         </div>
       </section>
@@ -2481,11 +2596,11 @@
         <div>
           <div class="ft-head">Paket &amp; Program</div>
           <ul class="ft-links">
-            <li><a href="#sec-program" onclick="selectPkgFilter('2000000')">Bimbel Rutin (Minggu)</a></li>
             <li><a href="#sec-program" onclick="selectPkgFilter('3000000')">Holiday Camp SNBT</a></li>
-            <li><a href="#sec-program" onclick="selectPkgFilter('4500000')">Supercamp Intensif</a></li>
-            <li><a href="#sec-program" onclick="selectPkgFilter('350000')">Tryout CBT &amp; Analisis</a></li>
-            <li><a href="#sec-program" onclick="selectPkgFilter('250000')">Modul &amp; Bedah Pola</a></li>
+            <li><a href="#sec-program" onclick="selectPkgFilter('2000000')">Bimbel Rutin (Minggu)</a></li>
+            <li><span class="ft-muted">Supercamp Intensif (Coming Soon)</span></li>
+            <li><span class="ft-muted">Tryout CBT &amp; Analisis (Coming Soon)</span></li>
+            <li><span class="ft-muted">Modul &amp; Bedah Pola (Slot Habis)</span></li>
           </ul>
         </div>
 
@@ -2493,7 +2608,7 @@
           <div class="ft-head">Tentang Wangsit</div>
           <ul class="ft-links">
             <li><a href="#sec-milestone">Bento &amp; Rekam Jejak</a></li>
-            <li><a href="#sec-proof">Jejak &amp; Suasana</a></li>
+            <li><a href="#sec-proof">Format &amp; Suasana</a></li>
             <li><a href="#sec-tutor">Master Tutor &amp; Om Jero</a></li>
             <li><a href="#sec-faq">Pertanyaan Umum (FAQ)</a></li>
           </ul>
@@ -2514,7 +2629,7 @@
     <div class="sticky-bottom-inner">
       <div class="sticky-price-meta">
         <div class="sticky-price-label" id="sticky-pkg-label">Estimasi Total</div>
-        <div class="sticky-price-val" id="sticky-price-val">Rp 2.000.000</div>
+        <div class="sticky-price-val" id="sticky-price-val">Rp 3.000.000</div>
       </div>
       <div class="sticky-actions">
         <button type="button" class="sticky-sim-btn" onclick="scrollToCalculator()">Simulasi</button>
@@ -2573,6 +2688,17 @@
 
       <form id="wangsit-reg-form" class="reg-form-grid" onsubmit="handleRegistrationSubmit(event)" novalidate>
         <div class="reg-field-card">
+          <label class="reg-label" for="reg-pkg-select">PROGRAM / PAKET PENDAFTARAN <span class="reg-req">*</span></label>
+          <select id="reg-pkg-select" class="reg-select" onchange="handleRegPackageChange()">
+            <option value="Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)">Holiday Camp &amp; Tryout SNBT (Rp 3.000.000/peserta)</option>
+            <option value="Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)">Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)</option>
+            <option value="coming_supercamp" disabled>Supercamp Intensif — Coming Soon (*)</option>
+            <option value="coming_tryout" disabled>Tryout CBT &amp; Analisis — Coming Soon (*)</option>
+            <option value="locked_modul" disabled>Paket Modul — Slot Habis (*)</option>
+          </select>
+        </div>
+
+        <div class="reg-field-card">
           <label class="reg-label" for="reg-email">Email <span class="reg-req">*</span></label>
           <input type="email" id="reg-email" class="reg-input" placeholder="nama@email.com" required />
         </div>
@@ -2621,7 +2747,7 @@
           </div>
         </div>
 
-        <!-- Khusus Holiday Camp dan Supercamp -->
+        <!-- Khusus Holiday Camp -->
         <div class="reg-field-card" id="reg-roommate-field">
           <label class="reg-label" for="reg-roommate">Request teman kamar (sekamar hanya 2 orang) *opsional</label>
           <input type="text" id="reg-roommate" class="reg-input" placeholder="Tulis nama teman satu kamar (opsional)" />
@@ -2665,6 +2791,7 @@
             Upload Foto di Google Form →
           </a>
           <button type="button" class="pk-calc-btn" onclick="openWaAdmin()">Konfirmasi ke WA Admin</button>
+          <button type="button" class="pk-calc-btn" onclick="resetRegistrationFormOnly()">Daftar Peserta Lain</button>
         </div>
 
         <div class="sheet-footer-actions">
@@ -2681,29 +2808,14 @@
     const MAX_QTY = 100;
     const INVITED_FLAT_DISCOUNT = 0.05;
     const MAX_FILE_BYTES = 10 * 1024 * 1024;
-
-    /* Promo tayang sampai 20 Desember 2026; berhenti otomatis mulai 21 Desember 2026 pukul 00:00:00 waktu lokal */
     const PROMO_END_AT = new Date(2026, 11, 21, 0, 0, 0);
 
     let activeRegistrationPackage = "Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)";
     let activeIsCampPackage = true;
+    let lastModalTriggerEl = null;
+    let isSubmittingReg = false;
 
     const PACKAGE_DETAILS = {
-      rutin: {
-        kicker: "Bimbel Bulanan · Tiap Minggu",
-        title: "Bimbel Rutin (Offline & Online)",
-        priceText: "Rp 2.000.000 / bulan / anak",
-        pkgValue: "2000000",
-        isCamp: false,
-        waLabel: "Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)",
-        desc: "Bimbingan belajar rutin mingguan (1x tiap hari Minggu) untuk membangun ritme belajar konsisten tanpa mengganggu jadwal sekolah.",
-        bullets: [
-          "Jadwal rutin tiap hari Minggu (4x pertemuan intensif per bulan)",
-          "Bebas pilih tatap muka di Dehoek Jakarta atau live online",
-          "Bedah konsep dasar hingga latihan soal bertingkat tiap subtes",
-          "Pantauan progres belajar berkala langsung bersama tim tutor"
-        ]
-      },
       holiday: {
         kicker: "21–23 Des · Kebayoran Park Hotel",
         title: "Holiday Camp & Tryout SNBT",
@@ -2719,49 +2831,19 @@
           "Pendampingan kelompok kecil & pengawasan panitia 24 jam"
         ]
       },
-      supercamp: {
-        kicker: "Karantina Penuh",
-        title: "Supercamp Intensif Jelang UTBK",
-        priceText: "Rp 4.500.000 / peserta",
-        pkgValue: "4500000",
-        isCamp: true,
-        waLabel: "Supercamp Intensif Jelang UTBK (Rp 4.500.000/peserta)",
-        desc: "Program karantina lanjutan dengan volume drilling soal prediksi lebih padat dan pembinaan mental menjelang hari H ujian.",
-        bullets: [
-          "Belajar terfokus pagi–malam dengan target penguasaan tiap subtes",
-          "Drilling soal HOTS & bedah pola jebakan UTBK terkini",
-          "Klinik personal untuk membedah kesalahan tryout per peserta",
-          "Strategi penguncian prodi & PTN berbasis skor simulasi"
-        ]
-      },
-      tryout: {
-        kicker: "Simulasi & Evaluasi",
-        title: "Tryout CBT & Analisis Jurusan",
-        priceText: "Rp 350.000 / peserta",
-        pkgValue: "350000",
+      rutin: {
+        kicker: "Bimbel Bulanan · Tiap Minggu",
+        title: "Bimbel Rutin (Offline & Online)",
+        priceText: "Rp 2.000.000 / bulan / anak",
+        pkgValue: "2000000",
         isCamp: false,
-        waLabel: "Tryout CBT & Analisis Jurusan (Rp 350.000/peserta)",
-        desc: "Uji kesiapan skor secara objektif dengan sistem CBT berwaktu sekaligus pemetaan target program studi dan PTN impian.",
+        waLabel: "Bimbel Rutin Offline Dehoek / Online - Tiap Minggu (Rp 2.000.000/bulan/anak)",
+        desc: "Bimbingan belajar rutin mingguan (1x tiap hari Minggu) untuk membangun ritme belajar konsisten tanpa mengganggu jadwal sekolah.",
         bullets: [
-          "Simulasi CBT berwaktu sesuai komposisi & bobot soal SNBT",
-          "Rapor diagnostik skor lengkap & pemetaan subtes terlemah",
-          "Pembahasan soal kunci agar peserta paham alur berpikir cepat",
-          "Sesi konsultasi rasionalisasi pemilihan prodi & kampus"
-        ]
-      },
-      modul: {
-        kicker: "Materi Cetak",
-        title: "Paket Modul & Bedah Pola Soal",
-        priceText: "Rp 250.000 / peserta",
-        pkgValue: "250000",
-        isCamp: false,
-        waLabel: "Paket Modul & Bedah Pola Soal (Rp 250.000/peserta)",
-        desc: "Bahan belajar mandiri terstruktur khas Wangsit untuk melatih ketajaman logika, pengenalan pola, dan efisiensi waktu.",
-        bullets: [
-          "Ringkasan konsep inti & pola soal khas tulisan Om Jero",
-          "Latihan soal bertahap dari level dasar hingga penalaran tinggi",
-          "Dilengkapi trik pengerjaan ringkas tanpa hafalan rumus panjang",
-          "Ideal untuk penguatan harian di rumah maupun pendamping bimbel"
+          "Jadwal rutin tiap hari Minggu (4x pertemuan intensif per bulan)",
+          "Bebas pilih tatap muka di Dehoek Jakarta atau live online",
+          "Bedah konsep dasar hingga latihan soal bertingkat tiap subtes",
+          "Pantauan progres belajar berkala langsung bersama tim tutor"
         ]
       }
     };
@@ -2774,6 +2856,18 @@
       const parsed = Math.round(Number(rawVal));
       if (!Number.isFinite(parsed) || parsed < 1) return 1;
       return Math.min(MAX_QTY, parsed);
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || "").trim());
+    }
+
+    function normalizePhoneDigits(rawVal) {
+      return String(rawVal || "").replace(/\D/g, "").replace(/^0+/, "");
+    }
+
+    function isValidPhoneDigits(digits) {
+      return digits.length >= 8 && digits.length <= 14;
     }
 
     function syncPromoBannerVisibility() {
@@ -2899,6 +2993,31 @@
       return lower.includes("holiday camp") || lower.includes("supercamp");
     }
 
+    function syncRegPackageUI(pkgName, isCampFlag) {
+      const sel = document.getElementById("reg-pkg-select");
+      const allowedOption = sel && [...sel.options].find((o) => !o.disabled && o.value === pkgName);
+      activeRegistrationPackage = allowedOption ? pkgName : "Holiday Camp & Tryout SNBT (Rp 3.000.000/peserta)";
+      activeIsCampPackage = typeof isCampFlag === "boolean" ? isCampFlag : isCampPackageName(activeRegistrationPackage);
+
+      const badgeEl = document.getElementById("reg-selected-pkg-badge");
+      const roommateField = document.getElementById("reg-roommate-field");
+      const roommateInput = document.getElementById("reg-roommate");
+
+      if (sel) sel.value = activeRegistrationPackage;
+      if (badgeEl) badgeEl.textContent = `Paket: ${activeRegistrationPackage}`;
+      if (roommateField) roommateField.classList.toggle("hidden-field", !activeIsCampPackage);
+      if (roommateInput && !activeIsCampPackage) roommateInput.value = "";
+    }
+
+    window.handleRegPackageChange = function () {
+      const sel = document.getElementById("reg-pkg-select");
+      if (!sel) return;
+      const chosenOpt = sel.selectedOptions[0];
+      if (!chosenOpt || chosenOpt.disabled) return;
+      const chosen = sel.value;
+      syncRegPackageUI(chosen, isCampPackageName(chosen));
+    };
+
     window.updatePhotoFileMeta = function () {
       const photoInput = document.getElementById("reg-photo");
       const metaEl = document.getElementById("reg-photo-meta");
@@ -2907,30 +3026,42 @@
       const file = photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
       if (!file) {
         metaEl.textContent = "Belum ada file dipilih.";
+        metaEl.classList.remove("warn");
         return;
       }
 
       const sizeKb = (file.size / 1024).toFixed(1);
       if (file.size > MAX_FILE_BYTES) {
         metaEl.textContent = `${file.name} (${sizeKb} KB) — Melebihi batas 10 MB!`;
+        metaEl.classList.add("warn");
       } else {
         metaEl.textContent = `File terpilih: ${file.name} (${sizeKb} KB)`;
+        metaEl.classList.remove("warn");
       }
     };
 
-    window.openRegistrationPage = function (pkgName, isCampFlag) {
-      activeRegistrationPackage = pkgName || activeRegistrationPackage;
-      activeIsCampPackage = typeof isCampFlag === "boolean" ? isCampFlag : isCampPackageName(activeRegistrationPackage);
-
-      const badgeEl = document.getElementById("reg-selected-pkg-badge");
+    window.resetRegistrationFormOnly = function () {
+      const form = document.getElementById("wangsit-reg-form");
       const statusBox = document.getElementById("reg-status-box");
       const afterActions = document.getElementById("reg-after-actions");
-      const roommateField = document.getElementById("reg-roommate-field");
-      const roommateInput = document.getElementById("reg-roommate");
+      if (form) form.reset();
+      syncRegPackageUI(activeRegistrationPackage, activeIsCampPackage);
+      updatePhotoFileMeta();
+      if (statusBox) {
+        statusBox.className = "reg-status";
+        statusBox.textContent = "";
+      }
+      if (afterActions) {
+        afterActions.classList.remove("show");
+      }
+    };
 
-      if (badgeEl) badgeEl.textContent = `Paket: ${activeRegistrationPackage}`;
-      if (roommateField) roommateField.classList.toggle("hidden-field", !activeIsCampPackage);
-      if (roommateInput && !activeIsCampPackage) roommateInput.value = "";
+    window.openRegistrationPage = function (pkgName, isCampFlag, triggerEl) {
+      if (triggerEl) lastModalTriggerEl = triggerEl;
+      const statusBox = document.getElementById("reg-status-box");
+      const afterActions = document.getElementById("reg-after-actions");
+
+      syncRegPackageUI(pkgName, isCampFlag);
 
       if (statusBox) {
         statusBox.className = "reg-status";
@@ -2947,6 +3078,10 @@
     window.closeRegistrationPage = function () {
       const modal = document.getElementById("reg-page-modal");
       if (modal) modal.classList.remove("open");
+      if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
+        lastModalTriggerEl.focus();
+        lastModalTriggerEl = null;
+      }
     };
 
     function showRegStatus(type, text, showAfterActions = false) {
@@ -2960,26 +3095,62 @@
       }
     }
 
+    function setRegSubmitting(state) {
+      isSubmittingReg = state;
+      const btn = document.getElementById("reg-submit-btn");
+      if (btn) {
+        btn.disabled = state;
+        btn.textContent = state ? "Mengirim..." : "Kirim Pendaftaran →";
+      }
+    }
+
     window.handleRegistrationSubmit = function (e) {
       e.preventDefault();
+      if (isSubmittingReg) return;
 
+      const pkgSel = document.getElementById("reg-pkg-select");
+      const chosenOpt = pkgSel ? pkgSel.selectedOptions[0] : null;
+      if (!chosenOpt || chosenOpt.disabled) {
+        showRegStatus("err", "Paket yang dipilih belum tersedia untuk pendaftaran.", false);
+        return;
+      }
+
+      const selectedPkg = pkgSel.value || activeRegistrationPackage;
+      const isCampNow = isCampPackageName(selectedPkg);
       const email = document.getElementById("reg-email").value.trim();
       const fullname = document.getElementById("reg-fullname").value.trim();
       const nickname = document.getElementById("reg-nickname").value.trim();
       const school = document.getElementById("reg-school").value.trim();
-      const waPeserta = document.getElementById("reg-wa-peserta").value.trim();
+      const waPesertaRaw = document.getElementById("reg-wa-peserta").value.trim();
       const parentName = document.getElementById("reg-parent-name").value.trim();
-      const waOrtu = document.getElementById("reg-wa-ortu").value.trim();
+      const waOrtuRaw = document.getElementById("reg-wa-ortu").value.trim();
       const genderEl = document.querySelector('input[name="reg-gender"]:checked');
       const gender = genderEl ? genderEl.value : "";
-      const roommate = activeIsCampPackage ? document.getElementById("reg-roommate").value.trim() : "";
+      const roommate = isCampNow ? document.getElementById("reg-roommate").value.trim() : "";
       const major = document.getElementById("reg-major").value.trim();
       const photoInput = document.getElementById("reg-photo");
       const photoFile = photoInput && photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
       const agreed = document.getElementById("reg-agree").checked;
 
-      if (!email || !fullname || !nickname || !school || !waPeserta || !parentName || !waOrtu || !gender || !major) {
+      if (!email || !fullname || !nickname || !school || !waPesertaRaw || !parentName || !waOrtuRaw || !gender || !major) {
         showRegStatus("err", "Lengkapi semua pertanyaan wajib bertanda (*).", false);
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        showRegStatus("err", "Format email belum valid. Cek kembali penulisan alamat email.", false);
+        return;
+      }
+
+      const waPesertaDigits = normalizePhoneDigits(waPesertaRaw);
+      if (!isValidPhoneDigits(waPesertaDigits)) {
+        showRegStatus("err", "Nomor WhatsApp peserta harus terdiri dari 8–14 digit angka.", false);
+        return;
+      }
+
+      const waOrtuDigits = normalizePhoneDigits(waOrtuRaw);
+      if (!isValidPhoneDigits(waOrtuDigits)) {
+        showRegStatus("err", "Nomor WhatsApp orang tua harus terdiri dari 8–14 digit angka.", false);
         return;
       }
 
@@ -2998,14 +3169,16 @@
         return;
       }
 
+      setRegSubmitting(true);
+
       const parts = [
         `Email: ${email}`,
         `Nama: ${fullname} (${nickname})`,
         `Sekolah: ${school}`,
         `Gender: ${gender}`,
-        `WA Ortu: ${waOrtu} (${parentName})`
+        `WA Ortu: +62${waOrtuDigits} (${parentName})`
       ];
-      if (activeIsCampPackage) {
+      if (isCampNow) {
         parts.push(`Kamar: ${roommate || "-"}`);
       }
       parts.push(
@@ -3016,24 +3189,28 @@
 
       logLeadToSheet({
         source: "page_pendaftaran_form",
-        phone: waPeserta,
-        pkg: activeRegistrationPackage,
+        phone: "+62" + waPesertaDigits,
+        pkg: selectedPkg,
         qty: 1,
         promo: "Sesuai Form",
         total: "-",
         extra: parts.join(" | ")
       });
 
-      showRegStatus(
-        "ok",
-        `Tercatat! Data pendaftaran ${fullname} sudah dikirim ke rekap Spreadsheet. Karena upload file ke tab respons Google Form hanya bisa dilakukan langsung di halaman Google Form resmi, klik tombol di bawah untuk mengupload "${photoFile.name}".`,
-        true
-      );
+      setTimeout(() => {
+        setRegSubmitting(false);
+        showRegStatus(
+          "ok",
+          `Tercatat! Data pendaftaran ${fullname} sudah dikirim ke rekap Spreadsheet. Karena upload file ke tab respons Google Form hanya bisa dilakukan langsung di halaman Google Form resmi, klik tombol di bawah untuk mengupload "${photoFile.name}".`,
+          true
+        );
+      }, 220);
     };
 
     window.sendCalcToWa = function () {
-      const pkgVal = document.getElementById("pub-pkg-select").value;
-      const pkgText = document.getElementById("pub-pkg-select").selectedOptions[0].text;
+      const pkgSel = document.getElementById("pub-pkg-select");
+      const pkgVal = pkgSel.value;
+      const pkgText = pkgSel.selectedOptions[0].text;
       const qtyInput = document.getElementById("pub-qty");
       const qty = clampQty(qtyInput.value);
       qtyInput.value = qty;
@@ -3227,7 +3404,7 @@
 
     window.selectPkgFilter = function (val) {
       const sel = document.getElementById("pub-pkg-select");
-      if (sel && [...sel.options].some((o) => o.value === String(val))) {
+      if (sel && [...sel.options].some((o) => !o.disabled && o.value === String(val))) {
         sel.value = String(val);
         syncPresetActiveState();
         calcPublicFee();
@@ -3251,11 +3428,12 @@
       }
     };
 
-    /* Package Bottom Sheet Logic */
-    window.openPackageSheet = function (key) {
+    /* Package Bottom Sheet Logic (Hanya untuk paket aktif) */
+    window.openPackageSheet = function (key, triggerEl) {
       const data = PACKAGE_DETAILS[key];
       const backdrop = document.getElementById("pkg-sheet");
       if (!data || !backdrop) return;
+      if (triggerEl) lastModalTriggerEl = triggerEl;
 
       document.getElementById("sheet-kicker").textContent = data.kicker;
       document.getElementById("sheet-title").textContent = data.title;
@@ -3276,8 +3454,9 @@
       };
 
       document.getElementById("sheet-reg-btn").onclick = () => {
+        const regBtnTrigger = lastModalTriggerEl;
         closePackageSheet();
-        openRegistrationPage(data.waLabel, data.isCamp);
+        openRegistrationPage(data.waLabel, data.isCamp, regBtnTrigger);
       };
 
       backdrop.classList.add("open");
@@ -3286,6 +3465,10 @@
     window.closePackageSheet = function () {
       const backdrop = document.getElementById("pkg-sheet");
       if (backdrop) backdrop.classList.remove("open");
+      if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
+        lastModalTriggerEl.focus();
+        lastModalTriggerEl = null;
+      }
     };
 
     window.handleBackdropClick = function (e, modalId) {
@@ -3319,9 +3502,9 @@
       e.preventDefault();
       const inputEl = document.getElementById("lead-phone");
       const fb = document.getElementById("lead-feedback");
-      const cleaned = inputEl.value.replace(/\D/g, "").replace(/^0+/, "");
+      const cleaned = normalizePhoneDigits(inputEl.value);
 
-      if (cleaned.length < 8 || cleaned.length > 14) {
+      if (!isValidPhoneDigits(cleaned)) {
         if (fb) {
           fb.classList.add("error");
           fb.textContent = "Masukkan nomor WhatsApp aktif (8–14 digit angka tanpa 0 di depan).";
@@ -3374,7 +3557,6 @@
       revealEls.forEach((el) => el.classList.add("is-visible"));
     }
 
-    /* Smart Sticky Bar: muncul setelah hero, sembunyi saat kalkulator sedang terlihat */
     const stickyBar = document.getElementById("sticky-bottom-bar");
     const heroSection = document.querySelector(".rg-hero");
     const calcBoxEl = document.getElementById("calc-box");
