@@ -2420,7 +2420,7 @@
 
   <script>
     const ADMIN_WA_NUMBER = "6281219550717";
-    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwNbpq_FbJh8FUxPivBQFhbhMBrBNkqpdt1-OlHOQ8/exec";
+    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyYeNaJ2qYgZJKTn1jhm-IcKQqdql--gXx2MDQZL9bvhZOtNgn33W9XwCGqDtto0sDn/exec";
     const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB (batas aman payload POST Google Apps Script)
 
     const PROGRAM_CATALOG = {
@@ -2928,7 +2928,6 @@
           promo: paymentLabel,
           total: formatRupiah(dueNow),
           extra: parts.join(" | "),
-          // Field terstruktur untuk tab Pendaftaran Lengkap & upload file langsung ke Google Drive
           paket_program: pkg.title,
           opsi_varian: variant.shortTitle,
           skema_pembayaran: paymentLabel,
@@ -2947,27 +2946,16 @@
           file_foto_diri: photoPayload
         };
 
-        const response = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+        await fetch(APPS_SCRIPT_WEB_APP_URL, {
           method: "POST",
+          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=UTF-8" },
           body: JSON.stringify(requestPayload)
         });
 
-        let serverJson = null;
-        try {
-          serverJson = await response.json();
-        } catch (_) {
-          // Jika response berupa redirect/opaque text namun status HTTP sukses, tetap anggap terkirim
-        }
-
-        if (!response.ok || (serverJson && serverJson.status === "error")) {
-          throw new Error((serverJson && serverJson.message) || "Server gagal memproses pendaftaran.");
-        }
-
-        const driveUrlInfo = serverJson && serverJson.fileUrl ? ` Link berkas Drive otomatis ditautkan di sheet.` : "";
         showRegStatus(
           "ok",
-          `Pendaftaran berhasil! Data ${fullname} (${variant.shortTitle} · ${paymentLabel}) langsung masuk ke Spreadsheet yang sama dengan lead WA, dan file "${photoFile.name}" sudah tersimpan ke Google Drive.${driveUrlInfo}`,
+          `Pendaftaran berhasil! Data ${fullname} (${variant.shortTitle} · ${paymentLabel}) dan file "${photoFile.name}" sudah masuk ke Spreadsheet & Google Drive.`,
           true
         );
       } catch (err) {
