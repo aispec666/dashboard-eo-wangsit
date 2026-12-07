@@ -860,7 +860,6 @@
       background: var(--wangsit-red);
     }
 
-    /* Variant Selector Pills (Inside Sheet & Form) */
     .variant-picker-box {
       margin-top: 12px;
       background: var(--surface-soft);
@@ -1058,6 +1057,21 @@
       color: var(--muted);
       line-height: 1.5;
       margin-top: 4px;
+    }
+
+    .proof-bullets {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+
+    .proof-bullets li::before {
+      content: "• ";
+      color: var(--wangsit-red);
+      font-weight: 900;
     }
 
     .proof-meta {
@@ -2036,40 +2050,55 @@
 
       <section class="sec-block" id="sec-proof">
         <div class="sec-header-row">
-          <h2 class="sec-h2">📌 Format Belajar &amp; <span class="accent-red">Suasana Program</span></h2>
+          <h2 class="sec-h2">📌 Format Belajar, Fasilitas &amp; <span class="accent-red">Suasana Program</span></h2>
         </div>
         <div class="proof-grid">
           <div class="proof-card reveal-item">
             <div>
-              <span class="proof-slot-tag">Karantina Holiday Camp</span>
-              <div class="proof-title">Fokus Penuh di Lingkungan Terarah</div>
+              <span class="proof-slot-tag">Karantina 21–23 Des · Kebayoran Park Hotel</span>
+              <div class="proof-title">Belajar Intensif &amp; Akomodasi Terarah</div>
               <p class="proof-text">
-                Kombinasi sesi kelas, diskusi kelompok kecil, simulasi soal, dan pendampingan panitia untuk memaksimalkan jam belajar efektif.
+                Dirancang untuk memaksimalkan fokus siswa selama masa libur sekolah dengan jadwal terstruktur dan pengawasan panitia.
               </p>
+              <ul class="proof-bullets">
+                <li>Opsi kamar Twin Sharing (Rp 2,8 jt) atau Single Room (Rp 3,2 jt)</li>
+                <li>Full board makan &amp; sesi bedah pola soal + tryout</li>
+                <li>Bisa angsuran DP 50% sebelum tanggal 17 Desember</li>
+              </ul>
             </div>
-            <div class="proof-meta">Lokasi Camp: Kebayoran Park Hotel</div>
+            <div class="proof-meta">Lokasi: Kebayoran Park Hotel</div>
           </div>
 
           <div class="proof-card reveal-item">
             <div>
-              <span class="proof-slot-tag">Sesi Rutin Mingguan</span>
-              <div class="proof-title">Ritme Terjaga Tiap Hari Minggu</div>
+              <span class="proof-slot-tag">Sesi Rutin Tiap Hari Minggu</span>
+              <div class="proof-title">Konsistensi Mingguan Tanpa Tumpuk Materi</div>
               <p class="proof-text">
-                Membahas pola soal dan evaluasi bertahap tanpa menumpuk materi di akhir pekan sebelum ujian, baik di Dehoek Jakarta maupun kelas online.
+                Menjaga ritme latihan tiap pekan agar siswa terbiasa membaca tipe soal SNBT bertahap sepanjang bulan.
               </p>
+              <ul class="proof-bullets">
+                <li>Offline di Dehoek Jakarta (Rp 2 jt/bln) atau Online (Rp 1,5 jt/bln)</li>
+                <li>Pembahasan pola soal &amp; diskusi kelompok kecil</li>
+                <li>Cocok untuk siswa aktif sekolah maupun gap year</li>
+              </ul>
             </div>
-            <div class="proof-meta">Cocok untuk konsistensi jangka menengah</div>
+            <div class="proof-meta">Jadwal: Tiap Hari Minggu (4x sesi/bulan)</div>
           </div>
 
           <div class="proof-card reveal-item">
             <div>
-              <span class="proof-slot-tag">Tryout &amp; Pemetaan Jurusan</span>
-              <div class="proof-title">Ukur Kesiapan &amp; Arah Pilihan Prodi</div>
+              <span class="proof-slot-tag">Alur Pendaftaran &amp; Konfirmasi Cepat</span>
+              <div class="proof-title">Terdata Rapi &amp; Langsung Terhubung Admin</div>
               <p class="proof-text">
-                Membantu siswa membaca kekuatan tiap subtes dan menyusun urutan pilihan jurusan serta PTN secara lebih terukur.
+                Setelah isi form dan unggah foto diri, data peserta langsung masuk rekap panitia dan siap dikonfirmasi via WA.
               </p>
+              <ul class="proof-bullets">
+                <li>Foto otomatis diringkas agar kirim di HP/tablet lebih lancar</li>
+                <li>Pesan konfirmasi WA &amp; ringkasan siap salin terisi otomatis</li>
+                <li>Panitia menghubungi WA peserta/orang tua untuk detail lanjut</li>
+              </ul>
             </div>
-            <div class="proof-meta">Evaluasi berbasis rapor subtes</div>
+            <div class="proof-meta">WA Admin: 0812-1955-0717</div>
           </div>
         </div>
       </section>
@@ -2403,6 +2432,7 @@
 
         <div class="reg-after-actions" id="reg-after-actions">
           <button type="button" class="btn-gold-pill" id="reg-confirm-wa-btn" onclick="openConfirmedRegistrationWa()">Konfirmasi ke WA Admin →</button>
+          <button type="button" class="btn-secondary-soft" id="reg-copy-summary-btn" onclick="copyConfirmedRegistrationSummary()">Salin Ringkasan</button>
           <button type="button" class="btn-secondary-soft" onclick="resetRegistrationFormOnly()">Daftar Peserta Lain</button>
         </div>
 
@@ -2649,13 +2679,8 @@
       redirectToWhatsApp(msg);
     };
 
-    window.openConfirmedRegistrationWa = function () {
-      if (!lastConfirmedSummary) {
-        window.openWaAdmin();
-        return;
-      }
-      const s = lastConfirmedSummary;
-      const msg = [
+    function buildConfirmedSummaryText(s) {
+      return [
         "Halo Admin Bimbel Wangsit, saya sudah mengisi form pendaftaran:",
         `• Kode Ref: ${s.submissionId}`,
         `• Nama: ${s.fullname} (${s.nickname})`,
@@ -2666,7 +2691,42 @@
         `• Tagihan/DP: ${s.totalFormatted}`,
         `• File Foto: ${s.fileName}`
       ].join("\n");
-      redirectToWhatsApp(msg);
+    }
+
+    window.openConfirmedRegistrationWa = function () {
+      if (!lastConfirmedSummary) {
+        window.openWaAdmin();
+        return;
+      }
+      redirectToWhatsApp(buildConfirmedSummaryText(lastConfirmedSummary));
+    };
+
+    window.copyConfirmedRegistrationSummary = async function () {
+      const btn = document.getElementById("reg-copy-summary-btn");
+      if (!lastConfirmedSummary) return;
+      const text = buildConfirmedSummaryText(lastConfirmedSummary);
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = "Tersalin ✓";
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        }
+      } catch (_) {
+        if (btn) btn.textContent = "Gagal Salin";
+      }
     };
 
     function renderVariantPills(containerId, pkgKey, selectedVariantKey, onSelectFnName) {
