@@ -1,14 +1,13 @@
 {
   "name": "Bimbel Wangsit — Om Jero",
   "short_name": "Bimbel Wangsit",
-  "description": "Bimbel rutin mingguan (Dehoek Jakarta & online), karantina intensif, dan tryout SNBT bersama Om Jero.",
-  "start_url": "./dashboard-eo-wangsit/index.html",
-  "scope": "./dashboard-eo-wangsit",
+  "description": "Bimbel Reguler, Holiday Camp, Karantina & Tryout SNBT bersama Om Jero.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#071738",
+  "background_color": "#0b2454",
   "theme_color": "#0b2454",
-  "lang": "id",
+  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -20,7 +19,7 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
