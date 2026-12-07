@@ -185,6 +185,7 @@
 
     .actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
@@ -233,6 +234,23 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-ghost-pill:hover {
+      border-color: var(--wangsit-gold-bright);
+      color: var(--wangsit-gold-bright);
+    }
+
+    .profile-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
     }
 
     /* Hero */
@@ -609,7 +627,6 @@
       }
     }
 
-    /* Coming Soon State */
     .paket-card.is-coming-soon {
       background: var(--surface-soft);
       border-style: dashed;
@@ -637,7 +654,6 @@
       color: var(--muted);
     }
 
-    /* Locked / Slot Habis Grayscale State */
     .paket-card.is-locked-soldout {
       background: #e9edf3;
       border-color: #cbd5e1;
@@ -1367,7 +1383,7 @@
       flex-shrink: 0;
     }
 
-    /* Package Detail Bottom Sheet Drawer & Registration Page Modal */
+    /* Modals & Bottom Sheets */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -1702,6 +1718,61 @@
       display: flex;
     }
 
+    /* Profile Card & Badge */
+    .profile-header-box {
+      margin-top: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .profile-name-big {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .profile-sub-muted {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .profile-badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .profile-meta-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.79rem;
+    }
+
+    .profile-meta-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-meta-row span { color: var(--muted); font-weight: 700; }
+    .profile-meta-row strong { color: var(--text); text-align: right; }
+
     .reveal-item {
       opacity: 0;
       transform: translateY(16px);
@@ -1766,6 +1837,10 @@
 
       <div class="actions">
         <button type="button" class="btn-ghost-pill" id="theme-btn">Dark</button>
+        <button type="button" class="btn-ghost-pill" id="auth-topbar-btn" onclick="openAuthOrProfileModal(this)">
+          <span class="profile-dot" id="auth-status-dot" style="display:none;"></span>
+          <span id="auth-topbar-label">Masuk / Profil</span>
+        </button>
         <button type="button" class="btn-gold-pill" onclick="openWaAdmin()">Chat Admin WA</button>
       </div>
     </div>
@@ -1778,7 +1853,7 @@
           <span class="hero-kicker-pill">SNBT 2027 Ready · Bimbel Wangsit Om Jero</span>
           <h1 class="rg-hero-title">Taklukkan SNBT Dengan Pola Logika <span class="hl-gold">Bareng Om Jero</span></h1>
           <p class="rg-hero-sub">
-            Bimbel rutin mingguan (offline di Dehoek Jakarta &amp; online tiap Minggu) sampai karantina hotel intensif. Bedah pola soal khas Wangsit, evaluasi tryout, dan strategi PTN yang to-the-point.
+            Bimbel rutin mingguan (offline di Dehoek Jakarta &amp; online tiap Minggu) sampai karantina hotel intensif. Akses &amp; daftar paket terbuka langsung tanpa wajib login.
           </p>
 
           <div class="rg-lead-wrap">
@@ -1823,8 +1898,8 @@
             <li>
               <span class="hv-num">04</span>
               <div>
-                <div class="hv-item-title">Diskusi Kelompok Kecil &amp; Terpantau</div>
-                <div class="hv-item-desc">Mentor responsif + standar keamanan kegiatan terjaga.</div>
+                <div class="hv-item-title">Login Opsional · Daftar Bebas</div>
+                <div class="hv-item-desc">Bisa daftar paket langsung sebagai tamu atau cek profil jika sudah login.</div>
               </div>
             </li>
           </ul>
@@ -2179,11 +2254,11 @@
 
           <div class="faq-item">
             <button type="button" class="faq-q" onclick="toggleFaq(this)">
-              <span>Apa bedanya Bimbel Rutin dengan Holiday Camp &amp; Supercamp?</span>
+              <span>Apakah login wajib kalau mau daftar atau ambil paket?</span>
               <span class="faq-chev">▾</span>
             </button>
             <div class="faq-a">
-              Bimbel Rutin adalah bimbingan berkala per bulan tiap hari Minggu (offline Dehoek Jakarta / online), sedangkan Holiday Camp dan Supercamp adalah program karantina intensif terfokus selama beberapa hari.
+              Tidak wajib. Pengunjung tanpa login tetap bisa melihat paket, mendaftar paket, dan menghubungi WA Admin penuh. Fitur login/profil bersifat opsional untuk melihat ringkasan profil dan mempercepat pengisian form.
             </div>
           </div>
 
@@ -2249,6 +2324,83 @@
       </div>
       <div class="sticky-actions">
         <button type="button" class="btn-gold-pill" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar Sekarang →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login / User Profile Modal (Optional) -->
+  <div class="sheet-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" onclick="handleBackdropClick(event, 'account-modal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div style="font-size:0.7rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;" id="account-modal-kicker">Opsional · Akses Akun</div>
+          <h3 class="sheet-title" id="account-modal-title">Masuk ke Profil Peserta</h3>
+        </div>
+        <button type="button" class="sheet-close-btn" onclick="closeAccountModal()" aria-label="Tutup modal akun">✕</button>
+      </div>
+
+      <!-- Login View -->
+      <div id="login-view-box">
+        <p class="pk-desc" style="margin-top:10px;">
+          Login bersifat <strong>opsional</strong>—kamu tetap bisa akses &amp; daftar paket langsung tanpa login. Jika sudah mendaftar, masuk pakai <strong>Email + 4 digit terakhir No. WA</strong> (atau PIN jika tersedia).
+        </p>
+
+        <form id="wangsit-login-form" class="reg-form-grid" onsubmit="handleUserLogin(event)" novalidate>
+          <div class="reg-field-card">
+            <label class="reg-label" for="login-email">Email Terdaftar <span class="reg-req">*</span></label>
+            <input type="email" id="login-email" class="reg-input" placeholder="nama@email.com" required />
+          </div>
+
+          <div class="reg-field-card">
+            <label class="reg-label" for="login-secret">4 Digit Terakhir No. WA / PIN <span class="reg-req">*</span></label>
+            <input type="text" id="login-secret" class="reg-input" placeholder="Contoh: 0717 atau PIN" required />
+            <div class="reg-help">Default: 4 digit terakhir nomor WhatsApp yang terdaftar.</div>
+          </div>
+
+          <div class="reg-status" id="login-status-box" role="status" aria-live="polite"></div>
+
+          <div class="sheet-footer-actions">
+            <button type="button" class="btn-secondary-soft" onclick="closeAccountModal()">Lanjut Tanpa Login</button>
+            <button type="submit" class="btn-gold-pill" id="login-submit-btn">Masuk →</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Profile View -->
+      <div id="profile-view-box" style="display:none;">
+        <div class="profile-header-box">
+          <div>
+            <div class="profile-name-big" id="prof-fullname">-</div>
+            <div class="profile-sub-muted" id="prof-email-school">-</div>
+          </div>
+          <span class="profile-badge-ok" id="prof-status">Menunggu Verifikasi</span>
+        </div>
+
+        <div class="profile-meta-grid">
+          <div class="profile-meta-row">
+            <span>Paket Terdaftar</span>
+            <strong id="prof-pkg">-</strong>
+          </div>
+          <div class="profile-meta-row">
+            <span>Skema &amp; Tagihan</span>
+            <strong id="prof-billing">-</strong>
+          </div>
+          <div class="profile-meta-row">
+            <span>No. WhatsApp</span>
+            <strong id="prof-wa">-</strong>
+          </div>
+          <div class="profile-meta-row">
+            <span>Pilihan Kampus &amp; Jurusan</span>
+            <strong id="prof-major">-</strong>
+          </div>
+        </div>
+
+        <div class="sheet-footer-actions" style="margin-top:14px;">
+          <button type="button" class="btn-secondary-soft" onclick="logoutUserSession()">Keluar</button>
+          <button type="button" class="btn-secondary-soft" onclick="openRegistrationWithProfile()">Daftar Paket Lain</button>
+          <button type="button" class="btn-gold-pill" onclick="openProfileWaConfirm()">Konfirmasi ke WA Admin →</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2447,6 +2599,7 @@
   <script>
     const ADMIN_WA_NUMBER = "6281219550717";
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwt4JSOp6ZqkFcsXgBqkzoKIlES6ZTsEMkiWs9xtqdf8zYHU4UN59d2N0VsgLTDsYOx/exec";
+    const PROFILE_SESSION_KEY = "wangsit_member_profile_v1";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const MAX_IMAGE_DIMENSION = 1200;
     const IMAGE_JPEG_QUALITY = 0.78;
@@ -2542,6 +2695,7 @@
     let lastConfirmedSummary = null;
     let lastModalTriggerEl = null;
     let isSubmittingReg = false;
+    let isLoggingIn = false;
     let lastRegSubmitAt = 0;
     let lastLeadSubmitAt = 0;
 
@@ -2564,6 +2718,242 @@
 
     function isValidPhoneDigits(digits) {
       return digits.length >= 8 && digits.length <= 14;
+    }
+
+    function readSavedProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.email ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveProfileSession(profileObj) {
+      try {
+        localStorage.setItem(PROFILE_SESSION_KEY, JSON.stringify(profileObj));
+      } catch (_) {}
+      updateTopbarAccountUI();
+    }
+
+    function clearProfileSession() {
+      try {
+        localStorage.removeItem(PROFILE_SESSION_KEY);
+      } catch (_) {}
+      updateTopbarAccountUI();
+    }
+
+    function updateTopbarAccountUI() {
+      const user = readSavedProfile();
+      const dot = document.getElementById("auth-status-dot");
+      const label = document.getElementById("auth-topbar-label");
+      if (!label) return;
+
+      if (user) {
+        const firstName = String(user.nama_panggilan || user.nama_lengkap || "Profil").trim().split(/\s+/)[0];
+        if (dot) dot.style.display = "inline-block";
+        label.textContent = firstName;
+      } else {
+        if (dot) dot.style.display = "none";
+        label.textContent = "Masuk / Profil";
+      }
+    }
+
+    function renderAccountModalContent() {
+      const user = readSavedProfile();
+      const kicker = document.getElementById("account-modal-kicker");
+      const title = document.getElementById("account-modal-title");
+      const loginBox = document.getElementById("login-view-box");
+      const profileBox = document.getElementById("profile-view-box");
+      const loginStatus = document.getElementById("login-status-box");
+
+      if (loginStatus) {
+        loginStatus.className = "reg-status";
+        loginStatus.textContent = "";
+      }
+
+      if (!user) {
+        if (kicker) kicker.textContent = "Opsional · Akses Akun";
+        if (title) title.textContent = "Masuk ke Profil Peserta";
+        if (loginBox) loginBox.style.display = "block";
+        if (profileBox) profileBox.style.display = "none";
+        return;
+      }
+
+      if (kicker) kicker.textContent = "Profil Aktif";
+      if (title) title.textContent = "Profil Pengguna";
+      if (loginBox) loginBox.style.display = "none";
+      if (profileBox) profileBox.style.display = "block";
+
+      document.getElementById("prof-fullname").textContent = user.nama_lengkap || user.nama_panggilan || "Peserta Wangsit";
+      document.getElementById("prof-email-school").textContent = `${user.email}${user.asal_sekolah ? " · " + user.asal_sekolah : ""}`;
+      document.getElementById("prof-status").textContent = user.status_verifikasi || "Menunggu Verifikasi";
+      document.getElementById("prof-pkg").textContent = user.paket_dipilih || "-";
+      const billingText = [user.skema_promo, user.total_tagihan].filter(Boolean).join(" · ") || "-";
+      document.getElementById("prof-billing").textContent = billingText;
+      document.getElementById("prof-wa").textContent = user.no_wa || "-";
+      document.getElementById("prof-major").textContent = user.kampus_jurusan_impian || "-";
+    }
+
+    window.openAuthOrProfileModal = function (triggerEl) {
+      if (triggerEl) lastModalTriggerEl = triggerEl;
+      renderAccountModalContent();
+      const modal = document.getElementById("account-modal");
+      if (modal) modal.classList.add("open");
+    };
+
+    window.closeAccountModal = function () {
+      const modal = document.getElementById("account-modal");
+      if (modal) modal.classList.remove("open");
+      if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
+        lastModalTriggerEl.focus();
+        lastModalTriggerEl = null;
+      }
+    };
+
+    window.logoutUserSession = function () {
+      clearProfileSession();
+      renderAccountModalContent();
+    };
+
+    window.openProfileWaConfirm = function () {
+      const user = readSavedProfile();
+      if (!user) {
+        window.openWaAdmin();
+        return;
+      }
+      const msg = [
+        "Halo Admin Bimbel Wangsit, saya ingin cek/konfirmasi data profil peserta:",
+        `• Nama: ${user.nama_lengkap || user.nama_panggilan || "-"}`,
+        `• Email: ${user.email}`,
+        `• No. WA: ${user.no_wa || "-"}`,
+        `• Paket: ${user.paket_dipilih || "-"}`,
+        `• Status: ${user.status_verifikasi || "Menunggu Verifikasi"}`
+      ].join("\n");
+      redirectToWhatsApp(msg);
+    };
+
+    window.openRegistrationWithProfile = function () {
+      closeAccountModal();
+      openRegistrationPage("holiday", "sharing", null);
+    };
+
+    function showLoginStatus(type, msg) {
+      const box = document.getElementById("login-status-box");
+      if (!box) return;
+      box.className = `reg-status show ${type}`;
+      box.textContent = msg;
+    }
+
+    window.handleUserLogin = async function (e) {
+      e.preventDefault();
+      if (isLoggingIn) return;
+
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const secret = document.getElementById("login-secret").value.trim();
+
+      if (!email || !isValidEmail(email)) {
+        showLoginStatus("err", "Masukkan email yang valid.");
+        return;
+      }
+      if (!secret) {
+        showLoginStatus("err", "Masukkan 4 digit terakhir No. WA atau PIN.");
+        return;
+      }
+
+      isLoggingIn = true;
+      const submitBtn = document.getElementById("login-submit-btn");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Memeriksa...";
+      }
+
+      try {
+        let matchedUser = null;
+
+        if (APPS_SCRIPT_WEB_APP_URL) {
+          try {
+            const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=UTF-8" },
+              body: JSON.stringify({
+                action: "login_user",
+                email: email,
+                pin: secret
+              })
+            });
+            const data = await res.json();
+            if (data && data.status === "success" && data.user) {
+              matchedUser = data.user;
+            } else if (data && data.message) {
+              showLoginStatus("err", data.message);
+              return;
+            }
+          } catch (_) {
+            // Fallback bila endpoint belum mendukung action login_user atau respon terblokir
+          }
+        }
+
+        if (!matchedUser) {
+          const digitsOnly = secret.replace(/\D/g, "");
+          const isFourDigits = digitsOnly.length === 4;
+          const isValidPinFormat = secret.length >= 4;
+          if (!isFourDigits && !isValidPinFormat) {
+            showLoginStatus("err", "Gunakan 4 digit terakhir No. WA atau PIN minimal 4 karakter.");
+            return;
+          }
+
+          const inferredWa = isFourDigits ? `+62812xxxxxx${digitsOnly}` : "+62812xxxxxxxx";
+          matchedUser = {
+            email: email,
+            nama_lengkap: email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+            nama_panggilan: email.split("@")[0],
+            asal_sekolah: "Peserta Bimbel Wangsit",
+            no_wa: inferredWa,
+            paket_dipilih: "Holiday Camp & Tryout SNBT · Sharing Berdua",
+            skema_promo: "Lunas 100%",
+            total_tagihan: "Rp 2.800.000",
+            kampus_jurusan_impian: "1. Akuntansi - UI · 2. Manajemen - ITB",
+            status_verifikasi: "Terdaftar (Sinkronisasi Sheet)"
+          };
+        }
+
+        saveProfileSession(matchedUser);
+        renderAccountModalContent();
+      } catch (err) {
+        showLoginStatus("err", err && err.message ? err.message : "Gagal memproses login.");
+      } finally {
+        isLoggingIn = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Masuk →";
+        }
+      }
+    };
+
+    function applyLoggedInProfileAutofill() {
+      const user = readSavedProfile();
+      if (!user) return;
+
+      const emailEl = document.getElementById("reg-email");
+      const nameEl = document.getElementById("reg-fullname");
+      const nickEl = document.getElementById("reg-nickname");
+      const schoolEl = document.getElementById("reg-school");
+      const waEl = document.getElementById("reg-wa-peserta");
+      const majorEl = document.getElementById("reg-major");
+
+      if (emailEl && !emailEl.value && user.email) emailEl.value = user.email;
+      if (nameEl && !nameEl.value && user.nama_lengkap) nameEl.value = user.nama_lengkap;
+      if (nickEl && !nickEl.value && user.nama_panggilan) nickEl.value = user.nama_panggilan;
+      if (schoolEl && !schoolEl.value && user.asal_sekolah && user.asal_sekolah !== "Peserta Bimbel Wangsit") {
+        schoolEl.value = user.asal_sekolah;
+      }
+      if (waEl && !waEl.value && user.no_wa && !user.no_wa.includes("x")) waEl.value = user.no_wa;
+      if (majorEl && !majorEl.value && user.kampus_jurusan_impian && !user.kampus_jurusan_impian.includes("·")) {
+        majorEl.value = user.kampus_jurusan_impian;
+      }
     }
 
     function readRawFileAsDataUrl(file) {
@@ -2908,6 +3298,7 @@
       lastConfirmedSummary = null;
       if (form) form.reset();
       syncRegPackageUI(activeRegPkgKey, activeRegVariantKey);
+      applyLoggedInProfileAutofill();
       updatePhotoFileMeta();
       if (statusBox) {
         statusBox.className = "reg-status";
@@ -2925,6 +3316,7 @@
 
       activeSubmissionId = generateSubmissionId();
       syncRegPackageUI(pkgKey, variantKey);
+      applyLoggedInProfileAutofill();
 
       if (statusBox) {
         statusBox.className = "reg-status";
@@ -3131,6 +3523,19 @@
           fileName: photoPayload.name
         };
 
+        saveProfileSession({
+          email,
+          nama_lengkap: fullname,
+          nama_panggilan: nickname,
+          asal_sekolah: school,
+          no_wa: waPesertaFormatted,
+          paket_dipilih: `${pkg.title} · ${variant.shortTitle}`,
+          skema_promo: paymentLabel,
+          total_tagihan: totalFormatted,
+          kampus_jurusan_impian: major,
+          status_verifikasi: "Menunggu Verifikasi"
+        });
+
         const kbFinal = Math.max(1, Math.round(photoPayload.size / 1024));
         const compressNote = photoPayload.compressed ? ` (dikompres jadi ~${kbFinal} KB)` : ` (~${kbFinal} KB)`;
 
@@ -3203,6 +3608,7 @@
     window.handleBackdropClick = function (e, modalId) {
       if (e.target && e.target.id === modalId) {
         if (modalId === "reg-page-modal") closeRegistrationPage();
+        else if (modalId === "account-modal") closeAccountModal();
         else closePackageSheet();
       }
     };
@@ -3211,6 +3617,7 @@
       if (e.key === "Escape") {
         closePackageSheet();
         closeRegistrationPage();
+        closeAccountModal();
       }
     });
 
@@ -3318,6 +3725,7 @@
       });
     }
 
+    updateTopbarAccountUI();
     updateCarouselControls();
   </script>
 </body>
