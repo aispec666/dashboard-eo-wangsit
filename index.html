@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Bimbel Wangsit" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Bimbel Wangsit — Om Jero</title>
+  <title>BIMBEL WANGSIT by Wangsit Om Jero — Superapp SNBT, Holiday Camp &amp; Bimbel Rutin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -145,15 +145,19 @@
     }
 
     .brand-title {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: #ffffff;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
-    .brand-title .gold { color: var(--wangsit-gold-bright); }
-    .brand-title .red { color: #ff636e; }
+    .brand-title .byline {
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--wangsit-gold-bright);
+    }
+
     .brand-sub { font-size: 0.69rem; color: #dbeafe; }
 
     .rg-nav {
@@ -1414,8 +1418,8 @@
 
     .sheet-panel {
       width: 100%;
-      max-width: 560px;
-      max-height: 88vh;
+      max-width: 620px;
+      max-height: 90vh;
       overflow-y: auto;
       background: var(--surface);
       color: var(--text);
@@ -1551,8 +1555,13 @@
       cursor: pointer;
     }
 
-    .btn-secondary-soft:hover {
+    .btn-secondary-soft:hover:not(:disabled) {
       border-color: var(--wangsit-gold);
+    }
+
+    .btn-secondary-soft:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .reg-form-grid {
@@ -1718,7 +1727,7 @@
       display: flex;
     }
 
-    /* Profile Card & Badge */
+    /* Profile Card, Badge & 3-Tab Superapp */
     .profile-header-box {
       margin-top: 12px;
       background: var(--surface-soft);
@@ -1752,10 +1761,49 @@
       border-radius: 999px;
     }
 
+    .superapp-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .superapp-tab-btn {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .superapp-tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(9, 30, 71, 0.1);
+    }
+
+    .superapp-pane {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .superapp-pane.active {
+      display: block;
+    }
+
     .profile-meta-grid {
       display: grid;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 8px;
       font-size: 0.79rem;
     }
 
@@ -1772,6 +1820,52 @@
 
     .profile-meta-row span { color: var(--muted); font-weight: 700; }
     .profile-meta-row strong { color: var(--text); text-align: right; }
+
+    .subtest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 500px) {
+      .subtest-grid { grid-template-columns: 1fr; }
+    }
+
+    .tryout-summary-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.79rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .tryout-avg-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--wangsit-navy);
+    }
+
+    .tryout-history-list {
+      display: grid;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.75rem;
+    }
+
+    .tryout-history-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
     .reveal-item {
       opacity: 0;
@@ -1819,10 +1913,10 @@
     <div class="topbar-inner">
       <a href="#top" class="brand">
         <div class="logo-img-wrap">
-          <img src="logo-wangsit.jpg" alt="Bimbel Wangsit" onerror="this.style.display='none';" />
+          <img src="logo-wangsit.jpg" alt="BIMBEL WANGSIT by Wangsit Om Jero" onerror="this.style.display='none';" />
         </div>
         <div>
-          <div class="brand-title">BIMBEL WANGSIT <span class="gold">OM</span> <span class="red">JERO</span></div>
+          <div class="brand-title">BIMBEL WANGSIT <span class="byline">by Wangsit Om Jero</span></div>
           <div class="brand-sub">Bimbel Reguler, Karantina &amp; Tryout SNBT</div>
         </div>
       </a>
@@ -1850,7 +1944,7 @@
     <section class="rg-hero">
       <div class="rg-hero-grid">
         <div>
-          <span class="hero-kicker-pill">SNBT 2027 Ready · Bimbel Wangsit Om Jero</span>
+          <span class="hero-kicker-pill">SNBT 2027 Ready · BIMBEL WANGSIT by Wangsit Om Jero</span>
           <h1 class="rg-hero-title">Taklukkan SNBT Dengan Pola Logika <span class="hl-gold">Bareng Om Jero</span></h1>
           <p class="rg-hero-sub">
             Bimbel rutin mingguan (offline di Dehoek Jakarta &amp; online tiap Minggu) sampai karantina hotel intensif. Akses &amp; daftar paket terbuka langsung tanpa wajib login.
@@ -1953,7 +2047,7 @@
                 <span class="pk-top-tag">21–23 Des · Kebayoran Park Hotel</span>
                 <span class="pk-badge-fit">2 Pilihan Kamar</span>
               </div>
-              <div class="pk-subbrand">Bimbel Wangsit · Holiday Camp</div>
+              <div class="pk-subbrand">BIMBEL WANGSIT · Holiday Camp</div>
               <h3 class="pk-title">Holiday Camp &amp; Tryout SNBT</h3>
               <div class="pk-price">Rp 2.800.000 – Rp 3.200.000</div>
               <p class="pk-desc">Karantina liburan 3 hari 2 malam. Bebas pilih sekamar sendiri (Rp 3,2 jt) atau sharing berdua (Rp 2,8 jt/peserta).</p>
@@ -2009,7 +2103,7 @@
                 <span class="pk-top-tag">Coming Soon</span>
                 <span class="pk-badge-fit">Segera Dibuka</span>
               </div>
-              <div class="pk-subbrand">Bimbel Wangsit · Supercamp</div>
+              <div class="pk-subbrand">BIMBEL WANGSIT · Supercamp</div>
               <h3 class="pk-title">Supercamp Intensif Jelang UTBK</h3>
               <div class="pk-price">*</div>
               <p class="pk-desc">Program karantina lanjutan dengan drilling soal intensif &amp; klinik analisis skor.</p>
@@ -2037,7 +2131,7 @@
                 <span class="pk-top-tag">Coming Soon</span>
                 <span class="pk-badge-fit">Segera Dibuka</span>
               </div>
-              <div class="pk-subbrand">Bimbel Wangsit · Tryout</div>
+              <div class="pk-subbrand">BIMBEL WANGSIT · Tryout</div>
               <h3 class="pk-title">Tryout CBT &amp; Analisis Jurusan</h3>
               <div class="pk-price">*</div>
               <p class="pk-desc">Simulasi berwaktu berbasis pola SNBT lengkap dengan pemetaan peluang jurusan.</p>
@@ -2065,7 +2159,7 @@
                 <span class="pk-top-tag">Terkunci · Slot Habis</span>
                 <span class="pk-badge-fit">Kuota Penuh</span>
               </div>
-              <div class="pk-subbrand">Bimbel Wangsit · Modul</div>
+              <div class="pk-subbrand">BIMBEL WANGSIT · Modul</div>
               <h3 class="pk-title">Paket Modul &amp; Bedah Pola Soal</h3>
               <div class="pk-price">*</div>
               <p class="pk-desc">Materi ringkas khas Wangsit untuk melatih pengenalan pola &amp; ketepatan waktu.</p>
@@ -2102,7 +2196,7 @@
           <div class="bento-card bento-span-7 reveal-item">
             <div class="bento-kicker">Milestone &amp; Rekam Jejak</div>
             <div class="bento-stat-pill">Buku Pola Soal → Rutin Mingguan → Karantina Camp</div>
-            <h3 class="bento-title">Evolusi Belajar Bimbel Wangsit</h3>
+            <h3 class="bento-title">Evolusi Belajar BIMBEL WANGSIT by Wangsit Om Jero</h3>
             <div class="story-list">
               <div><strong>1. Berawal dari Buku &amp; Pola Soal:</strong> Tumbuh dari seri buku dan pembahasan soal SNBT karya Om Jero yang menekankan logika ketimbang hafalan rumus semata.</div>
               <div><strong>2. Rutin &amp; Karantina:</strong> Selain sesi rutin tiap hari Minggu (offline Dehoek Jakarta &amp; online), tersedia karantina intensif seperti Holiday Camp dan Supercamp.</div>
@@ -2170,10 +2264,10 @@
               <ul class="proof-bullets">
                 <li>Foto otomatis diringkas agar kirim di HP/tablet lebih lancar</li>
                 <li>Pesan konfirmasi WA &amp; ringkasan siap salin terisi otomatis</li>
-                <li>Panitia menghubungi WA peserta/orang tua untuk detail lanjut</li>
+                <li>Portal Superapp 3 tab untuk bukti bayar, jadwal &amp; skor tryout</li>
               </ul>
             </div>
-            <div class="proof-meta">WA Admin: 0812-1955-0717</div>
+            <div class="proof-meta">WA Admin: 0899-9327-082</div>
           </div>
         </div>
       </section>
@@ -2258,7 +2352,7 @@
               <span class="faq-chev">▾</span>
             </button>
             <div class="faq-a">
-              Tidak wajib. Pengunjung tanpa login tetap bisa melihat paket, mendaftar paket, dan menghubungi WA Admin penuh. Fitur login/profil bersifat opsional untuk melihat ringkasan profil dan mempercepat pengisian form.
+              Tidak wajib. Pengunjung tanpa login tetap bisa melihat paket, mendaftar paket, dan menghubungi WA Admin penuh. Fitur login/profil Superapp bersifat opsional untuk melihat status verifikasi, mengunggah bukti transfer, mengecek jadwal/materi, dan menyimpan analisis skor tryout 7 subtes.
             </div>
           </div>
 
@@ -2278,9 +2372,9 @@
     <footer class="rg-footer">
       <div class="footer-grid">
         <div>
-          <div class="ft-head">Bimbel Wangsit · Om Jero</div>
+          <div class="ft-head">BIMBEL WANGSIT by Wangsit Om Jero</div>
           <p style="line-height:1.6;">
-            Bimbel rutin mingguan (Dehoek Jakarta &amp; online), karantina intensif, dan tryout SNBT terkurasi dalam ekosistem Bimbel Wangsit.
+            Bimbel rutin mingguan (Dehoek Jakarta &amp; online), karantina intensif, dan tryout SNBT terkurasi dalam ekosistem BIMBEL WANGSIT by Wangsit Om Jero.
           </p>
         </div>
 
@@ -2308,7 +2402,7 @@
         <div>
           <div class="ft-head">Kontak &amp; Navigasi</div>
           <ul class="ft-links">
-            <li><a href="#daftar-cepat" onclick="openWaAdmin()">WA Admin: 0812-1955-0717</a></li>
+            <li><a href="#daftar-cepat" onclick="openWaAdmin()">WA Admin: 0899-9327-082</a></li>
             <li><a href="#top">Kembali ke Atas ↑</a></li>
           </ul>
         </div>
@@ -2319,7 +2413,7 @@
   <div class="sticky-bottom-bar" id="sticky-bottom-bar" aria-label="Aksi cepat pendaftaran">
     <div class="sticky-bottom-inner">
       <div class="sticky-price-meta">
-        <div class="sticky-price-label">Bimbel Wangsit · Om Jero</div>
+        <div class="sticky-price-label">BIMBEL WANGSIT by Wangsit Om Jero</div>
         <div class="sticky-price-val">Siap Daftar SNBT 2027</div>
       </div>
       <div class="sticky-actions">
@@ -2328,14 +2422,14 @@
     </div>
   </div>
 
-  <!-- Login / User Profile Modal (Optional) -->
+  <!-- Login / User Profile Superapp Modal (3 Tabs) -->
   <div class="sheet-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" onclick="handleBackdropClick(event, 'account-modal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
           <div style="font-size:0.7rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;" id="account-modal-kicker">Opsional · Akses Akun</div>
-          <h3 class="sheet-title" id="account-modal-title">Masuk ke Profil Peserta</h3>
+          <h3 class="sheet-title" id="account-modal-title">Masuk ke Portal Peserta</h3>
         </div>
         <button type="button" class="sheet-close-btn" onclick="closeAccountModal()" aria-label="Tutup modal akun">✕</button>
       </div>
@@ -2354,7 +2448,7 @@
 
           <div class="reg-field-card">
             <label class="reg-label" for="login-secret">4 Digit Terakhir No. WA / PIN <span class="reg-req">*</span></label>
-            <input type="text" id="login-secret" class="reg-input" placeholder="Contoh: 0717 atau PIN" required />
+            <input type="text" id="login-secret" class="reg-input" placeholder="Contoh: 7082 atau PIN" required />
             <div class="reg-help">Default: 4 digit terakhir nomor WhatsApp yang terdaftar.</div>
           </div>
 
@@ -2367,7 +2461,7 @@
         </form>
       </div>
 
-      <!-- Profile View -->
+      <!-- Profile Superapp View (3 Tabs) -->
       <div id="profile-view-box" style="display:none;">
         <div class="profile-header-box">
           <div>
@@ -2377,23 +2471,118 @@
           <span class="profile-badge-ok" id="prof-status">Menunggu Verifikasi</span>
         </div>
 
-        <div class="profile-meta-grid">
-          <div class="profile-meta-row">
-            <span>Paket Terdaftar</span>
-            <strong id="prof-pkg">-</strong>
+        <div class="superapp-tabs" role="tablist" aria-label="Menu Superapp Peserta">
+          <button type="button" class="superapp-tab-btn active" id="tab-btn-overview" onclick="switchSuperappTab('overview')">Profil &amp; Bayar</button>
+          <button type="button" class="superapp-tab-btn" id="tab-btn-schedule" onclick="switchSuperappTab('schedule')">Jadwal &amp; Materi</button>
+          <button type="button" class="superapp-tab-btn" id="tab-btn-tryout" onclick="switchSuperappTab('tryout')">Tryout &amp; Skor</button>
+        </div>
+
+        <!-- Tab 1: Profil & Pembayaran -->
+        <div class="superapp-pane active" id="pane-overview">
+          <div class="profile-meta-grid">
+            <div class="profile-meta-row">
+              <span>Paket Terdaftar</span>
+              <strong id="prof-pkg">-</strong>
+            </div>
+            <div class="profile-meta-row">
+              <span>Skema &amp; Tagihan</span>
+              <strong id="prof-billing">-</strong>
+            </div>
+            <div class="profile-meta-row">
+              <span>No. WhatsApp</span>
+              <strong id="prof-wa">-</strong>
+            </div>
+            <div class="profile-meta-row">
+              <span>Pilihan Kampus &amp; Jurusan</span>
+              <strong id="prof-major">-</strong>
+            </div>
+            <div class="profile-meta-row">
+              <span>Bukti Pembayaran</span>
+              <strong id="prof-proof-link">Belum diunggah</strong>
+            </div>
           </div>
-          <div class="profile-meta-row">
-            <span>Skema &amp; Tagihan</span>
-            <strong id="prof-billing">-</strong>
+
+          <div class="reg-field-card" style="margin-top:12px;">
+            <label class="reg-label" for="payment-proof-file">UNGGAH BUKTI TRANSFER / DP 50% (MAKS. 5 MB)</label>
+            <input type="file" id="payment-proof-file" class="reg-input" accept=".pdf,.jpg,.jpeg,.png,.webp,image/*" />
+            <input type="text" id="payment-proof-note" class="reg-input" placeholder="Catatan opsional (cth: DP 50% Holiday Camp / Pelunasan)" />
+            <div class="reg-status" id="payment-upload-status" role="status" aria-live="polite"></div>
+            <div class="sheet-footer-actions" style="justify-content:flex-start;">
+              <button type="button" class="btn-gold-pill" id="upload-proof-btn" onclick="handleUploadPaymentProof()">Kirim Bukti Bayar</button>
+              <button type="button" class="btn-secondary-soft" id="refresh-profile-btn" onclick="refreshUserProfileFromSheet()">Refresh Status Sheet</button>
+            </div>
           </div>
-          <div class="profile-meta-row">
-            <span>No. WhatsApp</span>
-            <strong id="prof-wa">-</strong>
+        </div>
+
+        <!-- Tab 2: Jadwal & Materi -->
+        <div class="superapp-pane" id="pane-schedule">
+          <div class="profile-meta-grid">
+            <div class="profile-meta-row">
+              <span>Holiday Camp SNBT</span>
+              <strong>21–23 Des · Kebayoran Park Hotel</strong>
+            </div>
+            <div class="profile-meta-row">
+              <span>Bimbel Rutin Mingguan</span>
+              <strong>Tiap Hari Minggu · Offline Dehoek / Online</strong>
+            </div>
+            <div class="profile-meta-row">
+              <span>Fokus Pola Soal</span>
+              <strong>PU, PPU, PBM, PK, PM, Lit. Indo &amp; Lit. Inggris</strong>
+            </div>
           </div>
-          <div class="profile-meta-row">
-            <span>Pilihan Kampus &amp; Jurusan</span>
-            <strong id="prof-major">-</strong>
+          <div class="reg-drive-note" style="margin-top:10px;">
+            Tips persiapan: bawa alat tulis, catatan subtes yang sering meleset, dan target skor rasional untuk 3 pilihan prodi/PTN. Untuk link kelas &amp; teknis kamar, klik konfirmasi WA Admin di bawah.
           </div>
+        </div>
+
+        <!-- Tab 3: Tryout & Analisis Skor -->
+        <div class="superapp-pane" id="pane-tryout">
+          <form id="tryout-score-form" onsubmit="handleSaveTryoutScore(event)">
+            <div class="reg-field-card">
+              <label class="reg-label" for="tryout-label-input">Nama / Label Tryout</label>
+              <input type="text" id="tryout-label-input" class="reg-input" placeholder="Cth: TO Simulasi #1 / Pre-Camp" required />
+              <div class="subtest-grid">
+                <div>
+                  <label class="reg-help" for="score-pu">Penalaran Umum (PU)</label>
+                  <input type="number" id="score-pu" class="reg-input" min="0" max="1000" step="1" placeholder="0–1000" required />
+                </div>
+                <div>
+                  <label class="reg-help" for="score-ppu">Pengetahuan &amp; Pemahaman Umum (PPU)</label>
+                  <input type="number" id="score-ppu" class="reg-input" min="0" max="1000" step="1" placeholder="0–1000" required />
+                </div>
+                <div>
+                  <label class="reg-help" for="score-pbm">Pemahaman Bacaan &amp; Menulis (PBM)</label>
+                  <input type="number" id="score-pbm" class="reg-input" min="0" max="1000" step="1" placeholder="0–1000" required />
+                </div>
+                <div>
+                  <label class="reg-help" for="score-pk">Pengetahuan Kuantitatif (PK)</label>
+                  <input type="number" id="score-pk" class="reg-input" min="0" max="1000" step="1" placeholder="0–1000" required />
+                </div>
+                <div>
+                  <label class="reg-help" for="score-pm">Penalaran Matematika (PM)</label>
+                  <input type="number" id="score-pm" class="reg-input" min="0" max="1000" step="1" placeholder="0–1000" required />
+                </div>
+                <div>
+                  <label class="reg-help" for="score-lbi">Literasi Bahasa Indonesia</label>
+                  <input type="number" id="score-lbi" class="reg-input" min="0" max="1000" step="1" placeholder="0–1000" required />
+                </div>
+                <div>
+                  <label class="reg-help" for="score-lbing">Literasi Bahasa Inggris</label>
+                  <input type="number" id="score-lbing" class="reg-input" min="0" max="1000" step="1" placeholder="0–1000" required />
+                </div>
+              </div>
+              <div style="margin-top:8px;">
+                <button type="submit" class="btn-gold-pill">Hitung &amp; Simpan Analisis Skor</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="tryout-summary-card" id="tryout-analysis-box">
+            <div>Rata-rata Skor: <span class="tryout-avg-big" id="tryout-avg-val">-</span></div>
+            <div id="tryout-weak-subtests">Belum ada data tryout tersimpan. Isi 7 subtes di atas untuk melihat subtes terlemah.</div>
+          </div>
+
+          <div class="tryout-history-list" id="tryout-history-list"></div>
         </div>
 
         <div class="sheet-footer-actions" style="margin-top:14px;">
@@ -2597,8 +2786,25 @@
   </div>
 
   <script>
-    const ADMIN_WA_NUMBER = "6281219550717";
-    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwt4JSOp6ZqkFcsXgBqkzoKIlES6ZTsEMkiWs9xtqdf8zYHU4UN59d2N0VsgLTDsYOx/exec";
+    // URL Web App Apps Script (/exec)
+    const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby9RE5rGWILMf_HKfV0R2PN1MFn9n11VsIJ9VL5ebs/exec";
+
+    // Daftar nomor WA admin sementara (format internasional 62..., siap ditambah divisi lain nanti)
+    const ADMIN_WA_CONTACTS = [
+      {
+        id: "admin-utama",
+        label: "Admin BIMBEL WANGSIT by Wangsit Om Jero",
+        number: "628999327082"
+      }
+    ];
+
+    function getAdminWaContact(contactIndex = 0) {
+      const validList = Array.isArray(ADMIN_WA_CONTACTS) && ADMIN_WA_CONTACTS.length
+        ? ADMIN_WA_CONTACTS
+        : [{ id: "admin-utama", label: "Admin BIMBEL WANGSIT by Wangsit Om Jero", number: "628999327082" }];
+      return validList[contactIndex] || validList[0];
+    }
+
     const PROFILE_SESSION_KEY = "wangsit_member_profile_v1";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const MAX_IMAGE_DIMENSION = 1200;
@@ -2696,6 +2902,8 @@
     let lastModalTriggerEl = null;
     let isSubmittingReg = false;
     let isLoggingIn = false;
+    let isUploadingProof = false;
+    let isRefreshingProfile = false;
     let lastRegSubmitAt = 0;
     let lastLeadSubmitAt = 0;
 
@@ -2776,14 +2984,14 @@
 
       if (!user) {
         if (kicker) kicker.textContent = "Opsional · Akses Akun";
-        if (title) title.textContent = "Masuk ke Profil Peserta";
+        if (title) title.textContent = "Masuk ke Portal Peserta";
         if (loginBox) loginBox.style.display = "block";
         if (profileBox) profileBox.style.display = "none";
         return;
       }
 
-      if (kicker) kicker.textContent = "Profil Aktif";
-      if (title) title.textContent = "Profil Pengguna";
+      if (kicker) kicker.textContent = "Superapp Peserta · Aktif";
+      if (title) title.textContent = "Portal Superapp Peserta";
       if (loginBox) loginBox.style.display = "none";
       if (profileBox) profileBox.style.display = "block";
 
@@ -2795,6 +3003,17 @@
       document.getElementById("prof-billing").textContent = billingText;
       document.getElementById("prof-wa").textContent = user.no_wa || "-";
       document.getElementById("prof-major").textContent = user.kampus_jurusan_impian || "-";
+
+      const proofEl = document.getElementById("prof-proof-link");
+      if (proofEl) {
+        if (user.link_bukti_bayar) {
+          proofEl.innerHTML = `<a href="${user.link_bukti_bayar}" target="_blank" rel="noopener">Lihat Bukti ↗</a>`;
+        } else {
+          proofEl.textContent = "Belum diunggah";
+        }
+      }
+
+      renderTryoutAnalysis();
     }
 
     window.openAuthOrProfileModal = function (triggerEl) {
@@ -2818,21 +3037,22 @@
       renderAccountModalContent();
     };
 
-    window.openProfileWaConfirm = function () {
+    window.openProfileWaConfirm = function (contactIndex = 0) {
       const user = readSavedProfile();
       if (!user) {
-        window.openWaAdmin();
+        window.openWaAdmin(contactIndex);
         return;
       }
+      const chosen = getAdminWaContact(contactIndex);
       const msg = [
-        "Halo Admin Bimbel Wangsit, saya ingin cek/konfirmasi data profil peserta:",
+        `Halo ${chosen.label}, saya ingin cek/konfirmasi data profil peserta:`,
         `• Nama: ${user.nama_lengkap || user.nama_panggilan || "-"}`,
         `• Email: ${user.email}`,
         `• No. WA: ${user.no_wa || "-"}`,
         `• Paket: ${user.paket_dipilih || "-"}`,
         `• Status: ${user.status_verifikasi || "Menunggu Verifikasi"}`
       ].join("\n");
-      redirectToWhatsApp(msg);
+      redirectToWhatsApp(msg, contactIndex);
     };
 
     window.openRegistrationWithProfile = function () {
@@ -2919,7 +3139,8 @@
             skema_promo: "Lunas 100%",
             total_tagihan: "Rp 2.800.000",
             kampus_jurusan_impian: "1. Akuntansi - UI · 2. Manajemen - ITB",
-            status_verifikasi: "Terdaftar (Sinkronisasi Sheet)"
+            status_verifikasi: "Terdaftar (Sinkronisasi Sheet)",
+            link_bukti_bayar: ""
           };
         }
 
@@ -2937,6 +3158,217 @@
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.textContent = "Masuk →";
+        }
+      }
+    };
+
+    /* 3-Tab Superapp Functions (Jadwal & Tryout + Upload Bukti Bayar + Refresh Sheet) */
+    function getTryoutStorageKey() {
+      const user = readSavedProfile();
+      const idPart = user && user.email ? user.email.toLowerCase() : "guest";
+      return `wangsit_tryout_scores_v1_${idPart}`;
+    }
+
+    function readTryoutRecords() {
+      try {
+        const raw = localStorage.getItem(getTryoutStorageKey());
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveTryoutRecords(list) {
+      try {
+        localStorage.setItem(getTryoutStorageKey(), JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    window.switchSuperappTab = function (tabName) {
+      const tabs = ["overview", "schedule", "tryout"];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const pane = document.getElementById(`pane-${t}`);
+        if (btn) btn.classList.toggle("active", t === tabName);
+        if (pane) pane.classList.toggle("active", t === tabName);
+      });
+      if (tabName === "tryout") {
+        renderTryoutAnalysis();
+      }
+    };
+
+    function renderTryoutAnalysis() {
+      const records = readTryoutRecords();
+      const avgEl = document.getElementById("tryout-avg-val");
+      const weakEl = document.getElementById("tryout-weak-subtests");
+      const histEl = document.getElementById("tryout-history-list");
+      if (!avgEl || !weakEl || !histEl) return;
+
+      if (!records.length) {
+        avgEl.textContent = "-";
+        weakEl.textContent = "Belum ada data tryout tersimpan. Isi 7 subtes di atas untuk melihat subtes terlemah.";
+        histEl.innerHTML = "";
+        return;
+      }
+
+      const latest = records[0];
+      avgEl.textContent = `${latest.avg} / 1000`;
+      weakEl.innerHTML = `<strong>Fokus Perbaikan (${latest.label}):</strong> Prioritaskan subtes <strong>${latest.weakest.join(" & ")}</strong> sebelum tryout berikutnya.`;
+
+      histEl.innerHTML = records.slice(0, 5).map((r) => `
+        <div class="tryout-history-item">
+          <div><strong>${r.label}</strong> · Lemah: ${r.weakest.join(", ")}</div>
+          <div><strong>${r.avg}</strong></div>
+        </div>
+      `).join("");
+    }
+
+    window.handleSaveTryoutScore = function (e) {
+      e.preventDefault();
+      const label = document.getElementById("tryout-label-input").value.trim();
+      const fields = [
+        { code: "PU", id: "score-pu" },
+        { code: "PPU", id: "score-ppu" },
+        { code: "PBM", id: "score-pbm" },
+        { code: "PK", id: "score-pk" },
+        { code: "PM", id: "score-pm" },
+        { code: "Lit. Indo", id: "score-lbi" },
+        { code: "Lit. Inggris", id: "score-lbing" }
+      ];
+
+      const scores = [];
+      for (const f of fields) {
+        const val = Number(document.getElementById(f.id).value);
+        if (isNaN(val) || val < 0 || val > 1000) {
+          alert(`Skor ${f.code} harus di antara 0–1000.`);
+          return;
+        }
+        scores.push({ code: f.code, val: val });
+      }
+
+      const avg = (scores.reduce((acc, item) => acc + item.val, 0) / scores.length).toFixed(1);
+      const sorted = [...scores].sort((a, b) => a.val - b.val);
+      const weakest = sorted.slice(0, 2).map((s) => `${s.code} (${s.val})`);
+
+      const existing = readTryoutRecords();
+      existing.unshift({
+        label: label || `TO #${existing.length + 1}`,
+        avg: avg,
+        weakest: weakest,
+        savedAt: new Date().toISOString()
+      });
+      saveTryoutRecords(existing.slice(0, 15));
+      renderTryoutAnalysis();
+    };
+
+    function showPaymentUploadStatus(type, msg) {
+      const box = document.getElementById("payment-upload-status");
+      if (!box) return;
+      box.className = `reg-status show ${type}`;
+      box.textContent = msg;
+    }
+
+    window.refreshUserProfileFromSheet = async function () {
+      const user = readSavedProfile();
+      if (!user || !user.email || isRefreshingProfile || !APPS_SCRIPT_WEB_APP_URL) return;
+
+      isRefreshingProfile = true;
+      const btn = document.getElementById("refresh-profile-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Menyinkronkan...";
+      }
+
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+            action: "refresh_profile",
+            email: user.email
+          })
+        });
+        const data = await res.json();
+        if (data && data.status === "success" && data.user) {
+          saveProfileSession(data.user);
+          renderAccountModalContent();
+          showPaymentUploadStatus("ok", "Data profil & status verifikasi berhasil disinkronkan dari sheet.");
+        } else {
+          showPaymentUploadStatus("err", (data && data.message) || "Gagal menyinkronkan profil.");
+        }
+      } catch (_) {
+        showPaymentUploadStatus("err", "Koneksi gagal saat menyinkronkan status dari sheet.");
+      } finally {
+        isRefreshingProfile = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Refresh Status Sheet";
+        }
+      }
+    };
+
+    window.handleUploadPaymentProof = async function () {
+      if (isUploadingProof) return;
+      const user = readSavedProfile();
+      if (!user || !user.email) {
+        showPaymentUploadStatus("err", "Sesi profil tidak ditemukan.");
+        return;
+      }
+
+      const fileInput = document.getElementById("payment-proof-file");
+      const noteInput = document.getElementById("payment-proof-note");
+      const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+      if (!file) {
+        showPaymentUploadStatus("err", "Pilih file bukti transfer/pembayaran terlebih dahulu (maks. 5 MB).");
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        showPaymentUploadStatus("err", "Ukuran file bukti bayar melebihi 5 MB.");
+        return;
+      }
+
+      isUploadingProof = true;
+      const btn = document.getElementById("upload-proof-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Mengunggah...";
+      }
+
+      try {
+        const payloadFile = await prepareUploadFilePayload(file);
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+            action: "upload_payment_proof",
+            email: user.email,
+            catatan_bayar: noteInput ? noteInput.value.trim() : "",
+            file_bukti_bayar: payloadFile
+          })
+        });
+        const data = await res.json();
+        if (data && data.status === "success") {
+          if (data.user) {
+            saveProfileSession(data.user);
+          } else if (data.link_bukti_bayar) {
+            saveProfileSession({ ...user, link_bukti_bayar: data.link_bukti_bayar });
+          }
+          if (fileInput) fileInput.value = "";
+          if (noteInput) noteInput.value = "";
+          renderAccountModalContent();
+          showPaymentUploadStatus("ok", "Bukti pembayaran berhasil dikirim ke Drive & dicatat.");
+        } else {
+          showPaymentUploadStatus("err", (data && data.message) || "Gagal mengirim bukti pembayaran.");
+        }
+      } catch (err) {
+        showPaymentUploadStatus("err", err && err.message ? err.message : "Gagal memproses file bukti bayar.");
+      } finally {
+        isUploadingProof = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Kirim Bukti Bayar";
         }
       }
     };
@@ -3025,16 +3457,16 @@
 
     async function prepareUploadFilePayload(file) {
       if (!file) {
-        throw new Error("File foto diri belum dipilih.");
+        throw new Error("File belum dipilih.");
       }
       if (file.size > MAX_FILE_BYTES) {
-        throw new Error("Ukuran file foto diri melebihi batas 5 MB.");
+        throw new Error("Ukuran file melebihi batas 5 MB.");
       }
 
       const dataUrl = await readRawFileAsDataUrl(file);
       const rawBase64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
 
-      if (file.type && file.type.startsWith("image/")) {
+      if (file.type && file.type.startsWith("image/") && file.type !== "image/gif") {
         const compressed = await compressImageDataUrl(dataUrl, file.name);
         if (compressed && compressed.base64 && compressed.size < file.size && compressed.size <= MAX_FILE_BYTES) {
           return compressed;
@@ -3067,19 +3499,21 @@
       }).catch(() => {});
     }
 
-    function redirectToWhatsApp(message) {
-      const url = `https://wa.me/${ADMIN_WA_NUMBER}?text=${encodeURIComponent(message)}`;
+    function redirectToWhatsApp(message, contactIndex = 0) {
+      const chosen = getAdminWaContact(contactIndex);
+      const url = `https://wa.me/${chosen.number}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener");
     }
 
-    window.openWaAdmin = function () {
-      const msg = "Halo Admin Bimbel Wangsit, saya ingin bertanya info lengkap Bimbel Rutin (Offline Dehoek / Online), Holiday Camp (kamar sharing/sendiri & angsuran 50%), dan pendaftaran SNBT bersama Om Jero.";
-      redirectToWhatsApp(msg);
+    window.openWaAdmin = function (contactIndex = 0) {
+      const chosen = getAdminWaContact(contactIndex);
+      const msg = `Halo ${chosen.label}, saya ingin bertanya info lengkap Bimbel Rutin (Offline Dehoek / Online), Holiday Camp (kamar sharing/sendiri & angsuran 50%), dan pendaftaran SNBT bersama Om Jero.`;
+      redirectToWhatsApp(msg, contactIndex);
     };
 
     function buildConfirmedSummaryText(s) {
       return [
-        "Halo Admin Bimbel Wangsit, saya sudah mengisi form pendaftaran:",
+        "Halo Admin BIMBEL WANGSIT by Wangsit Om Jero, saya sudah mengisi form pendaftaran:",
         `• Kode Ref: ${s.submissionId}`,
         `• Nama: ${s.fullname} (${s.nickname})`,
         `• Asal Sekolah: ${s.school}`,
@@ -3389,7 +3823,7 @@
       const isSharingRoom = activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing";
 
       const honeypotVal = document.getElementById("reg-website-hp")?.value.trim() || "";
-      const email = document.getElementById("reg-email").value.trim();
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
       const fullname = document.getElementById("reg-fullname").value.trim();
       const nickname = document.getElementById("reg-nickname").value.trim();
       const school = document.getElementById("reg-school").value.trim();
@@ -3541,7 +3975,8 @@
           skema_promo: paymentLabel,
           total_tagihan: totalFormatted,
           kampus_jurusan_impian: major,
-          status_verifikasi: "Menunggu Verifikasi"
+          status_verifikasi: "Menunggu Verifikasi",
+          link_bukti_bayar: ""
         });
 
         const kbFinal = Math.max(1, Math.round(photoPayload.size / 1024));
@@ -3682,7 +4117,7 @@
         extra: ""
       });
 
-      const msg = `Halo Admin Bimbel Wangsit, saya calon peserta/orang tua (+62 ${cleaned}) ingin meminta info jadwal & kuota program Bimbel Wangsit.`;
+      const msg = `Halo Admin BIMBEL WANGSIT by Wangsit Om Jero, saya calon peserta/orang tua (+62 ${cleaned}) ingin meminta info jadwal & kuota program Bimbel Wangsit.`;
       redirectToWhatsApp(msg);
     };
 
