@@ -2872,6 +2872,7 @@
 
       try {
         let matchedUser = null;
+        let networkFailed = false;
 
         if (APPS_SCRIPT_WEB_APP_URL) {
           try {
@@ -2887,16 +2888,18 @@
             const data = await res.json();
             if (data && data.status === "success" && data.user) {
               matchedUser = data.user;
-            } else if (data && data.message) {
-              showLoginStatus("err", data.message);
+            } else {
+              showLoginStatus("err", (data && data.message) || "Email atau 4 digit terakhir No. WA tidak sesuai.");
               return;
             }
           } catch (_) {
-            // Fallback bila endpoint belum mendukung action login_user atau respon terblokir
+            networkFailed = true;
           }
+        } else {
+          networkFailed = true;
         }
 
-        if (!matchedUser) {
+        if (!matchedUser && networkFailed) {
           const digitsOnly = secret.replace(/\D/g, "");
           const isFourDigits = digitsOnly.length === 4;
           const isValidPinFormat = secret.length >= 4;
@@ -2918,6 +2921,11 @@
             kampus_jurusan_impian: "1. Akuntansi - UI · 2. Manajemen - ITB",
             status_verifikasi: "Terdaftar (Sinkronisasi Sheet)"
           };
+        }
+
+        if (!matchedUser) {
+          showLoginStatus("err", "Tidak dapat memproses login saat ini.");
+          return;
         }
 
         saveProfileSession(matchedUser);
