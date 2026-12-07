@@ -3,1764 +3,480 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b2454" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Bimbel Wangsit" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="manifest" href="./manifest.json" />
   <title>BIMBEL WANGSIT by Wangsit Om Jero — Superapp SNBT, Holiday Camp &amp; Bimbel Rutin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --wangsit-navy: #0b2454;
+      --wangsit-navy-dark: #071738;
+      --wangsit-gold: #f5b800;
+      --wangsit-gold-deep: #d99b00;
+      --wangsit-red: #d9232e;
       --bg: #f4f6fa;
       --surface: #ffffff;
-      --surface-soft: #eef2f8;
-      --line: #dce3ef;
-      --text: #091e47;
-      --muted: #4b5d7b;
-
-      --wangsit-navy: #0b2454;
-      --wangsit-navy-2: #153b85;
-      --wangsit-navy-deep: #06132e;
-      --wangsit-gold: #f5b800;
-      --wangsit-gold-bright: #ffd62e;
-      --wangsit-gold-soft: #fff6d1;
-      --wangsit-red: #d9232e;
-      --wangsit-red-soft: #ffe5e7;
-      --ok-bg: #e7f8ef;
-      --ok-text: #0f5132;
-      --card-shadow: 0 8px 24px rgba(9, 30, 71, 0.06);
-      --glass: rgba(255, 255, 255, 0.92);
+      --surface-soft: #f8fafd;
+      --text: #0f1c33;
+      --muted: #52627e;
+      --line: #e2e8f0;
+      --ok-bg: #ecfdf3;
+      --ok-text: #067647;
+      --err-bg: #fef2f2;
+      --err-text: #b42318;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 10px 28px rgba(11, 36, 84, 0.06);
     }
 
-    body.dark {
-      --bg: #070d1b;
-      --surface: #0e1930;
-      --surface-soft: #152442;
-      --line: #21345a;
-      --text: #f8fafc;
-      --muted: #b0c1da;
-
-      --wangsit-navy: #60a5fa;
-      --wangsit-navy-2: #1d4ed8;
-      --wangsit-navy-deep: #040914;
-      --wangsit-gold: #facc15;
-      --wangsit-gold-bright: #fde047;
-      --wangsit-gold-soft: rgba(250, 204, 21, 0.15);
-      --wangsit-red: #fb7185;
-      --wangsit-red-soft: rgba(251, 113, 133, 0.16);
-      --ok-bg: rgba(34, 197, 94, 0.16);
-      --ok-text: #86efac;
-      --card-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
-      --glass: rgba(14, 25, 48, 0.92);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    html, body {
-      overflow-x: clip;
-      background: var(--bg);
-      max-width: 100%;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 78px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand-title, .pk-price, .mt-name, .sheet-title {
+    h1, h2, h3, .brand-title {
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      margin: 0;
+      letter-spacing: -0.02em;
     }
 
-    :focus-visible {
-      outline: 2.5px solid var(--wangsit-gold-bright);
-      outline-offset: 2px;
-    }
-
-    .wrap {
+    .container {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
     /* Topbar */
-    .topbar {
-      background: linear-gradient(90deg, rgba(11, 36, 84, 0.97) 0%, rgba(20, 56, 125, 0.97) 100%);
-      backdrop-filter: blur(12px);
-      color: #ffffff;
+    header.topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      box-shadow: 0 3px 14px rgba(7, 23, 56, 0.18);
-    }
-
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 10px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
-    .logo-img-wrap {
-      width: 46px;
-      height: 32px;
-      background: #ffffff;
-      border: 2px solid var(--wangsit-gold);
-      border-radius: 9px;
-      padding: 2px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
-    .logo-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .brand-title {
-      font-size: 0.96rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      line-height: 1.15;
-    }
-
-    .brand-title .byline {
-      font-weight: 700;
-      font-size: 0.8rem;
-      color: var(--wangsit-gold-bright);
-    }
-
-    .brand-sub { font-size: 0.69rem; color: #dbeafe; }
-
-    .rg-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .rg-nav-link {
-      font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 600;
-      color: #f1f5f9;
-      text-decoration: none;
-      padding: 6px 11px;
-      border-radius: 999px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .rg-nav-link:hover {
-      background: rgba(255, 212, 38, 0.16);
-      color: var(--wangsit-gold-bright);
-    }
-
-    @media (max-width: 940px) {
-      .rg-nav-link.secondary-nav { display: none; }
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-gold-pill {
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 800;
-      border-radius: 999px;
-      padding: 9px 16px;
-      cursor: pointer;
-      border: none;
-      background: linear-gradient(135deg, var(--wangsit-gold-bright) 0%, var(--wangsit-gold) 100%);
-      color: #071738;
-      box-shadow: 0 3px 12px rgba(245, 184, 0, 0.25);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-gold-pill:hover:not(:disabled) {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-    }
-
-    .btn-gold-pill:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
-    .btn-gold-pill:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-ghost-pill {
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 700;
-      border-radius: 999px;
-      padding: 7px 12px;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .btn-ghost-pill:hover {
-      border-color: var(--wangsit-gold-bright);
-      color: var(--wangsit-gold-bright);
-    }
-
-    .profile-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      display: inline-block;
-    }
-
-    /* Hero */
-    .rg-hero {
-      background: radial-gradient(circle at 88% 18%, rgba(250, 204, 21, 0.14), transparent 40%),
-                  linear-gradient(125deg, #06132e 0%, #0b2454 55%, #173c85 100%);
-      color: #ffffff;
-      padding: 40px 0 80px;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 3px solid var(--wangsit-gold);
-    }
-
-    .rg-hero-grid {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 18px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(290px, 1fr);
-      gap: 28px;
-      align-items: center;
-    }
-
-    @media (max-width: 860px) {
-      .rg-hero-grid { grid-template-columns: 1fr; }
-    }
-
-    .hero-kicker-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(245, 184, 0, 0.15);
-      border: 1px solid rgba(255, 214, 46, 0.55);
-      color: var(--wangsit-gold-bright);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .rg-hero-title {
-      font-size: 2rem;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.16;
-      margin-bottom: 11px;
-    }
-
-    .rg-hero-title .hl-gold {
-      background: linear-gradient(90deg, #ffd62e, #ffae19);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    @media (max-width: 600px) {
-      .rg-hero-title { font-size: 1.52rem; }
-    }
-
-    .rg-hero-sub {
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      margin-bottom: 20px;
-      max-width: 540px;
-    }
-
-    .rg-lead-wrap {
-      max-width: 490px;
-    }
-
-    .rg-lead-bar {
-      display: flex;
-      align-items: center;
-      background: #ffffff;
-      border-radius: 999px;
-      padding: 5px 5px 5px 16px;
-      box-shadow: 0 10px 24px rgba(4, 12, 30, 0.36);
-      gap: 8px;
-    }
-
-    .rg-lead-prefix {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: #0b2454;
-      border-right: 1px solid #cbd5e1;
-      padding-right: 10px;
-    }
-
-    .rg-lead-input {
-      border: none;
-      outline: none;
-      background: transparent;
-      color: #0f172a;
-      font-family: inherit;
-      font-size: 0.82rem;
-      flex: 1;
-      min-width: 110px;
-      padding: 6px 4px;
-    }
-
-    .rg-lead-submit {
-      background: var(--wangsit-red);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 9px 16px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .rg-lead-feedback {
-      margin-top: 7px;
-      padding-left: 12px;
-      font-size: 0.73rem;
-      color: #dbeafe;
-      min-height: 18px;
-    }
-
-    .rg-lead-feedback.error {
-      color: #fda4af;
-      font-weight: 700;
-    }
-
-    .hero-visual-card {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 214, 46, 0.4);
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .hv-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      margin-bottom: 14px;
-    }
-
-    .hv-tag {
-      background: var(--wangsit-gold);
-      color: #071738;
-      font-size: 0.69rem;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .hv-list {
-      list-style: none;
-      display: grid;
-      gap: 11px;
-      margin-bottom: 16px;
-    }
-
-    .hv-list li {
-      display: grid;
-      grid-template-columns: 26px 1fr;
-      gap: 10px;
-      align-items: start;
-    }
-
-    .hv-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: rgba(255, 212, 38, 0.16);
-      border: 1px solid rgba(255, 212, 38, 0.45);
-      color: var(--wangsit-gold-bright);
-      font-size: 0.72rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      margin-top: 1px;
-    }
-
-    .hv-item-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.25;
-      margin-bottom: 2px;
-    }
-
-    .hv-item-desc {
-      font-size: 0.74rem;
-      color: #dbeafe;
-      line-height: 1.4;
-    }
-
-    /* Floating Dock */
-    .floating-dock-wrap {
-      max-width: 1120px;
-      margin: -42px auto 28px;
-      padding: 0 18px;
-      position: relative;
-      z-index: 10;
-    }
-
-    .floating-dock {
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 12px 14px;
-      box-shadow: var(--card-shadow);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 860px) {
-      .floating-dock { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    @media (max-width: 520px) {
-      .floating-dock { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .dock-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      text-decoration: none;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-
-    .dock-item:hover:not(.dock-disabled) {
-      transform: translateY(-2px);
-      border-color: var(--wangsit-gold);
-    }
-
-    .dock-item.dock-disabled {
-      opacity: 0.58;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    .dock-ico {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.68rem;
-      flex-shrink: 0;
-    }
-
-    .dock-text {
-      font-size: 0.75rem;
-      font-weight: 700;
-      line-height: 1.22;
-      color: var(--text);
-    }
-
-    /* Section & Carousel */
-    .sec-block { margin-bottom: 38px; }
-
-    .sec-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .sec-h2 {
-      font-size: 1.28rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      color: var(--text);
-    }
-
-    .sec-h2 .accent-red { color: var(--wangsit-red); }
-
-    .carousel-nav-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .carousel-hint {
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .carousel-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 1.05rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-    }
-
-    .carousel-btn:hover:not(:disabled) {
-      background: var(--wangsit-gold);
-      border-color: var(--wangsit-gold);
-      color: #071738;
-    }
-
-    .carousel-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .paket-carousel {
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      padding: 4px 2px 14px;
-      scrollbar-width: none;
-    }
-
-    .paket-carousel::-webkit-scrollbar {
-      display: none;
-    }
-
-    .paket-card {
-      flex: 0 0 calc(46% - 8px);
-      min-width: 310px;
-      scroll-snap-align: start;
-      background: var(--surface);
-      border-radius: 20px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .paket-card:hover:not(.is-coming-soon):not(.is-locked-soldout) {
-      transform: translateY(-3px);
-      border-color: var(--wangsit-gold);
-    }
-
-    @media (max-width: 720px) {
-      .paket-card {
-        flex: 0 0 86%;
-        min-width: 268px;
-        padding: 18px;
-      }
-    }
-
-    @media (min-width: 1060px) {
-      .paket-card {
-        flex: 0 0 calc(38% - 10px);
-      }
-    }
-
-    .paket-card.is-coming-soon {
-      background: var(--surface-soft);
-      border-style: dashed;
-      opacity: 0.78;
-      cursor: not-allowed;
-      user-select: none;
-    }
-
-    .paket-card.is-coming-soon .pk-top-tag {
-      background: #475569;
-      color: #f8fafc;
-    }
-
-    .paket-card.is-coming-soon .pk-badge-fit {
-      background: rgba(71, 85, 105, 0.16);
-      color: #475569;
-    }
-
-    body.dark .paket-card.is-coming-soon .pk-badge-fit {
-      color: #cbd5e1;
-    }
-
-    .paket-card.is-coming-soon .pk-price {
-      background: rgba(100, 116, 139, 0.16);
-      color: var(--muted);
-    }
-
-    .paket-card.is-locked-soldout {
-      background: #e9edf3;
-      border-color: #cbd5e1;
-      filter: grayscale(100%);
-      opacity: 0.68;
-      cursor: not-allowed;
-      user-select: none;
-    }
-
-    body.dark .paket-card.is-locked-soldout {
-      background: #111827;
-      border-color: #334155;
-    }
-
-    .paket-card.is-locked-soldout .pk-top-tag {
-      background: #4b5563;
-      color: #f3f4f6;
-    }
-
-    .paket-card.is-locked-soldout .pk-badge-fit {
-      background: #d1d5db;
-      color: #374151;
-    }
-
-    .paket-card.is-locked-soldout .pk-price {
-      background: #d1d5db;
-      color: #374151;
-    }
-
-    .paket-card.is-coming-soon .pk-detail-trigger,
-    .paket-card.is-coming-soon .pk-foot-cta,
-    .paket-card.is-locked-soldout .pk-detail-trigger,
-    .paket-card.is-locked-soldout .pk-foot-cta {
-      pointer-events: none;
-      cursor: not-allowed;
-      background: #cbd5e1;
-      color: #475569;
-      border-color: #cbd5e1;
-      box-shadow: none;
-    }
-
-    body.dark .paket-card.is-coming-soon .pk-detail-trigger,
-    body.dark .paket-card.is-coming-soon .pk-foot-cta,
-    body.dark .paket-card.is-locked-soldout .pk-detail-trigger,
-    body.dark .paket-card.is-locked-soldout .pk-foot-cta {
-      background: #1e293b;
-      color: #94a3b8;
-      border-color: #334155;
-    }
-
-    .pk-head-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .pk-top-tag {
-      display: inline-flex;
-      align-items: center;
-      background: var(--wangsit-navy);
-      color: #ffffff;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    body.dark .pk-top-tag {
-      background: var(--surface-soft);
-      color: var(--wangsit-gold-bright);
-      border: 1px solid var(--line);
-    }
-
-    .pk-badge-fit {
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: var(--wangsit-red);
-      background: var(--wangsit-red-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .pk-subbrand {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .pk-title {
-      font-size: 1.06rem;
-      font-weight: 900;
-      line-height: 1.28;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .pk-price {
-      font-size: 0.92rem;
-      font-weight: 900;
-      color: var(--wangsit-navy);
-      background: var(--wangsit-gold-soft);
-      display: inline-block;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pk-desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      line-height: 1.45;
-    }
-
-    .pk-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .pk-mini-chip {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text);
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
-
-    .pk-mini-chip.chip-accent {
-      background: var(--wangsit-red-soft);
-      border-color: rgba(217, 35, 46, 0.25);
-      color: var(--wangsit-red);
-    }
-
-    .pk-detail-trigger {
-      width: 100%;
-      margin-bottom: 12px;
-      background: var(--surface-soft);
-      border: 1px dashed var(--line);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 9px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .pk-detail-trigger:hover {
-      border-color: var(--wangsit-gold);
-    }
-
-    .pk-foot {
-      padding-top: 11px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .pk-foot-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .pk-foot-cta {
-      background: var(--wangsit-gold);
-      color: #071738;
-      border: none;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 0.73rem;
-      cursor: pointer;
-    }
-
-    .carousel-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 7px;
-      margin-top: 4px;
-    }
-
-    .c-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      border: none;
-      background: #cbd5e1;
-      cursor: pointer;
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-
-    body.dark .c-dot {
-      background: #334155;
-    }
-
-    .c-dot.active {
-      width: 24px;
-      background: var(--wangsit-red);
-    }
-
-    .variant-picker-box {
-      margin-top: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px;
-    }
-
-    .variant-picker-label {
-      font-size: 0.71rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .variant-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    @media (max-width: 480px) {
-      .variant-grid-2 { grid-template-columns: 1fr; }
-    }
-
-    .variant-opt-btn {
-      text-align: left;
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor: pointer;
-      font-family: inherit;
-      color: var(--text);
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
-    }
-
-    .variant-opt-btn:hover {
-      border-color: var(--wangsit-gold);
-    }
-
-    .variant-opt-btn.active {
-      border-color: var(--wangsit-gold);
-      background: var(--wangsit-gold-soft);
-    }
-
-    .variant-opt-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .variant-opt-price {
-      font-size: 0.76rem;
-      font-weight: 900;
-      color: var(--wangsit-navy);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .variant-opt-sub {
-      font-size: 0.69rem;
-      color: var(--muted);
-      margin-top: 2px;
-      line-height: 1.3;
-    }
-
-    .installment-banner {
-      margin-top: 10px;
-      background: var(--wangsit-red-soft);
-      border: 1px solid rgba(217, 35, 46, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.75rem;
-      color: var(--text);
-      line-height: 1.45;
-    }
-
-    .installment-banner strong {
-      color: var(--wangsit-red);
-    }
-
-    /* Bento Grid */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 16px;
-    }
-
-    .bento-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .bento-span-7 { grid-column: span 7; }
-    .bento-span-5 { grid-column: span 5; }
-
-    @media (max-width: 860px) {
-      .bento-span-7, .bento-span-5 {
-        grid-column: span 12;
-      }
-    }
-
-    .bento-kicker {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--wangsit-red);
-      margin-bottom: 5px;
-    }
-
-    .bento-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
-    .bento-stat-pill {
-      display: inline-block;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.75rem;
-      font-weight: 800;
-      background: var(--wangsit-gold-soft);
-      color: var(--wangsit-navy);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .story-list {
-      display: grid;
-      gap: 10px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .story-list strong { color: var(--text); }
-
-    /* Highlight Grid (#sec-proof) */
-    .proof-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    @media (max-width: 820px) {
-      .proof-grid { grid-template-columns: 1fr; }
-    }
-
-    .proof-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .proof-slot-tag {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: var(--wangsit-navy);
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      padding: 3px 9px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-
-    .proof-title {
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-top: 8px;
-    }
-
-    .proof-text {
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-top: 4px;
-    }
-
-    .proof-bullets {
-      list-style: none;
-      display: grid;
-      gap: 5px;
-      margin-top: 8px;
-      font-size: 0.75rem;
-      color: var(--text);
-    }
-
-    .proof-bullets li::before {
-      content: "• ";
-      color: var(--wangsit-red);
-      font-weight: 900;
-    }
-
-    .proof-meta {
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--text);
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-    }
-
-    /* Master Tutor */
-    .mt-section { padding: 12px 0 34px; }
-
-    .mt-heading {
-      text-align: center;
-      font-size: 1.44rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .mt-sub {
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 24px;
-    }
-
-    .mt-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    @media (max-width: 840px) {
-      .mt-grid { grid-template-columns: 1fr; }
-    }
-
-    .mt-card {
-      background: linear-gradient(180deg, #0e2c66 0%, #071738 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 214, 46, 0.32);
-      border-radius: 20px;
-      padding: 22px 20px;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .mt-avatar-ring {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--wangsit-gold-bright), var(--wangsit-red));
-      padding: 3px;
-      margin: 0 auto 12px;
-    }
-
-    .mt-avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #0b2454;
-      color: #ffffff;
-      font-size: 1.15rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-    }
-
-    .mt-name {
-      text-align: center;
-      font-size: 1.12rem;
-      font-weight: 800;
-    }
-
-    .mt-role {
-      text-align: center;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed rgba(245, 184, 0, 0.3);
-      margin-bottom: 12px;
-    }
-
-    .mt-exp-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--wangsit-gold-bright);
-      margin-bottom: 8px;
-    }
-
-    .mt-exp-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: #e2e8f0;
-    }
-
-    .mt-exp-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .mt-check {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--wangsit-gold);
-      color: #071738;
-      font-size: 0.68rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* FAQ */
-    .faq-band {
-      background: linear-gradient(180deg, #0b2454 0%, #071738 100%);
-      border-top: 3px solid var(--wangsit-gold);
-      padding: 38px 18px;
-      color: #ffffff;
-    }
-
-    .faq-inner {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .faq-title {
-      text-align: center;
-      font-size: 1.4rem;
-      font-weight: 900;
-      margin-bottom: 20px;
-    }
-
-    .faq-title span { color: var(--wangsit-gold-bright); }
-
-    .faq-list { display: grid; gap: 10px; }
-
-    .faq-item {
-      background: #ffffff;
-      color: #0b2454;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-    }
-
-    .faq-q {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      padding: 15px 18px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: #0b2454;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .faq-chev {
-      transition: transform 0.2s ease;
-    }
-
-    .faq-item.open .faq-chev {
-      transform: rotate(180deg);
-    }
-
-    .faq-a {
-      display: none;
-      padding: 0 18px 14px;
-      font-size: 0.8rem;
-      color: #475569;
-      border-top: 1px solid #f1f5f9;
-      padding-top: 10px;
-      line-height: 1.6;
-    }
-
-    .faq-item.open .faq-a { display: block; }
-
-    /* Footer */
-    .rg-footer {
-      background: #050f24;
-      color: #cbd5e1;
-      padding: 38px 18px 48px;
-      font-size: 0.78rem;
-    }
-
-    .footer-grid {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.3fr repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    @media (max-width: 820px) {
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 520px) {
-      .footer-grid { grid-template-columns: 1fr; }
-    }
-
-    .ft-head {
-      color: var(--wangsit-gold-bright);
-      font-weight: 800;
-      font-size: 0.84rem;
-      margin-bottom: 10px;
-    }
-
-    .ft-links {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-    }
-
-    .ft-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-    }
-
-    .ft-links a:hover { color: var(--wangsit-gold-bright); }
-
-    .ft-links .ft-muted {
-      color: #64748b;
-      cursor: not-allowed;
-    }
-
-    /* Sticky Bottom Action Bar */
-    .sticky-bottom-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 45;
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
-      padding: 10px 16px;
-      transform: translateY(100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 -6px 20px rgba(7, 23, 56, 0.12);
-    }
-
-    .sticky-bottom-bar.visible {
-      transform: translateY(0);
-    }
-
-    .sticky-bottom-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sticky-price-meta {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .sticky-price-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sticky-price-val {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .sticky-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    /* Modals & Bottom Sheets */
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(4, 10, 24, 0.68);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
-    }
-
-    @media (min-width: 720px) {
-      .sheet-backdrop {
-        align-items: center;
-      }
-    }
-
-    .sheet-backdrop.open {
-      display: flex;
-      animation: fadeBackdrop 0.18s ease-out;
-    }
-
-    @keyframes fadeBackdrop {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .sheet-panel {
-      width: 100%;
-      max-width: 620px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 22px 22px 18px 18px;
-      padding: 20px;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
-      animation: slidePanelUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes slidePanelUp {
-      from { transform: translateY(14px); opacity: 0.85; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .reg-panel {
-      max-width: 680px;
-      max-height: 92vh;
-    }
-
-    .sheet-handle {
-      width: 42px;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--line);
-      margin: 0 auto 14px;
-    }
-
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
 
-    .sheet-title {
-      font-size: 1.15rem;
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--wangsit-navy);
       font-weight: 900;
-      line-height: 1.25;
-      margin-top: 2px;
-    }
-
-    .sheet-close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface-soft);
-      color: var(--text);
       font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .sheet-close-btn:hover {
-      border-color: var(--wangsit-gold);
-    }
-
-    .reg-stepper {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .reg-stepper { grid-template-columns: 1fr; }
-    }
-
-    .reg-step-pill {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 0.72rem;
-      line-height: 1.3;
+    .brand-title .brand-sub {
+      font-weight: 700;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .reg-step-pill strong {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--text);
-      margin-bottom: 2px;
+    .brand-badge {
+      background: var(--wangsit-navy);
+      color: var(--wangsit-gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      flex-shrink: 0;
     }
 
-    .reg-step-pill.active {
-      border-color: var(--wangsit-gold);
-      background: var(--wangsit-gold-soft);
-    }
-
-    .sheet-bullets {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      margin: 14px 0 18px;
-      font-size: 0.8rem;
-    }
-
-    .sheet-bullets li {
-      display: grid;
-      grid-template-columns: 16px 1fr;
-      gap: 8px;
-      align-items: start;
-    }
-
-    .sheet-bullets li::before {
-      content: "✓";
-      color: var(--wangsit-red);
-      font-weight: 900;
-    }
-
-    .sheet-footer-actions {
+    .topbar-actions {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
-      justify-content: flex-end;
-      padding-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn-gold-pill {
+      background: var(--wangsit-gold);
+      color: var(--wangsit-navy-dark);
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-gold-pill:hover {
+      background: var(--wangsit-gold-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold-pill:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .btn-secondary-soft {
       background: var(--surface-soft);
-      color: var(--text);
+      color: var(--wangsit-navy);
       border: 1px solid var(--line);
-      padding: 8px 14px;
-      border-radius: 999px;
       font-family: inherit;
-      font-weight: 800;
-      font-size: 0.75rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 9px 14px;
+      border-radius: 999px;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
 
-    .btn-secondary-soft:hover:not(:disabled) {
-      border-color: var(--wangsit-gold);
+    .btn-secondary-soft:hover {
+      background: #edf2f9;
     }
 
     .btn-secondary-soft:disabled {
-      opacity: 0.55;
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
-    .reg-form-grid {
-      display: grid;
-      gap: 12px;
-      margin-top: 12px;
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
     }
 
-    .reg-two-col {
+    .hero-card {
+      background: linear-gradient(135deg, var(--wangsit-navy) 0%, #143678 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 820px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(245, 184, 0, 0.18);
+      color: var(--wangsit-gold);
+      border: 1px solid rgba(245, 184, 0, 0.4);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.94rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-lead-box {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .quick-lead-box h3 {
+      font-size: 1rem;
+      color: var(--wangsit-navy);
+      margin-bottom: 6px;
+    }
+
+    .quick-lead-box p {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    /* Sections & Cards */
+    section.section-block {
+      padding: 18px 0 28px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      color: var(--wangsit-navy);
+    }
+
+    .section-head span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 16px;
     }
 
-    @media (max-width: 580px) {
-      .reg-two-col { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
 
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--wangsit-navy);
+      background: #eef3fc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--wangsit-navy);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .price-text {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--wangsit-navy);
+    }
+
+    /* Form & Modal */
     .reg-field-card {
       background: var(--surface-soft);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 13px 14px;
-      display: grid;
-      gap: 6px;
-      transition: border-color 0.15s ease;
-    }
-
-    .reg-field-card:focus-within {
-      border-color: var(--wangsit-gold);
-    }
-
-    .reg-field-card.hidden-field {
-      display: none;
+      padding: 12px 14px;
+      margin-bottom: 10px;
     }
 
     .reg-label {
-      font-size: 0.78rem;
+      display: block;
+      font-size: 0.73rem;
       font-weight: 800;
-      color: var(--text);
-      line-height: 1.35;
-    }
-
-    .reg-req {
-      color: var(--wangsit-red);
-      font-weight: 900;
+      color: var(--wangsit-navy);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
     .reg-help {
+      display: block;
       font-size: 0.73rem;
       color: var(--muted);
-      line-height: 1.45;
-      white-space: pre-line;
+      margin-bottom: 4px;
     }
 
-    .reg-input, .reg-textarea, .reg-select {
+    .reg-input {
       width: 100%;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
+      margin-bottom: 6px;
     }
 
-    .reg-textarea {
-      min-height: 80px;
-      resize: vertical;
+    .reg-input:last-child {
+      margin-bottom: 0;
     }
 
-    .reg-radio-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 2px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .reg-radio-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 12px;
-      cursor: pointer;
-    }
-
-    .reg-checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      line-height: 1.45;
-      cursor: pointer;
-    }
-
-    .reg-checkbox-row input {
-      width: 17px;
-      height: 17px;
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
-
-    .reg-file-meta {
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--text);
-      min-height: 18px;
-    }
-
-    .reg-file-meta.warn {
-      color: var(--wangsit-red);
+    .reg-input:focus {
+      outline: 2px solid rgba(11, 36, 84, 0.22);
+      border-color: var(--wangsit-navy);
     }
 
     .reg-drive-note {
-      background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 0.73rem;
-      color: var(--muted);
-      margin-top: 2px;
+      background: #eef4ff;
+      border: 1px solid #c7d9fa;
+      color: var(--wangsit-navy);
+      font-size: 0.78rem;
+      border-radius: 12px;
+      padding: 10px 12px;
     }
 
     .reg-status {
-      font-size: 0.78rem;
+      display: none;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 12px 14px;
-      border-radius: 13px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .reg-status.show { display: block; }
+    .reg-status.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .reg-status.err { background: var(--err-bg); color: var(--err-text); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 23, 56, 0.58);
+      backdrop-filter: blur(4px);
       display: none;
-      line-height: 1.5;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
     }
 
-    .reg-status.show {
-      display: block;
-    }
-
-    .reg-status.err {
-      background: var(--wangsit-red-soft);
-      color: var(--wangsit-red);
-      border: 1px solid rgba(217, 35, 46, 0.25);
-    }
-
-    .reg-status.ok {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border: 1px solid rgba(15, 81, 50, 0.22);
-    }
-
-    .reg-after-actions {
-      display: none;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .reg-after-actions.show {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    /* Profile Card, Badge & 3-Tab Superapp */
-    .profile-header-box {
-      margin-top: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(7, 23, 56, 0.28);
+    }
+
+    .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .modal-close-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.82rem;
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .profile-header-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
     }
 
     .profile-name-big {
-      font-size: 1rem;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.12rem;
       font-weight: 900;
-      color: var(--text);
+      color: var(--wangsit-navy);
     }
 
     .profile-sub-muted {
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .profile-badge-ok {
       background: var(--ok-bg);
       color: var(--ok-text);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
+    .profile-meta-grid {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .profile-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .profile-meta-row span {
+      color: var(--muted);
+    }
+
+    .profile-meta-row strong {
+      color: var(--wangsit-navy);
+      text-align: right;
+    }
+
+    /* 3-Tab Superapp */
     .superapp-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1774,7 +490,7 @@
 
     .superapp-tab-btn {
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 800;
       border: none;
       background: transparent;
@@ -1786,9 +502,9 @@
     }
 
     .superapp-tab-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(9, 30, 71, 0.1);
+      background: #ffffff;
+      color: var(--wangsit-navy);
+      box-shadow: 0 2px 8px rgba(9, 30, 71, 0.08);
     }
 
     .superapp-pane {
@@ -1800,32 +516,11 @@
       display: block;
     }
 
-    .profile-meta-grid {
-      display: grid;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 0.79rem;
-    }
-
-    .profile-meta-row {
-      background: var(--surface-soft);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .profile-meta-row span { color: var(--muted); font-weight: 700; }
-    .profile-meta-row strong { color: var(--text); text-align: right; }
-
     .subtest-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     @media (max-width: 500px) {
@@ -1838,14 +533,14 @@
       border-radius: 14px;
       padding: 12px 14px;
       margin-top: 10px;
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       display: grid;
       gap: 6px;
     }
 
     .tryout-avg-big {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 900;
       color: var(--wangsit-navy);
     }
@@ -1854,7 +549,7 @@
       display: grid;
       gap: 6px;
       margin-top: 10px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
     }
 
     .tryout-history-item {
@@ -1867,601 +562,212 @@
       gap: 8px;
     }
 
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+    .sheet-footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
     }
 
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-item { opacity: 1; transform: none; transition: none; }
-      .sheet-backdrop.open, .sheet-panel { animation: none; }
-      html { scroll-behavior: auto; }
-    }
-
-    .rg-hero-grid > *,
-    .floating-dock > * {
-      min-width: 0;
-    }
-
-    @media (orientation: landscape) and (max-height: 540px) {
-      .rg-hero {
-        padding: 22px 0 56px;
-      }
-      .rg-hero-title {
-        font-size: 1.55rem;
-      }
-      .topbar-inner {
-        padding: 8px 18px;
-      }
-    }
-
-    @media (min-width: 768px) and (orientation: landscape) {
-      .floating-dock {
-        grid-template-columns: repeat(5, 1fr);
-      }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 24px 0 36px;
     }
   </style>
 </head>
-<body id="top">
+<body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#top" class="brand">
-        <div class="logo-img-wrap">
-          <img src="logo-wangsit.jpg" alt="BIMBEL WANGSIT by Wangsit Om Jero" onerror="this.style.display='none';" />
-        </div>
-        <div>
-          <div class="brand-title">BIMBEL WANGSIT <span class="byline">by Wangsit Om Jero</span></div>
-          <div class="brand-sub">Bimbel Reguler, Karantina &amp; Tryout SNBT</div>
-        </div>
+    <div class="container topbar-inner">
+      <a href="#" class="brand-mark">
+        <span class="brand-badge">Superapp</span>
+        <span class="brand-title">BIMBEL WANGSIT <span class="brand-sub">by Wangsit Om Jero</span></span>
       </a>
-
-      <nav class="rg-nav" aria-label="Navigasi utama">
-        <a href="#top" class="rg-nav-link">Beranda</a>
-        <a href="#sec-program" class="rg-nav-link">Paket &amp; Biaya</a>
-        <a href="#sec-proof" class="rg-nav-link secondary-nav">Format &amp; Suasana</a>
-        <a href="#sec-tutor" class="rg-nav-link secondary-nav">Master Tutor</a>
-        <a href="#sec-faq" class="rg-nav-link">FAQ</a>
-      </nav>
-
-      <div class="actions">
-        <button type="button" class="btn-ghost-pill" id="theme-btn">Dark</button>
-        <button type="button" class="btn-ghost-pill" id="auth-topbar-btn" onclick="openAuthOrProfileModal(this)">
-          <span class="profile-dot" id="auth-status-dot" style="display:none;"></span>
-          <span id="auth-topbar-label">Masuk / Profil</span>
-        </button>
-        <button type="button" class="btn-gold-pill" onclick="openWaAdmin()">Chat Admin WA</button>
+      <div class="topbar-actions">
+        <button type="button" class="btn-secondary-soft" id="topbar-account-btn" onclick="openAccountModal()">Profil &amp; Akun</button>
+        <button type="button" class="btn-gold-pill" onclick="openRegistrationModal('Holiday Camp SNBT · 21–23 Des')">Daftar Sekarang</button>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="rg-hero">
-      <div class="rg-hero-grid">
-        <div>
-          <span class="hero-kicker-pill">SNBT 2027 Ready · BIMBEL WANGSIT by Wangsit Om Jero</span>
-          <h1 class="rg-hero-title">Taklukkan SNBT Dengan Pola Logika <span class="hl-gold">Bareng Om Jero</span></h1>
-          <p class="rg-hero-sub">
-            Bimbel rutin mingguan (offline di Dehoek Jakarta &amp; online tiap Minggu) sampai karantina hotel intensif. Akses &amp; daftar paket terbuka langsung tanpa wajib login.
-          </p>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="hero-kicker">UTBK-SNBT · HOLIDAY CAMP · BIMBEL RUTIN</span>
+            <h1>Taklukkan SNBT dengan Pola Soal Tajam &amp; Pantauan Terukur</h1>
+            <p>Satu ekosistem pendaftaran, status pembayaran &amp; bukti transfer, jadwal kelas, serta analisis skor tryout per subtes untuk siswa dan orang tua.</p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-gold-pill" onclick="openRegistrationModal('Holiday Camp SNBT · 21–23 Des')">Daftar Holiday Camp</button>
+              <button type="button" class="btn-secondary-soft" onclick="openAccountModal()">Buka Portal Peserta</button>
+            </div>
+          </div>
 
-          <div class="rg-lead-wrap">
-            <form class="rg-lead-bar" id="daftar-cepat" onsubmit="handleQuickLead(event)" novalidate>
-              <span class="rg-lead-prefix">+62</span>
-              <input type="tel" id="lead-phone" class="rg-lead-input" placeholder="812xxxxxxxx (nomor WA siswa/ortu)" oninput="clearLeadFeedback()" required />
-              <button type="submit" class="rg-lead-submit">Gas Chat WA &gt;</button>
+          <div class="quick-lead-box">
+            <h3>Konsultasi Cepat via WA</h3>
+            <p>Tinggalkan nomor WhatsApp aktif untuk info kuota, skema cicilan, atau promo terbaru.</p>
+            <form id="quick-lead-form" onsubmit="handleQuickLeadSubmit(event)">
+              <input type="text" name="website_url" style="display:none;" tabindex="-1" autocomplete="off" />
+              <input type="tel" id="ql-phone" class="reg-input" placeholder="08xxxxxxxxxx" required />
+              <select id="ql-pkg" class="reg-input">
+                <option value="Holiday Camp SNBT · 21–23 Des">Holiday Camp SNBT · 21–23 Des</option>
+                <option value="Bimbel Rutin Mingguan (Offline/Online)">Bimbel Rutin Mingguan (Offline/Online)</option>
+                <option value="Konsultasi Target PTN &amp; Jurusan">Konsultasi Target PTN &amp; Jurusan</option>
+              </select>
+              <button type="submit" class="btn-gold-pill" id="ql-submit-btn" style="width:100%;">Kirim Info WA</button>
+              <div class="reg-status" id="ql-status" role="status" aria-live="polite"></div>
             </form>
-            <div class="rg-lead-feedback" id="lead-feedback" role="status" aria-live="polite">
-              Langsung terhubung ke WA Admin untuk info jadwal dan kuota program.
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-visual-card">
-          <div class="hv-top">
-            <span class="hv-tag">WHY WANGSIT?</span>
-            <span style="font-size:0.73rem; color:#ffd62e; font-weight:800;">Anti Hafalan Kosong</span>
-          </div>
-          <ul class="hv-list">
-            <li>
-              <span class="hv-num">01</span>
-              <div>
-                <div class="hv-item-title">Bedah Pola Soal Khas Om Jero</div>
-                <div class="hv-item-desc">Fokus logika &amp; struktur jebakan soal, bukan rumus bertele-tele.</div>
-              </div>
-            </li>
-            <li>
-              <span class="hv-num">02</span>
-              <div>
-                <div class="hv-item-title">Mingguan Fleksibel &amp; Karantina Camp</div>
-                <div class="hv-item-desc">Pilih sesi Minggu (Dehoek / online) atau karantina intensif.</div>
-              </div>
-            </li>
-            <li>
-              <span class="hv-num">03</span>
-              <div>
-                <div class="hv-item-title">Tryout &amp; Pemetaan Jurusan</div>
-                <div class="hv-item-desc">Cek progres skor berkala biar target PTN makin realistis.</div>
-              </div>
-            </li>
-            <li>
-              <span class="hv-num">04</span>
-              <div>
-                <div class="hv-item-title">Login Opsional · Daftar Bebas</div>
-                <div class="hv-item-desc">Bisa daftar paket langsung sebagai tamu atau cek profil jika sudah login.</div>
-              </div>
-            </li>
-          </ul>
-          <a href="#sec-program" class="btn-gold-pill" style="width:100%; text-align:center;">
-            Eksplor Paket Program →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <div class="floating-dock-wrap">
-      <div class="floating-dock">
-        <a href="#sec-program" class="dock-item" onclick="selectPkgSlide('holiday')">
-          <div class="dock-ico" style="background:#d9232e; color:#ffffff;">SNBT</div>
-          <div class="dock-text">Holiday Camp Intensif</div>
-        </a>
-        <a href="#sec-program" class="dock-item" onclick="selectPkgSlide('rutin')">
-          <div class="dock-ico" style="background:#0f766e; color:#ffffff;">REG</div>
-          <div class="dock-text">Bimbel Rutin (Minggu)</div>
-        </a>
-        <span class="dock-item dock-disabled" aria-disabled="true">
-          <div class="dock-ico" style="background:#64748b; color:#ffffff;">SOON</div>
-          <div class="dock-text">Supercamp (Coming Soon)</div>
-        </span>
-        <a href="#sec-tutor" class="dock-item">
-          <div class="dock-ico" style="background:#f5b800; color:#071738;">JERO</div>
-          <div class="dock-text">Tutor &amp; Mentor Inti</div>
-        </a>
-        <a href="#sec-faq" class="dock-item">
-          <div class="dock-ico" style="background:#d9232e; color:#ffd62e;">FAQ</div>
-          <div class="dock-text">Tanya Jawab Program</div>
-        </a>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <section class="sec-block" id="sec-program">
-        <div class="sec-header-row">
-          <h2 class="sec-h2">⚡ Etalase Paket &amp; Biaya <span class="accent-red">Pejuang SNBT</span></h2>
-          <div class="carousel-nav-group">
-            <span class="carousel-hint">Geser paket →</span>
-            <button type="button" class="carousel-btn" id="carousel-prev-btn" onclick="scrollPaketCarousel(-1)" aria-label="Paket sebelumnya">‹</button>
-            <button type="button" class="carousel-btn" id="carousel-next-btn" onclick="scrollPaketCarousel(1)" aria-label="Paket berikutnya">›</button>
-          </div>
-        </div>
-
-        <div class="paket-carousel" id="paket-carousel">
-          <div class="paket-card reveal-item" data-pkg-key="holiday">
-            <div>
-              <div class="pk-head-row">
-                <span class="pk-top-tag">21–23 Des · Kebayoran Park Hotel</span>
-                <span class="pk-badge-fit">2 Pilihan Kamar</span>
-              </div>
-              <div class="pk-subbrand">BIMBEL WANGSIT · Holiday Camp</div>
-              <h3 class="pk-title">Holiday Camp &amp; Tryout SNBT</h3>
-              <div class="pk-price">Rp 2.800.000 – Rp 3.200.000</div>
-              <p class="pk-desc">Karantina liburan 3 hari 2 malam. Bebas pilih sekamar sendiri (Rp 3,2 jt) atau sharing berdua (Rp 2,8 jt/peserta).</p>
-              <div class="pk-chip-row">
-                <span class="pk-mini-chip">Sharing Rp 2,8 Jt</span>
-                <span class="pk-mini-chip">Sendiri Rp 3,2 Jt</span>
-                <span class="pk-mini-chip chip-accent">Angsuran 50% &lt; Tgl 17</span>
-              </div>
-              <button type="button" class="pk-detail-trigger" onclick="openPackageSheet('holiday', 'sharing', this)">
-                <span>Pilih kamar &amp; lihat rincian fasilitas</span>
-                <span>Buka →</span>
-              </button>
-            </div>
-            <div class="pk-foot">
-              <span>Full Board · Opsi DP 50%</span>
-              <div class="pk-foot-actions">
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar →</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="paket-card reveal-item" data-pkg-key="rutin">
-            <div>
-              <div class="pk-head-row">
-                <span class="pk-top-tag">Bimbel Bulanan · Tiap Minggu</span>
-                <span class="pk-badge-fit">Offline &amp; Online</span>
-              </div>
-              <div class="pk-subbrand">Ritme Konsisten Tiap Pekan</div>
-              <h3 class="pk-title">Bimbel Rutin (Offline &amp; Online)</h3>
-              <div class="pk-price">Rp 1.500.000 – Rp 2.000.000 / bln</div>
-              <p class="pk-desc">Bimbingan belajar rutin tiap hari Minggu. Pilih kelas tatap muka Offline di Dehoek (Rp 2 jt) atau Online (Rp 1,5 jt).</p>
-              <div class="pk-chip-row">
-                <span class="pk-mini-chip">Offline Rp 2 Jt</span>
-                <span class="pk-mini-chip">Online Rp 1,5 Jt</span>
-                <span class="pk-mini-chip">Tiap Minggu</span>
-              </div>
-              <button type="button" class="pk-detail-trigger" onclick="openPackageSheet('rutin', 'offline', this)">
-                <span>Pilih Offline/Online &amp; lihat benefit</span>
-                <span>Buka →</span>
-              </button>
-            </div>
-            <div class="pk-foot">
-              <span>Per Bulan / Anak</span>
-              <div class="pk-foot-actions">
-                <button type="button" class="pk-foot-cta" onclick="openRegistrationPage('rutin', 'offline', this)">Daftar →</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="paket-card is-coming-soon reveal-item" aria-disabled="true">
-            <div>
-              <div class="pk-head-row">
-                <span class="pk-top-tag">Coming Soon</span>
-                <span class="pk-badge-fit">Segera Dibuka</span>
-              </div>
-              <div class="pk-subbrand">BIMBEL WANGSIT · Supercamp</div>
-              <h3 class="pk-title">Supercamp Intensif Jelang UTBK</h3>
-              <div class="pk-price">*</div>
-              <p class="pk-desc">Program karantina lanjutan dengan drilling soal intensif &amp; klinik analisis skor.</p>
-              <div class="pk-chip-row">
-                <span class="pk-mini-chip">Drilling HOTS</span>
-                <span class="pk-mini-chip">Klinik Skor</span>
-                <span class="pk-mini-chip">Strategi Prodi</span>
-              </div>
-              <button type="button" class="pk-detail-trigger" disabled aria-disabled="true">
-                <span>Pendaftaran belum dibuka</span>
-                <span>Coming Soon</span>
-              </button>
-            </div>
-            <div class="pk-foot">
-              <span>Coming Soon</span>
-              <div class="pk-foot-actions">
-                <button type="button" class="pk-foot-cta" disabled aria-disabled="true">Coming Soon</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="paket-card is-coming-soon reveal-item" aria-disabled="true">
-            <div>
-              <div class="pk-head-row">
-                <span class="pk-top-tag">Coming Soon</span>
-                <span class="pk-badge-fit">Segera Dibuka</span>
-              </div>
-              <div class="pk-subbrand">BIMBEL WANGSIT · Tryout</div>
-              <h3 class="pk-title">Tryout CBT &amp; Analisis Jurusan</h3>
-              <div class="pk-price">*</div>
-              <p class="pk-desc">Simulasi berwaktu berbasis pola SNBT lengkap dengan pemetaan peluang jurusan.</p>
-              <div class="pk-chip-row">
-                <span class="pk-mini-chip">Sistem Berwaktu</span>
-                <span class="pk-mini-chip">Rapor Subtes</span>
-                <span class="pk-mini-chip">Arah Jurusan</span>
-              </div>
-              <button type="button" class="pk-detail-trigger" disabled aria-disabled="true">
-                <span>Jadwal &amp; sesi segera diumumkan</span>
-                <span>Coming Soon</span>
-              </button>
-            </div>
-            <div class="pk-foot">
-              <span>Coming Soon</span>
-              <div class="pk-foot-actions">
-                <button type="button" class="pk-foot-cta" disabled aria-disabled="true">Coming Soon</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="paket-card is-locked-soldout reveal-item" aria-disabled="true">
-            <div>
-              <div class="pk-head-row">
-                <span class="pk-top-tag">Terkunci · Slot Habis</span>
-                <span class="pk-badge-fit">Kuota Penuh</span>
-              </div>
-              <div class="pk-subbrand">BIMBEL WANGSIT · Modul</div>
-              <h3 class="pk-title">Paket Modul &amp; Bedah Pola Soal</h3>
-              <div class="pk-price">*</div>
-              <p class="pk-desc">Materi ringkas khas Wangsit untuk melatih pengenalan pola &amp; ketepatan waktu.</p>
-              <div class="pk-chip-row">
-                <span class="pk-mini-chip">Pola Soal Inti</span>
-                <span class="pk-mini-chip">Latihan Bertingkat</span>
-                <span class="pk-mini-chip">Trik Ringkas</span>
-              </div>
-              <button type="button" class="pk-detail-trigger" disabled aria-disabled="true">
-                <span>Slot habis / akses dikunci</span>
-                <span>Terkunci</span>
-              </button>
-            </div>
-            <div class="pk-foot">
-              <span>Slot Habis</span>
-              <div class="pk-foot-actions">
-                <button type="button" class="pk-foot-cta" disabled aria-disabled="true">Slot Habis</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="carousel-dots" id="paket-dots" aria-label="Navigasi halaman etalase paket">
-          <button type="button" class="c-dot active" onclick="goToPaketSlide(0)" aria-label="Paket 1"></button>
-          <button type="button" class="c-dot" onclick="goToPaketSlide(1)" aria-label="Paket 2"></button>
-          <button type="button" class="c-dot" onclick="goToPaketSlide(2)" aria-label="Paket 3"></button>
-          <button type="button" class="c-dot" onclick="goToPaketSlide(3)" aria-label="Paket 4"></button>
-          <button type="button" class="c-dot" onclick="goToPaketSlide(4)" aria-label="Paket 5"></button>
-        </div>
-      </section>
-
-      <section class="sec-block" id="sec-milestone">
-        <div class="bento-grid">
-          <div class="bento-card bento-span-7 reveal-item">
-            <div class="bento-kicker">Milestone &amp; Rekam Jejak</div>
-            <div class="bento-stat-pill">Buku Pola Soal → Rutin Mingguan → Karantina Camp</div>
-            <h3 class="bento-title">Evolusi Belajar BIMBEL WANGSIT by Wangsit Om Jero</h3>
-            <div class="story-list">
-              <div><strong>1. Berawal dari Buku &amp; Pola Soal:</strong> Tumbuh dari seri buku dan pembahasan soal SNBT karya Om Jero yang menekankan logika ketimbang hafalan rumus semata.</div>
-              <div><strong>2. Rutin &amp; Karantina:</strong> Selain sesi rutin tiap hari Minggu (offline Dehoek Jakarta &amp; online), tersedia karantina intensif seperti Holiday Camp dan Supercamp.</div>
-              <div><strong>3. Sistem Pembinaan Terpadu:</strong> Memadukan bedah materi, evaluasi tryout, diskusi kelompok kecil, dan pengelolaan kegiatan yang tertib.</div>
-            </div>
-          </div>
-
-          <div class="bento-card bento-span-5 reveal-item">
-            <div class="bento-kicker">Keunggulan Inti</div>
-            <div class="bento-stat-pill">Logic Over Rote Memorization</div>
-            <h3 class="bento-title">Kenapa Cocok Buat Pejuang SNBT?</h3>
-            <div class="story-list">
-              <div><strong>Fokus Pola &amp; Jebakan:</strong> Kenali pola soal biar eksekusi makin tajam dan hemat waktu.</div>
-              <div><strong>Fleksibel Sesuai Fase:</strong> Bisa jaga ritme mingguan atau gas karantina di momen krusial.</div>
-              <div><strong>Evaluasi Berbasis Data:</strong> Skor tryout jadi pijakan perbaikan subtes &amp; rasionalisasi prodi.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec-block" id="sec-proof">
-        <div class="sec-header-row">
-          <h2 class="sec-h2">📌 Format Belajar, Fasilitas &amp; <span class="accent-red">Suasana Program</span></h2>
-        </div>
-        <div class="proof-grid">
-          <div class="proof-card reveal-item">
-            <div>
-              <span class="proof-slot-tag">Karantina 21–23 Des · Kebayoran Park Hotel</span>
-              <div class="proof-title">Belajar Intensif &amp; Akomodasi Terarah</div>
-              <p class="proof-text">
-                Dirancang untuk memaksimalkan fokus siswa selama masa libur sekolah dengan jadwal terstruktur dan pengawasan panitia.
-              </p>
-              <ul class="proof-bullets">
-                <li>Opsi kamar Twin Sharing (Rp 2,8 jt) atau Single Room (Rp 3,2 jt)</li>
-                <li>Full board makan &amp; sesi bedah pola soal + tryout</li>
-                <li>Bisa angsuran DP 50% sebelum tanggal 17 Desember</li>
-              </ul>
-            </div>
-            <div class="proof-meta">Lokasi: Kebayoran Park Hotel</div>
-          </div>
-
-          <div class="proof-card reveal-item">
-            <div>
-              <span class="proof-slot-tag">Sesi Rutin Tiap Hari Minggu</span>
-              <div class="proof-title">Konsistensi Mingguan Tanpa Tumpuk Materi</div>
-              <p class="proof-text">
-                Menjaga ritme latihan tiap pekan agar siswa terbiasa membaca tipe soal SNBT bertahap sepanjang bulan.
-              </p>
-              <ul class="proof-bullets">
-                <li>Offline di Dehoek Jakarta (Rp 2 jt/bln) atau Online (Rp 1,5 jt/bln)</li>
-                <li>Pembahasan pola soal &amp; diskusi kelompok kecil</li>
-                <li>Cocok untuk siswa aktif sekolah maupun gap year</li>
-              </ul>
-            </div>
-            <div class="proof-meta">Jadwal: Tiap Hari Minggu (4x sesi/bulan)</div>
-          </div>
-
-          <div class="proof-card reveal-item">
-            <div>
-              <span class="proof-slot-tag">Alur Pendaftaran &amp; Konfirmasi Cepat</span>
-              <div class="proof-title">Terdata Rapi &amp; Langsung Terhubung Admin</div>
-              <p class="proof-text">
-                Setelah isi form dan unggah foto diri, data peserta langsung masuk rekap panitia dan siap dikonfirmasi via WA.
-              </p>
-              <ul class="proof-bullets">
-                <li>Foto otomatis diringkas agar kirim di HP/tablet lebih lancar</li>
-                <li>Pesan konfirmasi WA &amp; ringkasan siap salin terisi otomatis</li>
-                <li>Portal Superapp 3 tab untuk bukti bayar, jadwal &amp; skor tryout</li>
-              </ul>
-            </div>
-            <div class="proof-meta">WA Admin: 0899-9327-082</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-section" id="sec-tutor">
-        <h2 class="mt-heading">Kenalan dengan para Master Tutor berpengalaman</h2>
-        <p class="mt-sub">Dibimbing langsung oleh Om Jero dan tim pengajar spesialis subtes SNBT</p>
-
-        <div class="mt-grid">
-          <div class="mt-card reveal-item">
-            <div class="mt-avatar-ring">
-              <div class="mt-avatar-inner" style="background:#d9232e;">OJ</div>
-            </div>
-            <div class="mt-name">Om Jero</div>
-            <div class="mt-role">Lead Tutor &amp; Penulis Utama Wangsit</div>
-            <div class="mt-exp-label">Fokus &amp; pendekatan pembinaan</div>
-            <ul class="mt-exp-list">
-              <li><span class="mt-check">✓</span><span>Penyusun utama seri buku &amp; kerangka bedah soal Bimbel Wangsit</span></li>
-              <li><span class="mt-check">✓</span><span>Membimbing strategi penalaran dan cara cepat membaca tipe soal SNBT</span></li>
-              <li><span class="mt-check">✓</span><span>Berpengalaman mendampingi siswa lintas angkatan menuju berbagai PTN</span></li>
-            </ul>
-          </div>
-
-          <div class="mt-card reveal-item">
-            <div class="mt-avatar-ring">
-              <div class="mt-avatar-inner">PK</div>
-            </div>
-            <div class="mt-name">Tim Kuantitatif &amp; PU</div>
-            <div class="mt-role">Master Tutor Penalaran Umum &amp; Kuantitatif</div>
-            <div class="mt-exp-label">Fokus &amp; pendekatan pembinaan</div>
-            <ul class="mt-exp-list">
-              <li><span class="mt-check">✓</span><span>Mengampu subtes Penalaran Umum, Pengetahuan Kuantitatif &amp; Penalaran Matematika</span></li>
-              <li><span class="mt-check">✓</span><span>Melatih ketelitian hitung, logika hubungan kuantitatif, dan pemodelan soal</span></li>
-              <li><span class="mt-check">✓</span><span>Mendampingi sesi diskusi &amp; klinik soal untuk meluruskan miskonsepsi</span></li>
-            </ul>
-          </div>
-
-          <div class="mt-card reveal-item">
-            <div class="mt-avatar-ring">
-              <div class="mt-avatar-inner">LB</div>
-            </div>
-            <div class="mt-name">Tim Literasi &amp; Bacaan</div>
-            <div class="mt-role">Master Tutor Literasi B. Indonesia &amp; Inggris</div>
-            <div class="mt-exp-label">Fokus &amp; pendekatan pembinaan</div>
-            <ul class="mt-exp-list">
-              <li><span class="mt-check">✓</span><span>Mengampu PPU, PBM, Literasi Bahasa Indonesia &amp; Literasi Bahasa Inggris</span></li>
-              <li><span class="mt-check">✓</span><span>Melatih teknik membaca cepat, menemukan gagasan utama, dan menyaring opsi</span></li>
-              <li><span class="mt-check">✓</span><span>Membantu evaluasi hasil tryout serta diskusi pemilihan program studi</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <section class="faq-band" id="sec-faq">
-      <div class="faq-inner">
-        <h2 class="faq-title">Frequently Asking <span>Question</span></h2>
-        <div class="faq-list">
-          <div class="faq-item open">
-            <button type="button" class="faq-q" onclick="toggleFaq(this)">
-              <span>Bagaimana jadwal, lokasi, dan biaya Bimbel Rutin offline maupun online?</span>
-              <span class="faq-chev">▾</span>
-            </button>
-            <div class="faq-a">
-              Bimbel Rutin diadakan tiap hari Minggu (seminggu sekali) dengan dua pilihan kelas: Tatap muka Offline di Dehoek Jakarta seharga Rp 2.000.000/bulan/anak, atau kelas Online seharga Rp 1.500.000/bulan/anak.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" onclick="toggleFaq(this)">
-              <span>Apa saja pilihan kamar dan opsi pembayaran di Holiday Camp SNBT?</span>
-              <span class="faq-chev">▾</span>
-            </button>
-            <div class="faq-a">
-              Holiday Camp (21–23 Desember 2026 di Kebayoran Park Hotel) memiliki 2 opsi kamar: Sharing berdua seharga Rp 2.800.000/peserta dan Sekamar sendiri (Single Room) seharga Rp 3.200.000/peserta. Tersedia opsi angsuran bayar 50% sebelum tanggal 17 Desember.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" onclick="toggleFaq(this)">
-              <span>Apakah login wajib kalau mau daftar atau ambil paket?</span>
-              <span class="faq-chev">▾</span>
-            </button>
-            <div class="faq-a">
-              Tidak wajib. Pengunjung tanpa login tetap bisa melihat paket, mendaftar paket, dan menghubungi WA Admin penuh. Fitur login/profil Superapp bersifat opsional untuk melihat status verifikasi, mengunggah bukti transfer, mengecek jadwal/materi, dan menyimpan analisis skor tryout 7 subtes.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-q" onclick="toggleFaq(this)">
-              <span>Bagaimana sistem pengawasan dan keamanan peserta selama program berlangsung?</span>
-              <span class="faq-chev">▾</span>
-            </button>
-            <div class="faq-a">
-              Peserta didampingi oleh tim pengajar dan panitia dengan jadwal kegiatan yang jelas, aturan area/jam belajar yang terarah, serta perhatian terhadap kenyamanan dan keselamatan selama berada di lokasi.
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="rg-footer">
-      <div class="footer-grid">
-        <div>
-          <div class="ft-head">BIMBEL WANGSIT by Wangsit Om Jero</div>
-          <p style="line-height:1.6;">
-            Bimbel rutin mingguan (Dehoek Jakarta &amp; online), karantina intensif, dan tryout SNBT terkurasi dalam ekosistem BIMBEL WANGSIT by Wangsit Om Jero.
-          </p>
+    <section class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <h2>Program Unggulan</h2>
+          <span>Pilih program yang paling sesuai dengan ritme belajarmu</span>
         </div>
+        <div class="grid-2">
+          <article class="card">
+            <div>
+              <span class="card-tag">INTENSIF KARANTINA</span>
+              <h3>Holiday Camp SNBT (21–23 Des · Kebayoran Park Hotel)</h3>
+              <p>Pembahasan intensif pola soal, bedah strategi subtes, dan pendampingan fokus target PTN/jurusan.</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="price-text">Mulai Rp 1.400.000 (DP 50%)</span>
+              <button type="button" class="btn-gold-pill" onclick="openRegistrationModal('Holiday Camp SNBT · 21–23 Des')">Pilih Paket</button>
+            </div>
+          </article>
 
-        <div>
-          <div class="ft-head">Paket &amp; Program</div>
-          <ul class="ft-links">
-            <li><a href="#sec-program" onclick="selectPkgSlide('holiday')">Holiday Camp SNBT</a></li>
-            <li><a href="#sec-program" onclick="selectPkgSlide('rutin')">Bimbel Rutin (Minggu)</a></li>
-            <li><span class="ft-muted">Supercamp Intensif (Coming Soon)</span></li>
-            <li><span class="ft-muted">Tryout CBT &amp; Analisis (Coming Soon)</span></li>
-            <li><span class="ft-muted">Modul &amp; Bedah Pola (Slot Habis)</span></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="ft-head">Tentang Wangsit</div>
-          <ul class="ft-links">
-            <li><a href="#sec-milestone">Bento &amp; Rekam Jejak</a></li>
-            <li><a href="#sec-proof">Format &amp; Suasana</a></li>
-            <li><a href="#sec-tutor">Master Tutor &amp; Om Jero</a></li>
-            <li><a href="#sec-faq">Pertanyaan Umum (FAQ)</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="ft-head">Kontak &amp; Navigasi</div>
-          <ul class="ft-links">
-            <li><a href="#daftar-cepat" onclick="openWaAdmin()">WA Admin: 0899-9327-082</a></li>
-            <li><a href="#top">Kembali ke Atas ↑</a></li>
-          </ul>
+          <article class="card">
+            <div>
+              <span class="card-tag">MINGGUAN BERKELANJUTAN</span>
+              <h3>Bimbel Rutin Mingguan (Tiap Minggu · Offline Dehoek / Online)</h3>
+              <p>Latihan rutin 7 subtes UTBK-SNBT, evaluasi progres skor berkala, dan pendampingan rasionalisasi pilihan.</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="price-text">Fleksibel Bulanan / Paket</span>
+              <button type="button" class="btn-secondary-soft" onclick="openRegistrationModal('Bimbel Rutin Mingguan (Offline/Online)')">Daftar Program</button>
+            </div>
+          </article>
         </div>
       </div>
-    </footer>
+    </section>
   </main>
 
-  <div class="sticky-bottom-bar" id="sticky-bottom-bar" aria-label="Aksi cepat pendaftaran">
-    <div class="sticky-bottom-inner">
-      <div class="sticky-price-meta">
-        <div class="sticky-price-label">BIMBEL WANGSIT by Wangsit Om Jero</div>
-        <div class="sticky-price-val">Siap Daftar SNBT 2027</div>
+  <!-- Modal Pendaftaran -->
+  <div class="modal-backdrop" id="reg-modal" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3 style="color:var(--wangsit-navy);">Form Pendaftaran Peserta</h3>
+        <button type="button" class="modal-close-btn" onclick="closeRegistrationModal()">Tutup ✕</button>
       </div>
-      <div class="sticky-actions">
-        <button type="button" class="btn-gold-pill" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar Sekarang →</button>
-      </div>
+
+      <form id="full-reg-form" onsubmit="handleFullRegistrationSubmit(event)">
+        <input type="text" name="website_url" style="display:none;" tabindex="-1" autocomplete="off" />
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-fullname">Nama Lengkap Peserta *</label>
+          <input type="text" id="reg-fullname" class="reg-input" required />
+
+          <label class="reg-label" for="reg-nickname">Nama Panggilan</label>
+          <input type="text" id="reg-nickname" class="reg-input" />
+
+          <label class="reg-label" for="reg-school">Asal Sekolah *</label>
+          <input type="text" id="reg-school" class="reg-input" required />
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-wa">No. WhatsApp Peserta *</label>
+          <input type="tel" id="reg-wa" class="reg-input" placeholder="08xxxxxxxxxx" required />
+
+          <label class="reg-label" for="reg-email">Email Aktif (Untuk Akses Portal Peserta) *</label>
+          <input type="email" id="reg-email" class="reg-input" placeholder="nama@email.com" required />
+
+          <label class="reg-label" for="reg-gender">Jenis Kelamin *</label>
+          <select id="reg-gender" class="reg-input" required>
+            <option value="">Pilih jenis kelamin</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-pkg">Paket Dipilih *</label>
+          <select id="reg-pkg" class="reg-input" required>
+            <option value="Holiday Camp SNBT · 21–23 Des">Holiday Camp SNBT · 21–23 Des</option>
+            <option value="Bimbel Rutin Mingguan (Offline/Online)">Bimbel Rutin Mingguan (Offline/Online)</option>
+          </select>
+
+          <label class="reg-label" for="reg-promo">Skema Pembayaran / Promo *</label>
+          <select id="reg-promo" class="reg-input" required>
+            <option value="Lunas 100%">Lunas 100%</option>
+            <option value="Angsuran 50% (Sisa Sebelum Tgl 17)">Angsuran 50% (Sisa Sebelum Tgl 17)</option>
+          </select>
+
+          <label class="reg-label" for="reg-nominal">Nominal Pembayaran Saat Ini (Rp) *</label>
+          <input type="number" id="reg-nominal" class="reg-input" min="0" step="1000" value="2800000" required />
+
+          <label class="reg-label" for="reg-roommate">Request Teman Kamar (Opsional)</label>
+          <input type="text" id="reg-roommate" class="reg-input" placeholder="-" />
+
+          <label class="reg-label" for="reg-major">Kampus &amp; Jurusan Impian *</label>
+          <input type="text" id="reg-major" class="reg-input" placeholder="Cth: UI - Ilmu Komputer / ITB - STEI" required />
+        </div>
+
+        <div class="reg-field-card">
+          <label class="reg-label" for="reg-photo">Pas Foto / Foto Diri (Opsional, Maks. 5 MB)</label>
+          <input type="file" id="reg-photo" class="reg-input" accept=".jpg,.jpeg,.png,.webp,image/*" />
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;margin-top:8px;">
+            <input type="checkbox" id="reg-agree" required />
+            <span>Saya menyatakan data yang diisi benar dan menyetujui ketentuan program BIMBEL WANGSIT by Wangsit Om Jero.</span>
+          </label>
+        </div>
+
+        <div class="reg-drive-note">
+          Setelah terdaftar, lu bisa langsung masuk ke <strong>Profil &amp; Akun</strong> pakai email + 4 digit terakhir No. WA untuk unggah bukti transfer, refresh status verifikasi, dan hitung analisis skor tryout.
+        </div>
+
+        <div class="reg-status" id="reg-status" role="status" aria-live="polite"></div>
+
+        <div class="sheet-footer-actions">
+          <button type="button" class="btn-secondary-soft" onclick="closeRegistrationModal()">Batal</button>
+          <button type="submit" class="btn-gold-pill" id="reg-submit-btn">Kirim Pendaftaran</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- Login / User Profile Superapp Modal (3 Tabs) -->
-  <div class="sheet-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" onclick="handleBackdropClick(event, 'account-modal')">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <div>
-          <div style="font-size:0.7rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;" id="account-modal-kicker">Opsional · Akses Akun</div>
-          <h3 class="sheet-title" id="account-modal-title">Masuk ke Portal Peserta</h3>
-        </div>
-        <button type="button" class="sheet-close-btn" onclick="closeAccountModal()" aria-label="Tutup modal akun">✕</button>
+  <!-- Modal Profil & 3-Tab Superapp -->
+  <div class="modal-backdrop" id="account-modal" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3 style="color:var(--wangsit-navy);">Portal Superapp Peserta</h3>
+        <button type="button" class="modal-close-btn" onclick="closeAccountModal()">Tutup ✕</button>
       </div>
 
-      <!-- Login View -->
       <div id="login-view-box">
-        <p class="pk-desc" style="margin-top:10px;">
-          Login bersifat <strong>opsional</strong>—kamu tetap bisa akses &amp; daftar paket langsung tanpa login. Jika sudah mendaftar, masuk pakai <strong>Email + 4 digit terakhir No. WA</strong> (atau PIN jika tersedia).
-        </p>
-
-        <form id="wangsit-login-form" class="reg-form-grid" onsubmit="handleUserLogin(event)" novalidate>
+        <form id="account-login-form" onsubmit="handleAccountLogin(event)">
           <div class="reg-field-card">
-            <label class="reg-label" for="login-email">Email Terdaftar <span class="reg-req">*</span></label>
+            <label class="reg-label" for="login-email">Email Terdaftar</label>
             <input type="email" id="login-email" class="reg-input" placeholder="nama@email.com" required />
+
+            <label class="reg-label" for="login-pin">4 Digit Terakhir No. WA / PIN</label>
+            <input type="text" id="login-pin" class="reg-input" placeholder="Cth: 1234" required />
           </div>
-
-          <div class="reg-field-card">
-            <label class="reg-label" for="login-secret">4 Digit Terakhir No. WA / PIN <span class="reg-req">*</span></label>
-            <input type="text" id="login-secret" class="reg-input" placeholder="Contoh: 7082 atau PIN" required />
-            <div class="reg-help">Default: 4 digit terakhir nomor WhatsApp yang terdaftar.</div>
-          </div>
-
-          <div class="reg-status" id="login-status-box" role="status" aria-live="polite"></div>
-
+          <div class="reg-status" id="login-status" role="status" aria-live="polite"></div>
           <div class="sheet-footer-actions">
-            <button type="button" class="btn-secondary-soft" onclick="closeAccountModal()">Lanjut Tanpa Login</button>
-            <button type="submit" class="btn-gold-pill" id="login-submit-btn">Masuk →</button>
+            <button type="submit" class="btn-gold-pill" id="login-submit-btn">Masuk ke Superapp</button>
           </div>
         </form>
       </div>
 
-      <!-- Profile Superapp View (3 Tabs) -->
       <div id="profile-view-box" style="display:none;">
         <div class="profile-header-box">
           <div>
@@ -2594,196 +900,9 @@
     </div>
   </div>
 
-  <!-- Package Detail Bottom Sheet Drawer -->
-  <div class="sheet-backdrop" id="pkg-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onclick="handleBackdropClick(event, 'pkg-sheet')">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <div>
-          <div style="font-size:0.7rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;" id="sheet-kicker">Rincian Paket</div>
-          <h3 class="sheet-title" id="sheet-title">Nama Paket</h3>
-        </div>
-        <button type="button" class="sheet-close-btn" onclick="closePackageSheet()" aria-label="Tutup rincian">✕</button>
-      </div>
-
-      <div class="variant-picker-box" id="sheet-variant-box">
-        <span class="variant-picker-label" id="sheet-variant-label">Pilih Opsi Paket</span>
-        <div class="variant-grid-2" id="sheet-variant-options"></div>
-      </div>
-
-      <div class="pk-price" id="sheet-price" style="margin-top:12px;">Rp 0</div>
-      <p class="pk-desc" id="sheet-desc" style="margin-bottom:4px;"></p>
-
-      <div class="installment-banner" id="sheet-installment-note" style="display:none;"></div>
-
-      <ul class="sheet-bullets" id="sheet-bullets"></ul>
-      <div class="sheet-footer-actions">
-        <button type="button" class="btn-gold-pill" id="sheet-reg-btn">Lanjut Form Pendaftaran →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Dedicated Registration Page Modal -->
-  <div class="sheet-backdrop" id="reg-page-modal" role="dialog" aria-modal="true" aria-labelledby="reg-page-title" onclick="handleBackdropClick(event, 'reg-page-modal')">
-    <div class="sheet-panel reg-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <div>
-          <div style="font-size:0.7rem; font-weight:800; color:var(--wangsit-red); text-transform:uppercase;" id="reg-selected-pkg-badge">Paket Terpilih</div>
-          <h3 class="sheet-title" id="reg-page-title">Formulir Pendaftaran Peserta</h3>
-        </div>
-        <button type="button" class="sheet-close-btn" onclick="closeRegistrationPage()" aria-label="Tutup halaman pendaftaran">✕</button>
-      </div>
-
-      <div class="reg-stepper" aria-label="Alur pendaftaran">
-        <div class="reg-step-pill active">
-          <strong>1. Isi Data Peserta</strong>
-          <span>Lengkapi identitas &amp; pilihan prodi</span>
-        </div>
-        <div class="reg-step-pill">
-          <strong>2. Kompres &amp; Upload Foto</strong>
-          <span>Otomatis diringkas lalu ke Drive</span>
-        </div>
-        <div class="reg-step-pill">
-          <strong>3. Rekap Spreadsheet</strong>
-          <span>Langsung masuk satu sheet dengan lead</span>
-        </div>
-      </div>
-
-      <form id="wangsit-reg-form" class="reg-form-grid" onsubmit="handleRegistrationSubmit(event)" novalidate>
-        <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
-          <label for="reg-website-hp">Website</label>
-          <input type="text" id="reg-website-hp" name="website_url" tabindex="-1" autocomplete="off" />
-        </div>
-
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-pkg-select">PROGRAM / PAKET PENDAFTARAN <span class="reg-req">*</span></label>
-          <select id="reg-pkg-select" class="reg-select" onchange="handleRegPackageChange()">
-            <option value="holiday">Holiday Camp &amp; Tryout SNBT (21–23 Des · Kebayoran Park Hotel)</option>
-            <option value="rutin">Bimbel Rutin Mingguan (Tiap Hari Minggu · Per Bulan)</option>
-            <option value="coming_supercamp" disabled>Supercamp Intensif — Coming Soon (*)</option>
-            <option value="coming_tryout" disabled>Tryout CBT &amp; Analisis — Coming Soon (*)</option>
-            <option value="locked_modul" disabled>Paket Modul — Slot Habis (*)</option>
-          </select>
-
-          <div class="variant-picker-box" style="margin-top:6px;">
-            <span class="variant-picker-label" id="reg-variant-label">PILIH OPSI KAMAR <span class="reg-req">*</span></span>
-            <div class="variant-grid-2" id="reg-variant-options"></div>
-          </div>
-        </div>
-
-        <div class="reg-field-card" id="reg-payment-field">
-          <span class="reg-label">OPSI SKEMA PEMBAYARAN HOLIDAY CAMP <span class="reg-req">*</span></span>
-          <div class="reg-radio-group" id="reg-payment-group">
-            <label class="reg-radio-pill">
-              <input type="radio" name="reg-payment-scheme" value="lunas" checked onchange="updatePaymentSummaryNote()" />
-              <span>Lunas 100%</span>
-            </label>
-            <label class="reg-radio-pill">
-              <input type="radio" name="reg-payment-scheme" value="angsuran50" onchange="updatePaymentSummaryNote()" />
-              <span>Angsuran 50% (Bayar sebelum tgl 17)</span>
-            </label>
-          </div>
-          <div class="reg-help" id="reg-payment-summary"></div>
-        </div>
-
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-email">Email <span class="reg-req">*</span></label>
-          <input type="email" id="reg-email" class="reg-input" placeholder="nama@email.com" required />
-        </div>
-
-        <div class="reg-two-col">
-          <div class="reg-field-card">
-            <label class="reg-label" for="reg-fullname">NAMA LENGKAP <span class="reg-req">*</span></label>
-            <input type="text" id="reg-fullname" class="reg-input" placeholder="Sesuai identitas/rapor" required />
-          </div>
-
-          <div class="reg-field-card">
-            <label class="reg-label" for="reg-nickname">NAMA PANGGILAN <span class="reg-req">*</span></label>
-            <input type="text" id="reg-nickname" class="reg-input" placeholder="Nama panggilan sehari-hari" required />
-          </div>
-        </div>
-
-        <div class="reg-two-col">
-          <div class="reg-field-card">
-            <label class="reg-label" for="reg-school">ASAL SEKOLAH <span class="reg-req">*</span></label>
-            <input type="text" id="reg-school" class="reg-input" placeholder="Contoh: SMAN 8 Jakarta" required />
-          </div>
-
-          <div class="reg-field-card">
-            <label class="reg-label" for="reg-wa-peserta">NOMOR WHATSAPP PESERTA <span class="reg-req">*</span></label>
-            <input type="tel" id="reg-wa-peserta" class="reg-input" placeholder="08xxxxxxxxxx / 628xxxxxxxxxx" required />
-          </div>
-        </div>
-
-        <div class="reg-two-col">
-          <div class="reg-field-card">
-            <label class="reg-label" for="reg-parent-name">NAMA PANGGILAN ORANG TUA <span class="reg-req">*</span></label>
-            <input type="text" id="reg-parent-name" class="reg-input" placeholder="Bunda / Ayah / Mama / Papa" required />
-          </div>
-
-          <div class="reg-field-card">
-            <label class="reg-label" for="reg-wa-ortu">NOMOR WHATSAPP ORANG TUA <span class="reg-req">*</span></label>
-            <input type="tel" id="reg-wa-ortu" class="reg-input" placeholder="08xxxxxxxxxx / 628xxxxxxxxxx" required />
-          </div>
-        </div>
-
-        <div class="reg-field-card">
-          <span class="reg-label">JENIS KELAMIN <span class="reg-req">*</span></span>
-          <div class="reg-radio-group">
-            <label class="reg-radio-pill"><input type="radio" name="reg-gender" value="PEREMPUAN" required /> PEREMPUAN</label>
-            <label class="reg-radio-pill"><input type="radio" name="reg-gender" value="LAKI LAKI" required /> LAKI LAKI</label>
-          </div>
-        </div>
-
-        <div class="reg-field-card" id="reg-roommate-field">
-          <label class="reg-label" for="reg-roommate">Request teman kamar (sekamar hanya 2 orang) *opsional</label>
-          <input type="text" id="reg-roommate" class="reg-input" placeholder="Tulis nama teman satu kamar (opsional)" />
-        </div>
-
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-major">PILIHAN KAMPUS DAN JURUSAN <span class="reg-req">*</span></label>
-          <div class="reg-help">Cth :
-1. Akuntansi - Universitas Indonesia
-2. Ilmu Administrasi Fiskal - Unpad
-3. (kalau tidak ambil pilihan ketiga "-")</div>
-          <textarea id="reg-major" class="reg-textarea" placeholder="Tulis urutan pilihan prodi & PTN kamu" required></textarea>
-        </div>
-
-        <div class="reg-field-card">
-          <label class="reg-label" for="reg-photo">FOTO DIRI (formal/bebas) <span class="reg-req">*</span></label>
-          <div class="reg-help">Upload 1 file yang didukung: PDF, document, atau image (JPG/PNG/WEBP). Maks 5 MB (foto otomatis dikompres sebelum dikirim).</div>
-          <input type="file" id="reg-photo" class="reg-input" accept=".pdf,.doc,.docx,image/*" onchange="updatePhotoFileMeta()" required />
-          <div class="reg-file-meta" id="reg-photo-meta">Belum ada file dipilih.</div>
-          <div class="reg-drive-note">
-            File gambar otomatis dikompres di perangkat agar upload lebih cepat, lalu disimpan ke folder Google Drive panitia.
-          </div>
-        </div>
-
-        <div class="reg-field-card">
-          <span class="reg-label">PERNYATAAN PERSETUJUAN <span class="reg-req">*</span></span>
-          <div class="reg-help">Setelah ini pihak panitia akan menghubungi melalui nomor whatsapp peserta/orang tua yang sudah di masukkan dalam form ini untuk detail dan informasi lebih lanjut.</div>
-          <label class="reg-checkbox-row" style="margin-top:4px;">
-            <input type="checkbox" id="reg-agree" required />
-            <span>DENGAN INI SAYA BERSEDIA MEMATUHI SELURUH SYARAT DAN KETENTUAN YANG DIATUR OLEH PANITIA</span>
-          </label>
-        </div>
-
-        <div class="reg-status" id="reg-status-box" role="status" aria-live="polite"></div>
-
-        <div class="reg-after-actions" id="reg-after-actions">
-          <button type="button" class="btn-gold-pill" id="reg-confirm-wa-btn" onclick="openConfirmedRegistrationWa()">Konfirmasi ke WA Admin →</button>
-          <button type="button" class="btn-secondary-soft" id="reg-copy-summary-btn" onclick="copyConfirmedRegistrationSummary()">Salin Ringkasan</button>
-          <button type="button" class="btn-secondary-soft" onclick="resetRegistrationFormOnly()">Daftar Peserta Lain</button>
-        </div>
-
-        <div class="sheet-footer-actions">
-          <button type="button" class="btn-secondary-soft" onclick="closeRegistrationPage()">Tutup</button>
-          <button type="submit" class="btn-gold-pill" id="reg-submit-btn">Kirim Pendaftaran →</button>
-        </div>
-      </form>
-    </div>
-  </div>
+  <footer>
+    <div class="container">BIMBEL WANGSIT by Wangsit Om Jero · Ekosistem Belajar &amp; Pendaftaran Terpadu</div>
+  </footer>
 
   <script>
     // URL Web App Apps Script (/exec)
@@ -2798,209 +917,141 @@
       }
     ];
 
-    function getAdminWaContact(contactIndex = 0) {
-      const validList = Array.isArray(ADMIN_WA_CONTACTS) && ADMIN_WA_CONTACTS.length
-        ? ADMIN_WA_CONTACTS
-        : [{ id: "admin-utama", label: "Admin BIMBEL WANGSIT by Wangsit Om Jero", number: "628999327082" }];
-      return validList[contactIndex] || validList[0];
-    }
-
-    const PROFILE_SESSION_KEY = "wangsit_member_profile_v1";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
-    const MAX_IMAGE_DIMENSION = 1200;
-    const IMAGE_JPEG_QUALITY = 0.78;
+    const PROFILE_SESSION_KEY = "wangsit_superapp_profile_v1";
 
-    const PROGRAM_CATALOG = {
-      holiday: {
-        kicker: "21–23 Des · Kebayoran Park Hotel",
-        title: "Holiday Camp & Tryout SNBT",
-        variantLabel: "Pilih Tipe Kamar Karantina",
-        defaultVariant: "sharing",
-        hasInstallment: true,
-        variants: {
-          sharing: {
-            id: "sharing",
-            shortTitle: "Sharing Berdua",
-            sub: "1 kamar berdua (twin bed)",
-            price: 2800000,
-            priceText: "Rp 2.800.000 / peserta",
-            waLabel: "Holiday Camp & Tryout SNBT - Kamar Sharing Berdua (Rp 2.800.000/peserta)",
-            desc: "Karantina liburan 3 hari 2 malam dengan tipe kamar sharing berdua (twin bed) di Kebayoran Park Hotel.",
-            bullets: [
-              "Akomodasi kamar Twin Sharing (sekamar berdua) 3H2M di Kebayoran Park Hotel",
-              "Bisa request teman sekamar di formulir pendaftaran",
-              "Full board: makan harian & coffee break selama karantina",
-              "Kelas tatap muka langsung & bedah pola soal bersama Om Jero",
-              "Paket modul cetak resmi Wangsit, tryout evaluasi harian & pengawasan panitia 24 jam"
-            ]
-          },
-          single: {
-            id: "single",
-            shortTitle: "Sekamar Sendiri",
-            sub: "1 kamar khusus 1 peserta",
-            price: 3200000,
-            priceText: "Rp 3.200.000 / peserta",
-            waLabel: "Holiday Camp & Tryout SNBT - Sekamar Sendiri / Single Room (Rp 3.200.000/peserta)",
-            desc: "Karantina liburan 3 hari 2 malam dengan privasi penuh 1 kamar khusus untuk 1 peserta di Kebayoran Park Hotel.",
-            bullets: [
-              "Akomodasi Single Room (sekamar sendiri / privasi penuh) 3H2M di Kebayoran Park Hotel",
-              "Waktu istirahat & belajar mandiri di kamar lebih tenang tanpa berbagi ruangan",
-              "Full board: makan harian & coffee break selama karantina",
-              "Kelas tatap muka langsung & bedah pola soal bersama Om Jero",
-              "Paket modul cetak resmi Wangsit, tryout evaluasi harian & pengawasan panitia 24 jam"
-            ]
-          }
-        }
-      },
-      rutin: {
-        kicker: "Bimbel Bulanan · Tiap Hari Minggu",
-        title: "Bimbel Rutin (Offline & Online)",
-        variantLabel: "Pilih Tipe Kelas Belajar",
-        defaultVariant: "offline",
-        hasInstallment: false,
-        variants: {
-          offline: {
-            id: "offline",
-            shortTitle: "Offline (Dehoek Jakarta)",
-            sub: "Tatap muka langsung tiap Minggu",
-            price: 2000000,
-            priceText: "Rp 2.000.000 / bulan / anak",
-            waLabel: "Bimbel Rutin Offline Dehoek Jakarta - Tiap Minggu (Rp 2.000.000/bulan/anak)",
-            desc: "Bimbingan belajar tatap muka langsung tiap hari Minggu di Dehoek Jakarta untuk pendampingan intensif & interaksi langsung.",
-            bullets: [
-              "Pertemuan tatap muka langsung tiap hari Minggu (4x sesi per bulan) di Dehoek Jakarta",
-              "Interaksi & diskusi soal langsung di kelas bersama tim pengajar Wangsit",
-              "Dapat modul fisik / handout latihan terstruktur setiap sesi",
-              "Konsultasi langsung progres belajar & pemetaan jurusan di lokasi"
-            ]
-          },
-          online: {
-            id: "online",
-            shortTitle: "Online Live Class",
-            sub: "Live interaktif dari mana saja",
-            price: 1500000,
-            priceText: "Rp 1.500.000 / bulan / anak",
-            waLabel: "Bimbel Rutin Online Live Class - Tiap Minggu (Rp 1.500.000/bulan/anak)",
-            desc: "Bimbingan belajar live online interaktif tiap hari Minggu dari mana saja dengan materi dan kurikulum yang setara.",
-            bullets: [
-              "Sesi live interaktif tiap hari Minggu (4x sesi per bulan) via Zoom/platform kelas",
-              "Akses rekaman kelas (recording) untuk mengulang pembahasan soal kapan saja",
-              "Modul belajar & bank soal dalam format digital (PDF) siap unduh",
-              "Tanya jawab live & evaluasi skor berkala bersama tim tutor Wangsit"
-            ]
-          }
-        }
-      }
-    };
-
-    let activeSheetPkgKey = "holiday";
-    let activeSheetVariantKey = "sharing";
-    let activeRegPkgKey = "holiday";
-    let activeRegVariantKey = "sharing";
-    let activeSubmissionId = generateSubmissionId();
-    let lastConfirmedSummary = null;
-    let lastModalTriggerEl = null;
     let isSubmittingReg = false;
+    let isSubmittingLead = false;
     let isLoggingIn = false;
     let isUploadingProof = false;
     let isRefreshingProfile = false;
-    let lastRegSubmitAt = 0;
-    let lastLeadSubmitAt = 0;
-
-    function generateSubmissionId() {
-      const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
-      return `WS-${Date.now().toString(36).toUpperCase()}-${rand}`;
-    }
-
-    function formatRupiah(num) {
-      return "Rp " + Number(num || 0).toLocaleString("id-ID");
-    }
-
-    function isValidEmail(val) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || "").trim());
-    }
-
-    function normalizePhoneDigits(rawVal) {
-      return String(rawVal || "").replace(/\D/g, "").replace(/^0+/, "");
-    }
-
-    function isValidPhoneDigits(digits) {
-      return digits.length >= 8 && digits.length <= 14;
-    }
 
     function readSavedProfile() {
       try {
         const raw = localStorage.getItem(PROFILE_SESSION_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        return parsed && parsed.email ? parsed : null;
+        return raw ? JSON.parse(raw) : null;
       } catch (_) {
         return null;
       }
     }
 
-    function saveProfileSession(profileObj) {
+    function saveProfileSession(userObj) {
       try {
-        localStorage.setItem(PROFILE_SESSION_KEY, JSON.stringify(profileObj));
+        localStorage.setItem(PROFILE_SESSION_KEY, JSON.stringify(userObj));
+        updateTopbarAccountButton();
       } catch (_) {}
-      updateTopbarAccountUI();
     }
 
     function clearProfileSession() {
       try {
         localStorage.removeItem(PROFILE_SESSION_KEY);
+        updateTopbarAccountButton();
       } catch (_) {}
-      updateTopbarAccountUI();
     }
 
-    function updateTopbarAccountUI() {
+    function updateTopbarAccountButton() {
+      const btn = document.getElementById("topbar-account-btn");
+      if (!btn) return;
       const user = readSavedProfile();
-      const dot = document.getElementById("auth-status-dot");
-      const label = document.getElementById("auth-topbar-label");
-      if (!label) return;
-
-      if (user) {
-        const firstName = String(user.nama_panggilan || user.nama_lengkap || "Profil").trim().split(/\s+/)[0];
-        if (dot) dot.style.display = "inline-block";
-        label.textContent = firstName;
+      if (user && (user.nama_panggilan || user.nama_lengkap)) {
+        const label = (user.nama_panggilan || user.nama_lengkap).split(" ")[0];
+        btn.textContent = `Profil: ${label}`;
       } else {
-        if (dot) dot.style.display = "none";
-        label.textContent = "Masuk / Profil";
+        btn.textContent = "Profil & Akun";
       }
     }
+
+    function openRegistrationModal(pkgName) {
+      const modal = document.getElementById("reg-modal");
+      const pkgSelect = document.getElementById("reg-pkg");
+      if (pkgName && pkgSelect) {
+        pkgSelect.value = pkgName;
+      }
+      const statusBox = document.getElementById("reg-status");
+      if (statusBox) {
+        statusBox.className = "reg-status";
+        statusBox.textContent = "";
+      }
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeRegistrationModal() {
+      const modal = document.getElementById("reg-modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    window.openAccountModal = function () {
+      const modal = document.getElementById("account-modal");
+      renderAccountModalContent();
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    };
+
+    window.closeAccountModal = function () {
+      const modal = document.getElementById("account-modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    };
+
+    window.logoutUserSession = function () {
+      clearProfileSession();
+      renderAccountModalContent();
+    };
+
+    window.openRegistrationWithProfile = function () {
+      const user = readSavedProfile();
+      closeAccountModal();
+      openRegistrationModal(user && user.paket_dipilih ? user.paket_dipilih : "");
+      if (user) {
+        if (document.getElementById("reg-fullname")) document.getElementById("reg-fullname").value = user.nama_lengkap || "";
+        if (document.getElementById("reg-nickname")) document.getElementById("reg-nickname").value = user.nama_panggilan || "";
+        if (document.getElementById("reg-school")) document.getElementById("reg-school").value = user.asal_sekolah || "";
+        if (document.getElementById("reg-wa")) document.getElementById("reg-wa").value = user.no_wa || "";
+        if (document.getElementById("reg-email")) document.getElementById("reg-email").value = user.email || "";
+        if (document.getElementById("reg-major")) document.getElementById("reg-major").value = user.kampus_jurusan_impian || "";
+      }
+    };
+
+    window.openProfileWaConfirm = function (contactIndex = 0) {
+      const user = readSavedProfile() || {};
+      const validList = Array.isArray(ADMIN_WA_CONTACTS) && ADMIN_WA_CONTACTS.length
+        ? ADMIN_WA_CONTACTS
+        : [{ label: "Admin BIMBEL WANGSIT by Wangsit Om Jero", number: "628999327082" }];
+
+      const chosen = validList[contactIndex] || validList[0];
+      const msg = [
+        `Halo ${chosen.label}, saya ingin konfirmasi data peserta:`,
+        `Nama: ${user.nama_lengkap || "-"}`,
+        `Email: ${user.email || "-"}`,
+        `Paket: ${user.paket_dipilih || "-"}`,
+        `Status: ${user.status_verifikasi || "Menunggu Verifikasi"}`
+      ].join("\n");
+
+      window.open(`https://wa.me/${chosen.number}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    };
 
     function renderAccountModalContent() {
       const user = readSavedProfile();
-      const kicker = document.getElementById("account-modal-kicker");
-      const title = document.getElementById("account-modal-title");
       const loginBox = document.getElementById("login-view-box");
-      const profileBox = document.getElementById("profile-view-box");
-      const loginStatus = document.getElementById("login-status-box");
+      const profBox = document.getElementById("profile-view-box");
+      if (!loginBox || !profBox) return;
 
-      if (loginStatus) {
-        loginStatus.className = "reg-status";
-        loginStatus.textContent = "";
-      }
-
-      if (!user) {
-        if (kicker) kicker.textContent = "Opsional · Akses Akun";
-        if (title) title.textContent = "Masuk ke Portal Peserta";
-        if (loginBox) loginBox.style.display = "block";
-        if (profileBox) profileBox.style.display = "none";
+      if (!user || !user.email) {
+        loginBox.style.display = "block";
+        profBox.style.display = "none";
         return;
       }
 
-      if (kicker) kicker.textContent = "Superapp Peserta · Aktif";
-      if (title) title.textContent = "Portal Superapp Peserta";
-      if (loginBox) loginBox.style.display = "none";
-      if (profileBox) profileBox.style.display = "block";
+      loginBox.style.display = "none";
+      profBox.style.display = "block";
 
-      document.getElementById("prof-fullname").textContent = user.nama_lengkap || user.nama_panggilan || "Peserta Wangsit";
-      document.getElementById("prof-email-school").textContent = `${user.email}${user.asal_sekolah ? " · " + user.asal_sekolah : ""}`;
+      document.getElementById("prof-fullname").textContent = user.nama_lengkap || "-";
+      document.getElementById("prof-email-school").textContent = `${user.email} · ${user.asal_sekolah || "-"}`;
       document.getElementById("prof-status").textContent = user.status_verifikasi || "Menunggu Verifikasi";
       document.getElementById("prof-pkg").textContent = user.paket_dipilih || "-";
-      const billingText = [user.skema_promo, user.total_tagihan].filter(Boolean).join(" · ") || "-";
-      document.getElementById("prof-billing").textContent = billingText;
+      document.getElementById("prof-billing").textContent = `${user.skema_promo || "-"} · ${user.total_tagihan || "-"}`;
       document.getElementById("prof-wa").textContent = user.no_wa || "-";
       document.getElementById("prof-major").textContent = user.kampus_jurusan_impian || "-";
 
@@ -3016,153 +1067,275 @@
       renderTryoutAnalysis();
     }
 
-    window.openAuthOrProfileModal = function (triggerEl) {
-      if (triggerEl) lastModalTriggerEl = triggerEl;
-      renderAccountModalContent();
-      const modal = document.getElementById("account-modal");
-      if (modal) modal.classList.add("open");
-    };
-
-    window.closeAccountModal = function () {
-      const modal = document.getElementById("account-modal");
-      if (modal) modal.classList.remove("open");
-      if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
-        lastModalTriggerEl.focus();
-        lastModalTriggerEl = null;
-      }
-    };
-
-    window.logoutUserSession = function () {
-      clearProfileSession();
-      renderAccountModalContent();
-    };
-
-    window.openProfileWaConfirm = function (contactIndex = 0) {
-      const user = readSavedProfile();
-      if (!user) {
-        window.openWaAdmin(contactIndex);
-        return;
-      }
-      const chosen = getAdminWaContact(contactIndex);
-      const msg = [
-        `Halo ${chosen.label}, saya ingin cek/konfirmasi data profil peserta:`,
-        `• Nama: ${user.nama_lengkap || user.nama_panggilan || "-"}`,
-        `• Email: ${user.email}`,
-        `• No. WA: ${user.no_wa || "-"}`,
-        `• Paket: ${user.paket_dipilih || "-"}`,
-        `• Status: ${user.status_verifikasi || "Menunggu Verifikasi"}`
-      ].join("\n");
-      redirectToWhatsApp(msg, contactIndex);
-    };
-
-    window.openRegistrationWithProfile = function () {
-      closeAccountModal();
-      openRegistrationPage("holiday", "sharing", null);
-    };
-
-    function showLoginStatus(type, msg) {
-      const box = document.getElementById("login-status-box");
-      if (!box) return;
-      box.className = `reg-status show ${type}`;
-      box.textContent = msg;
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || "");
+          const parts = res.split(",");
+          resolve(parts.length > 1 ? parts[1] : res);
+        };
+        reader.onerror = () => reject(new Error("Gagal membaca file."));
+        reader.readAsDataURL(file);
+      });
     }
 
-    window.handleUserLogin = async function (e) {
+    async function prepareUploadFilePayload(file) {
+      if (file.type && file.type.startsWith("image/") && file.type !== "image/gif") {
+        try {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.onerror = () => reject(new Error("Gagal memuat gambar."));
+            r.readAsDataURL(file);
+          });
+          const img = await new Promise((resolve, reject) => {
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = () => reject(new Error("Format gambar tidak valid."));
+            im.src = dataUrl;
+          });
+
+          const maxDim = 1400;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedUrl = canvas.toDataURL("image/jpeg", 0.82);
+          const base64 = compressedUrl.split(",")[1] || "";
+          return {
+            name: file.name.replace(/\.[^.]+$/, "") + ".jpg",
+            mimeType: "image/jpeg",
+            base64: base64
+          };
+        } catch (_) {}
+      }
+
+      const b64 = await readFileAsBase64(file);
+      return {
+        name: file.name,
+        mimeType: file.type || "application/octet-stream",
+        base64: b64
+      };
+    }
+
+    window.handleQuickLeadSubmit = async function (e) {
+      e.preventDefault();
+      if (isSubmittingLead) return;
+      const phone = document.getElementById("ql-phone").value.trim();
+      const pkg = document.getElementById("ql-pkg").value;
+      const statusBox = document.getElementById("ql-status");
+      const btn = document.getElementById("ql-submit-btn");
+
+      if (!APPS_SCRIPT_WEB_APP_URL) {
+        statusBox.className = "reg-status show err";
+        statusBox.textContent = "URL Web App Apps Script belum diisi di kode.";
+        return;
+      }
+
+      isSubmittingLead = true;
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+            action: "quick_lead",
+            source: "quick_lead_hero",
+            submission_id: "WS-LEAD-" + Date.now(),
+            phone: phone,
+            pkg: pkg
+          })
+        });
+        const data = await res.json();
+        if (data && (data.status === "success" || data.status === "duplicate_ignored")) {
+          statusBox.className = "reg-status show ok";
+          statusBox.textContent = "Nomor WA tercatat! Tim Wangsit akan segera menghubungi.";
+          document.getElementById("ql-phone").value = "";
+        } else {
+          statusBox.className = "reg-status show err";
+          statusBox.textContent = (data && data.message) || "Gagal mengirim nomor WA.";
+        }
+      } catch (_) {
+        statusBox.className = "reg-status show err";
+        statusBox.textContent = "Terjadi gangguan jaringan saat mengirim data.";
+      } finally {
+        isSubmittingLead = false;
+        btn.disabled = false;
+        btn.textContent = "Kirim Info WA";
+      }
+    };
+
+    window.handleFullRegistrationSubmit = async function (e) {
+      e.preventDefault();
+      if (isSubmittingReg) return;
+
+      const statusBox = document.getElementById("reg-status");
+      const btn = document.getElementById("reg-submit-btn");
+
+      if (!APPS_SCRIPT_WEB_APP_URL) {
+        statusBox.className = "reg-status show err";
+        statusBox.textContent = "URL Web App Apps Script belum diisi di kode.";
+        return;
+      }
+
+      const photoInput = document.getElementById("reg-photo");
+      const photoFile = photoInput && photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
+      if (photoFile && photoFile.size > MAX_FILE_BYTES) {
+        statusBox.className = "reg-status show err";
+        statusBox.textContent = "Ukuran foto melebihi batas 5 MB.";
+        return;
+      }
+
+      isSubmittingReg = true;
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      try {
+        const fullName = document.getElementById("reg-fullname").value.trim();
+        const nickName = document.getElementById("reg-nickname").value.trim();
+        const school = document.getElementById("reg-school").value.trim();
+        const wa = document.getElementById("reg-wa").value.trim();
+        const email = document.getElementById("reg-email").value.trim().toLowerCase();
+        const gender = document.getElementById("reg-gender").value;
+        const pkg = document.getElementById("reg-pkg").value;
+        const promo = document.getElementById("reg-promo").value;
+        const nominalNum = Number(document.getElementById("reg-nominal").value || 0);
+        const roommate = document.getElementById("reg-roommate").value.trim() || "-";
+        const major = document.getElementById("reg-major").value.trim();
+        const subId = "WS-" + Date.now();
+
+        let filePayload = null;
+        if (photoFile) {
+          filePayload = await prepareUploadFilePayload(photoFile);
+        }
+
+        const payload = {
+          action: "register_full",
+          source: "superapp_registration_form",
+          submission_id: subId,
+          nama_lengkap: fullName,
+          nama_panggilan: nickName,
+          asal_sekolah: school,
+          no_wa_peserta: wa,
+          email: email,
+          jenis_kelamin: gender,
+          pkg: pkg,
+          qty: 1,
+          promo: promo,
+          total: "Rp " + nominalNum.toLocaleString("id-ID"),
+          nominal_tagihan: nominalNum,
+          cashback_promo: 0,
+          keterangan_cashback: "",
+          request_teman_kamar: roommate,
+          pilihan_kampus_jurusan: major,
+          file_foto_diri: filePayload,
+          persetujuan: "SETUJU"
+        };
+
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data && (data.status === "success" || data.status === "duplicate_ignored")) {
+          saveProfileSession({
+            email: email,
+            nama_lengkap: fullName,
+            nama_panggilan: nickName,
+            asal_sekolah: school,
+            no_wa: wa,
+            paket_dipilih: pkg,
+            skema_promo: promo,
+            total_tagihan: "Rp " + nominalNum.toLocaleString("id-ID"),
+            kampus_jurusan_impian: major,
+            status_verifikasi: "Menunggu Verifikasi",
+            link_bukti_bayar: ""
+          });
+
+          statusBox.className = "reg-status show ok";
+          statusBox.textContent = "Pendaftaran berhasil tercatat! Sesi profil sudah aktif.";
+          document.getElementById("full-reg-form").reset();
+        } else {
+          statusBox.className = "reg-status show err";
+          statusBox.textContent = (data && data.message) || "Gagal menyimpan pendaftaran.";
+        }
+      } catch (err) {
+        statusBox.className = "reg-status show err";
+        statusBox.textContent = err && err.message ? err.message : "Gagal mengirim pendaftaran.";
+      } finally {
+        isSubmittingReg = false;
+        btn.disabled = false;
+        btn.textContent = "Kirim Pendaftaran";
+      }
+    };
+
+    window.handleAccountLogin = async function (e) {
       e.preventDefault();
       if (isLoggingIn) return;
 
       const email = document.getElementById("login-email").value.trim().toLowerCase();
-      const secret = document.getElementById("login-secret").value.trim();
+      const pin = document.getElementById("login-pin").value.trim();
+      const statusBox = document.getElementById("login-status");
+      const btn = document.getElementById("login-submit-btn");
 
-      if (!email || !isValidEmail(email)) {
-        showLoginStatus("err", "Masukkan email yang valid.");
-        return;
-      }
-      if (!secret) {
-        showLoginStatus("err", "Masukkan 4 digit terakhir No. WA atau PIN.");
+      if (!APPS_SCRIPT_WEB_APP_URL) {
+        statusBox.className = "reg-status show err";
+        statusBox.textContent = "URL Web App Apps Script belum diisi di kode.";
         return;
       }
 
       isLoggingIn = true;
-      const submitBtn = document.getElementById("login-submit-btn");
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Memeriksa...";
-      }
+      btn.disabled = true;
+      btn.textContent = "Memeriksa...";
 
       try {
-        let matchedUser = null;
-        let networkFailed = false;
-
-        if (APPS_SCRIPT_WEB_APP_URL) {
-          try {
-            const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=UTF-8" },
-              body: JSON.stringify({
-                action: "login_user",
-                email: email,
-                pin: secret
-              })
-            });
-            const data = await res.json();
-            if (data && data.status === "success" && data.user) {
-              matchedUser = data.user;
-            } else {
-              showLoginStatus("err", (data && data.message) || "Email atau 4 digit terakhir No. WA tidak sesuai.");
-              return;
-            }
-          } catch (_) {
-            networkFailed = true;
-          }
-        } else {
-          networkFailed = true;
-        }
-
-        if (!matchedUser && networkFailed) {
-          const digitsOnly = secret.replace(/\D/g, "");
-          const isFourDigits = digitsOnly.length === 4;
-          const isValidPinFormat = secret.length >= 4;
-          if (!isFourDigits && !isValidPinFormat) {
-            showLoginStatus("err", "Gunakan 4 digit terakhir No. WA atau PIN minimal 4 karakter.");
-            return;
-          }
-
-          const inferredWa = isFourDigits ? `+62812xxxxxx${digitsOnly}` : "+62812xxxxxxxx";
-          matchedUser = {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+            action: "login_user",
             email: email,
-            nama_lengkap: email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
-            nama_panggilan: email.split("@")[0],
-            asal_sekolah: "Peserta Bimbel Wangsit",
-            no_wa: inferredWa,
-            paket_dipilih: "Holiday Camp & Tryout SNBT · Sharing Berdua",
-            skema_promo: "Lunas 100%",
-            total_tagihan: "Rp 2.800.000",
-            kampus_jurusan_impian: "1. Akuntansi - UI · 2. Manajemen - ITB",
-            status_verifikasi: "Terdaftar (Sinkronisasi Sheet)",
-            link_bukti_bayar: ""
-          };
+            pin: pin
+          })
+        });
+        const data = await res.json();
+        if (data && data.status === "success" && data.user) {
+          saveProfileSession(data.user);
+          statusBox.className = "reg-status show";
+          statusBox.textContent = "";
+          renderAccountModalContent();
+        } else {
+          statusBox.className = "reg-status show err";
+          statusBox.textContent = (data && data.message) || "Email atau PIN/4 digit WA tidak cocok.";
         }
-
-        if (!matchedUser) {
-          showLoginStatus("err", "Tidak dapat memproses login saat ini.");
-          return;
-        }
-
-        saveProfileSession(matchedUser);
-        renderAccountModalContent();
-      } catch (err) {
-        showLoginStatus("err", err && err.message ? err.message : "Gagal memproses login.");
+      } catch (_) {
+        statusBox.className = "reg-status show err";
+        statusBox.textContent = "Gagal terhubung ke server.";
       } finally {
         isLoggingIn = false;
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Masuk →";
-        }
+        btn.disabled = false;
+        btn.textContent = "Masuk ke Superapp";
       }
     };
 
-    /* 3-Tab Superapp Functions (Jadwal & Tryout + Upload Bukti Bayar + Refresh Sheet) */
     function getTryoutStorageKey() {
       const user = readSavedProfile();
       const idPart = user && user.email ? user.email.toLowerCase() : "guest";
@@ -3373,803 +1546,7 @@
       }
     };
 
-    function applyLoggedInProfileAutofill() {
-      const user = readSavedProfile();
-      if (!user) return;
-
-      const emailEl = document.getElementById("reg-email");
-      const nameEl = document.getElementById("reg-fullname");
-      const nickEl = document.getElementById("reg-nickname");
-      const schoolEl = document.getElementById("reg-school");
-      const waEl = document.getElementById("reg-wa-peserta");
-      const majorEl = document.getElementById("reg-major");
-
-      if (emailEl && !emailEl.value && user.email) emailEl.value = user.email;
-      if (nameEl && !nameEl.value && user.nama_lengkap) nameEl.value = user.nama_lengkap;
-      if (nickEl && !nickEl.value && user.nama_panggilan) nickEl.value = user.nama_panggilan;
-      if (schoolEl && !schoolEl.value && user.asal_sekolah && user.asal_sekolah !== "Peserta Bimbel Wangsit") {
-        schoolEl.value = user.asal_sekolah;
-      }
-      if (waEl && !waEl.value && user.no_wa && !user.no_wa.includes("x")) waEl.value = user.no_wa;
-      if (majorEl && !majorEl.value && user.kampus_jurusan_impian && !user.kampus_jurusan_impian.includes("·")) {
-        majorEl.value = user.kampus_jurusan_impian;
-      }
-    }
-
-    function readRawFileAsDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => reject(new Error("Gagal membaca file dari perangkat."));
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function compressImageDataUrl(dataUrl, originalName) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          let width = img.width;
-          let height = img.height;
-          if (!width || !height) {
-            resolve(null);
-            return;
-          }
-          if (width > MAX_IMAGE_DIMENSION || height > MAX_IMAGE_DIMENSION) {
-            if (width >= height) {
-              height = Math.round((height * MAX_IMAGE_DIMENSION) / width);
-              width = MAX_IMAGE_DIMENSION;
-            } else {
-              width = Math.round((width * MAX_IMAGE_DIMENSION) / height);
-              height = MAX_IMAGE_DIMENSION;
-            }
-          }
-
-          const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) {
-            resolve(null);
-            return;
-          }
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, width, height);
-          ctx.drawImage(img, 0, 0, width, height);
-
-          const compressedUrl = canvas.toDataURL("image/jpeg", IMAGE_JPEG_QUALITY);
-          const base64Part = compressedUrl.includes(",") ? compressedUrl.split(",")[1] : compressedUrl;
-          const approxBytes = Math.floor((base64Part.length * 3) / 4);
-          const baseName = String(originalName || "foto_diri").replace(/\.[^.]+$/, "");
-
-          resolve({
-            name: `${baseName}_compressed.jpg`,
-            mimeType: "image/jpeg",
-            size: approxBytes,
-            base64: base64Part,
-            compressed: true
-          });
-        };
-        img.onerror = () => resolve(null);
-        img.src = dataUrl;
-      });
-    }
-
-    async function prepareUploadFilePayload(file) {
-      if (!file) {
-        throw new Error("File belum dipilih.");
-      }
-      if (file.size > MAX_FILE_BYTES) {
-        throw new Error("Ukuran file melebihi batas 5 MB.");
-      }
-
-      const dataUrl = await readRawFileAsDataUrl(file);
-      const rawBase64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
-
-      if (file.type && file.type.startsWith("image/") && file.type !== "image/gif") {
-        const compressed = await compressImageDataUrl(dataUrl, file.name);
-        if (compressed && compressed.base64 && compressed.size < file.size && compressed.size <= MAX_FILE_BYTES) {
-          return compressed;
-        }
-      }
-
-      return {
-        name: file.name,
-        mimeType: file.type || "application/octet-stream",
-        size: file.size,
-        base64: rawBase64,
-        compressed: false
-      };
-    }
-
-    function logLeadToSheet(payload) {
-      if (!APPS_SCRIPT_WEB_APP_URL) return;
-      const body = JSON.stringify(payload);
-      if (navigator.sendBeacon) {
-        const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
-        navigator.sendBeacon(APPS_SCRIPT_WEB_APP_URL, blob);
-        return;
-      }
-      fetch(APPS_SCRIPT_WEB_APP_URL, {
-        method: "POST",
-        mode: "no-cors",
-        keepalive: true,
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body
-      }).catch(() => {});
-    }
-
-    function redirectToWhatsApp(message, contactIndex = 0) {
-      const chosen = getAdminWaContact(contactIndex);
-      const url = `https://wa.me/${chosen.number}?text=${encodeURIComponent(message)}`;
-      window.open(url, "_blank", "noopener");
-    }
-
-    window.openWaAdmin = function (contactIndex = 0) {
-      const chosen = getAdminWaContact(contactIndex);
-      const msg = `Halo ${chosen.label}, saya ingin bertanya info lengkap Bimbel Rutin (Offline Dehoek / Online), Holiday Camp (kamar sharing/sendiri & angsuran 50%), dan pendaftaran SNBT bersama Om Jero.`;
-      redirectToWhatsApp(msg, contactIndex);
-    };
-
-    function buildConfirmedSummaryText(s) {
-      return [
-        "Halo Admin BIMBEL WANGSIT by Wangsit Om Jero, saya sudah mengisi form pendaftaran:",
-        `• Kode Ref: ${s.submissionId}`,
-        `• Nama: ${s.fullname} (${s.nickname})`,
-        `• Asal Sekolah: ${s.school}`,
-        `• WA Peserta: ${s.waPeserta}`,
-        `• Paket & Opsi: ${s.pkgTitle} - ${s.variantTitle}`,
-        `• Skema Bayar: ${s.paymentLabel}`,
-        `• Tagihan/DP: ${s.totalFormatted}`,
-        `• File Foto: ${s.fileName}`
-      ].join("\n");
-    }
-
-    window.openConfirmedRegistrationWa = function () {
-      if (!lastConfirmedSummary) {
-        window.openWaAdmin();
-        return;
-      }
-      redirectToWhatsApp(buildConfirmedSummaryText(lastConfirmedSummary));
-    };
-
-    window.copyConfirmedRegistrationSummary = async function () {
-      const btn = document.getElementById("reg-copy-summary-btn");
-      if (!lastConfirmedSummary) return;
-      const text = buildConfirmedSummaryText(lastConfirmedSummary);
-
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-        if (btn) {
-          const orig = btn.textContent;
-          btn.textContent = "Tersalin ✓";
-          setTimeout(() => { btn.textContent = orig; }, 1800);
-        }
-      } catch (_) {
-        if (btn) btn.textContent = "Gagal Salin";
-      }
-    };
-
-    function renderVariantPills(containerId, pkgKey, selectedVariantKey, onSelectFnName) {
-      const container = document.getElementById(containerId);
-      const pkg = PROGRAM_CATALOG[pkgKey];
-      if (!container || !pkg) return;
-
-      container.innerHTML = "";
-      Object.values(pkg.variants).forEach((v) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "variant-opt-btn" + (v.id === selectedVariantKey ? " active" : "");
-        btn.onclick = () => window[onSelectFnName](v.id);
-        btn.innerHTML = `
-          <div class="variant-opt-title">
-            <span>${v.shortTitle}</span>
-          </div>
-          <div class="variant-opt-price">${formatRupiah(v.price)}</div>
-          <div class="variant-opt-sub">${v.sub}</div>
-        `;
-        container.appendChild(btn);
-      });
-    }
-
-    function renderPackageSheetContent() {
-      const pkg = PROGRAM_CATALOG[activeSheetPkgKey];
-      if (!pkg) return;
-      const variant = pkg.variants[activeSheetVariantKey] || pkg.variants[pkg.defaultVariant];
-      activeSheetVariantKey = variant.id;
-
-      document.getElementById("sheet-kicker").textContent = pkg.kicker;
-      document.getElementById("sheet-title").textContent = pkg.title;
-      document.getElementById("sheet-variant-label").textContent = pkg.variantLabel;
-      renderVariantPills("sheet-variant-options", activeSheetPkgKey, activeSheetVariantKey, "selectSheetVariant");
-
-      document.getElementById("sheet-price").textContent = variant.priceText;
-      document.getElementById("sheet-desc").textContent = variant.desc;
-
-      const instNote = document.getElementById("sheet-installment-note");
-      if (instNote) {
-        if (pkg.hasInstallment) {
-          const dp = variant.price * 0.5;
-          instNote.style.display = "block";
-          instNote.innerHTML = `<strong>Opsi Angsuran Tersedia:</strong> Bisa bayar DP 50% (<strong>${formatRupiah(dp)}</strong>) sebelum tanggal 17 Desember, sisa pelunasan sebelum hari-H camp.`;
-        } else {
-          instNote.style.display = "none";
-          instNote.innerHTML = "";
-        }
-      }
-
-      const listEl = document.getElementById("sheet-bullets");
-      listEl.innerHTML = "";
-      variant.bullets.forEach((b) => {
-        const li = document.createElement("li");
-        li.textContent = b;
-        listEl.appendChild(li);
-      });
-
-      document.getElementById("sheet-reg-btn").onclick = () => {
-        const regBtnTrigger = lastModalTriggerEl;
-        closePackageSheet();
-        openRegistrationPage(activeSheetPkgKey, activeSheetVariantKey, regBtnTrigger);
-      };
-    }
-
-    window.selectSheetVariant = function (variantKey) {
-      activeSheetVariantKey = variantKey;
-      renderPackageSheetContent();
-    };
-
-    window.openPackageSheet = function (pkgKey, variantKey, triggerEl) {
-      const pkg = PROGRAM_CATALOG[pkgKey];
-      const backdrop = document.getElementById("pkg-sheet");
-      if (!pkg || !backdrop) return;
-      if (triggerEl) lastModalTriggerEl = triggerEl;
-
-      activeSheetPkgKey = pkgKey;
-      activeSheetVariantKey = variantKey && pkg.variants[variantKey] ? variantKey : pkg.defaultVariant;
-      renderPackageSheetContent();
-      backdrop.classList.add("open");
-    };
-
-    window.closePackageSheet = function () {
-      const backdrop = document.getElementById("pkg-sheet");
-      if (backdrop) backdrop.classList.remove("open");
-      if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
-        lastModalTriggerEl.focus();
-        lastModalTriggerEl = null;
-      }
-    };
-
-    window.updatePaymentSummaryNote = function () {
-      const pkg = PROGRAM_CATALOG[activeRegPkgKey];
-      const summaryEl = document.getElementById("reg-payment-summary");
-      if (!pkg || !pkg.hasInstallment || !summaryEl) return;
-
-      const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
-      const schemeEl = document.querySelector('input[name="reg-payment-scheme"]:checked');
-      const scheme = schemeEl ? schemeEl.value : "lunas";
-
-      if (scheme === "angsuran50") {
-        const half = variant.price * 0.5;
-        summaryEl.textContent = `Pembayaran tahap 1 sebesar ${formatRupiah(half)} (50%) dibayarkan sebelum tanggal 17 Desember. Sisa ${formatRupiah(half)} dilunasi sebelum keberangkatan camp.`;
-      } else {
-        summaryEl.textContent = `Pembayaran penuh sekaligus sebesar ${formatRupiah(variant.price)} untuk opsi ${variant.shortTitle}.`;
-      }
-    };
-
-    function syncRegPackageUI(pkgKey, variantKey) {
-      const pkg = PROGRAM_CATALOG[pkgKey] ? PROGRAM_CATALOG[pkgKey] : PROGRAM_CATALOG.holiday;
-      activeRegPkgKey = PROGRAM_CATALOG[pkgKey] ? pkgKey : "holiday";
-      const variant = variantKey && pkg.variants[variantKey] ? pkg.variants[variantKey] : pkg.variants[pkg.defaultVariant];
-      activeRegVariantKey = variant.id;
-
-      const sel = document.getElementById("reg-pkg-select");
-      const badgeEl = document.getElementById("reg-selected-pkg-badge");
-      const varLabelEl = document.getElementById("reg-variant-label");
-      const paymentField = document.getElementById("reg-payment-field");
-      const roommateField = document.getElementById("reg-roommate-field");
-      const roommateInput = document.getElementById("reg-roommate");
-
-      if (sel) sel.value = activeRegPkgKey;
-      if (badgeEl) badgeEl.textContent = `${pkg.title} · ${variant.shortTitle} (${formatRupiah(variant.price)})`;
-      if (varLabelEl) varLabelEl.innerHTML = `${pkg.variantLabel.toUpperCase()} <span class="reg-req">*</span>`;
-
-      renderVariantPills("reg-variant-options", activeRegPkgKey, activeRegVariantKey, "selectRegVariant");
-
-      const showInstallment = Boolean(pkg.hasInstallment);
-      if (paymentField) paymentField.classList.toggle("hidden-field", !showInstallment);
-      if (showInstallment) updatePaymentSummaryNote();
-
-      const showRoommate = activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing";
-      if (roommateField) roommateField.classList.toggle("hidden-field", !showRoommate);
-      if (roommateInput && !showRoommate) roommateInput.value = "";
-    }
-
-    window.selectRegVariant = function (variantKey) {
-      syncRegPackageUI(activeRegPkgKey, variantKey);
-    };
-
-    window.handleRegPackageChange = function () {
-      const sel = document.getElementById("reg-pkg-select");
-      if (!sel) return;
-      const chosenOpt = sel.selectedOptions[0];
-      if (!chosenOpt || chosenOpt.disabled) return;
-      syncRegPackageUI(sel.value, null);
-    };
-
-    window.updatePhotoFileMeta = function () {
-      const photoInput = document.getElementById("reg-photo");
-      const metaEl = document.getElementById("reg-photo-meta");
-      if (!photoInput || !metaEl) return;
-
-      const file = photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
-      if (!file) {
-        metaEl.textContent = "Belum ada file dipilih.";
-        metaEl.classList.remove("warn");
-        return;
-      }
-
-      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
-      if (file.size > MAX_FILE_BYTES) {
-        metaEl.textContent = `${file.name} (${sizeMb} MB) — Melebihi batas maksimal 5 MB!`;
-        metaEl.classList.add("warn");
-      } else if (file.type && file.type.startsWith("image/")) {
-        metaEl.textContent = `${file.name} (${sizeMb} MB) — Akan otomatis dikompres sebelum dikirim.`;
-        metaEl.classList.remove("warn");
-      } else {
-        metaEl.textContent = `Siap diunggah ke Drive: ${file.name} (${sizeMb} MB)`;
-        metaEl.classList.remove("warn");
-      }
-    };
-
-    window.resetRegistrationFormOnly = function () {
-      const form = document.getElementById("wangsit-reg-form");
-      const statusBox = document.getElementById("reg-status-box");
-      const afterActions = document.getElementById("reg-after-actions");
-      activeSubmissionId = generateSubmissionId();
-      lastConfirmedSummary = null;
-      if (form) form.reset();
-      syncRegPackageUI(activeRegPkgKey, activeRegVariantKey);
-      applyLoggedInProfileAutofill();
-      updatePhotoFileMeta();
-      if (statusBox) {
-        statusBox.className = "reg-status";
-        statusBox.textContent = "";
-      }
-      if (afterActions) {
-        afterActions.classList.remove("show");
-      }
-    };
-
-    window.openRegistrationPage = function (pkgKey, variantKey, triggerEl) {
-      if (triggerEl) lastModalTriggerEl = triggerEl;
-      const statusBox = document.getElementById("reg-status-box");
-      const afterActions = document.getElementById("reg-after-actions");
-
-      activeSubmissionId = generateSubmissionId();
-      syncRegPackageUI(pkgKey, variantKey);
-      applyLoggedInProfileAutofill();
-
-      if (statusBox) {
-        statusBox.className = "reg-status";
-        statusBox.textContent = "";
-      }
-      if (afterActions) {
-        afterActions.classList.remove("show");
-      }
-
-      const modal = document.getElementById("reg-page-modal");
-      if (modal) modal.classList.add("open");
-    };
-
-    window.closeRegistrationPage = function () {
-      const modal = document.getElementById("reg-page-modal");
-      if (modal) modal.classList.remove("open");
-      if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
-        lastModalTriggerEl.focus();
-        lastModalTriggerEl = null;
-      }
-    };
-
-    function showRegStatus(type, text, showAfterActions = false) {
-      const box = document.getElementById("reg-status-box");
-      const afterActions = document.getElementById("reg-after-actions");
-      if (!box) return;
-      box.className = `reg-status show ${type}`;
-      box.textContent = text;
-      if (afterActions) {
-        afterActions.classList.toggle("show", Boolean(showAfterActions));
-      }
-    }
-
-    function setRegSubmitting(state, labelText) {
-      isSubmittingReg = state;
-      const btn = document.getElementById("reg-submit-btn");
-      if (btn) {
-        btn.disabled = state;
-        btn.textContent = state ? (labelText || "Mengunggah ke Drive & Menyimpan...") : "Kirim Pendaftaran →";
-      }
-    }
-
-    window.handleRegistrationSubmit = async function (e) {
-      e.preventDefault();
-      if (isSubmittingReg) return;
-
-      const now = Date.now();
-      if (now - lastRegSubmitAt < 5000) {
-        showRegStatus("err", "Tunggu beberapa detik sebelum mengirim pendaftaran lagi.", false);
-        return;
-      }
-
-      const pkgSel = document.getElementById("reg-pkg-select");
-      const chosenOpt = pkgSel ? pkgSel.selectedOptions[0] : null;
-      if (!chosenOpt || chosenOpt.disabled) {
-        showRegStatus("err", "Paket yang dipilih belum tersedia untuk pendaftaran.", false);
-        return;
-      }
-
-      const pkg = PROGRAM_CATALOG[activeRegPkgKey];
-      const variant = pkg.variants[activeRegVariantKey];
-      const isSharingRoom = activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing";
-
-      const honeypotVal = document.getElementById("reg-website-hp")?.value.trim() || "";
-      const email = document.getElementById("reg-email").value.trim().toLowerCase();
-      const fullname = document.getElementById("reg-fullname").value.trim();
-      const nickname = document.getElementById("reg-nickname").value.trim();
-      const school = document.getElementById("reg-school").value.trim();
-      const waPesertaRaw = document.getElementById("reg-wa-peserta").value.trim();
-      const parentName = document.getElementById("reg-parent-name").value.trim();
-      const waOrtuRaw = document.getElementById("reg-wa-ortu").value.trim();
-      const genderEl = document.querySelector('input[name="reg-gender"]:checked');
-      const gender = genderEl ? genderEl.value : "";
-      const roommate = isSharingRoom ? document.getElementById("reg-roommate").value.trim() : "";
-      const major = document.getElementById("reg-major").value.trim();
-      const photoInput = document.getElementById("reg-photo");
-      const photoFile = photoInput && photoInput.files && photoInput.files[0] ? photoInput.files[0] : null;
-      const agreed = document.getElementById("reg-agree").checked;
-
-      if (!email || !fullname || !nickname || !school || !waPesertaRaw || !parentName || !waOrtuRaw || !gender || !major) {
-        showRegStatus("err", "Lengkapi semua pertanyaan wajib bertanda (*).", false);
-        return;
-      }
-
-      if (!isValidEmail(email)) {
-        showRegStatus("err", "Format email belum valid. Cek kembali penulisan alamat email.", false);
-        return;
-      }
-
-      const waPesertaDigits = normalizePhoneDigits(waPesertaRaw);
-      if (!isValidPhoneDigits(waPesertaDigits)) {
-        showRegStatus("err", "Nomor WhatsApp peserta harus terdiri dari 8–14 digit angka.", false);
-        return;
-      }
-
-      const waOrtuDigits = normalizePhoneDigits(waOrtuRaw);
-      if (!isValidPhoneDigits(waOrtuDigits)) {
-        showRegStatus("err", "Nomor WhatsApp orang tua harus terdiri dari 8–14 digit angka.", false);
-        return;
-      }
-
-      if (!photoFile) {
-        showRegStatus("err", "Pilih file FOTO DIRI terlebih dahulu (maks. 5 MB).", false);
-        return;
-      }
-
-      if (photoFile.size > MAX_FILE_BYTES) {
-        showRegStatus("err", "Ukuran file FOTO DIRI melebihi batas maksimal 5 MB.", false);
-        return;
-      }
-
-      if (!agreed) {
-        showRegStatus("err", "Centang pernyataan persetujuan terlebih dahulu.", false);
-        return;
-      }
-
-      let paymentLabel = "Lunas 100%";
-      let dueNow = variant.price;
-      if (pkg.hasInstallment) {
-        const schemeEl = document.querySelector('input[name="reg-payment-scheme"]:checked');
-        const scheme = schemeEl ? schemeEl.value : "lunas";
-        if (scheme === "angsuran50") {
-          dueNow = variant.price * 0.5;
-          paymentLabel = `Angsuran 50% sebelum tgl 17 (${formatRupiah(dueNow)})`;
-        } else {
-          paymentLabel = `Lunas 100% (${formatRupiah(dueNow)})`;
-        }
-      }
-
-      setRegSubmitting(true, "Mengompres & Mengunggah...");
-
-      try {
-        const photoPayload = await prepareUploadFilePayload(photoFile);
-        const totalFormatted = formatRupiah(dueNow);
-        const waPesertaFormatted = "+62" + waPesertaDigits;
-        const waOrtuFormatted = "+62" + waOrtuDigits;
-
-        const parts = [
-          `Ref: ${activeSubmissionId}`,
-          `Opsi: ${variant.shortTitle}`,
-          `Bayar: ${paymentLabel}`,
-          `Email: ${email}`,
-          `Nama: ${fullname} (${nickname})`,
-          `Sekolah: ${school}`,
-          `Gender: ${gender}`,
-          `WA Ortu: ${waOrtuFormatted} (${parentName})`
-        ];
-        if (isSharingRoom) {
-          parts.push(`Kamar: ${roommate || "-"}`);
-        }
-        parts.push(
-          `Prodi: ${major.replace(/\s+/g, " ")}`,
-          `File Foto: ${photoPayload.name} (${Math.max(1, Math.round(photoPayload.size / 1024))} KB)`,
-          `Setuju: Ya`
-        );
-
-        const requestPayload = {
-          action: "register_full",
-          submission_id: activeSubmissionId,
-          source: "page_pendaftaran_form",
-          website_url: honeypotVal,
-          phone: waPesertaFormatted,
-          pkg: variant.waLabel,
-          qty: 1,
-          promo: paymentLabel,
-          total: totalFormatted,
-          extra: parts.join(" | "),
-          paket_program: pkg.title,
-          opsi_varian: variant.shortTitle,
-          skema_pembayaran: paymentLabel,
-          nominal_tagihan: dueNow,
-          email: email,
-          nama_lengkap: fullname,
-          nama_panggilan: nickname,
-          asal_sekolah: school,
-          no_wa_peserta: waPesertaFormatted,
-          nama_orang_tua: parentName,
-          no_wa_orang_tua: waOrtuFormatted,
-          jenis_kelamin: gender,
-          request_teman_kamar: isSharingRoom ? (roommate || "-") : "-",
-          pilihan_kampus_jurusan: major,
-          persetujuan: "SETUJU",
-          file_foto_diri: photoPayload
-        };
-
-        await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=UTF-8" },
-          body: JSON.stringify(requestPayload)
-        });
-
-        lastRegSubmitAt = Date.now();
-        lastConfirmedSummary = {
-          submissionId: activeSubmissionId,
-          fullname,
-          nickname,
-          school,
-          waPeserta: waPesertaFormatted,
-          pkgTitle: pkg.title,
-          variantTitle: variant.shortTitle,
-          paymentLabel,
-          totalFormatted,
-          fileName: photoPayload.name
-        };
-
-        saveProfileSession({
-          email,
-          nama_lengkap: fullname,
-          nama_panggilan: nickname,
-          asal_sekolah: school,
-          no_wa: waPesertaFormatted,
-          paket_dipilih: `${pkg.title} · ${variant.shortTitle}`,
-          skema_promo: paymentLabel,
-          total_tagihan: totalFormatted,
-          kampus_jurusan_impian: major,
-          status_verifikasi: "Menunggu Verifikasi",
-          link_bukti_bayar: ""
-        });
-
-        const kbFinal = Math.max(1, Math.round(photoPayload.size / 1024));
-        const compressNote = photoPayload.compressed ? ` (dikompres jadi ~${kbFinal} KB)` : ` (~${kbFinal} KB)`;
-
-        showRegStatus(
-          "ok",
-          `Pendaftaran berhasil! Data ${fullname} (${variant.shortTitle} · ${paymentLabel}) dan file "${photoPayload.name}"${compressNote} sudah terkirim ke Spreadsheet & Google Drive. Kode Ref: ${activeSubmissionId}.`,
-          true
-        );
-      } catch (err) {
-        showRegStatus(
-          "err",
-          `Gagal mengirim pendaftaran: ${err.message || "Periksa koneksi internet lalu coba kirim ulang."}`,
-          false
-        );
-      } finally {
-        setRegSubmitting(false);
-      }
-    };
-
-    const paketCarousel = document.getElementById("paket-carousel");
-    const paketDots = document.querySelectorAll("#paket-dots .c-dot");
-    const prevBtn = document.getElementById("carousel-prev-btn");
-    const nextBtn = document.getElementById("carousel-next-btn");
-
-    function updateCarouselControls() {
-      if (!paketCarousel) return;
-      const cards = paketCarousel.querySelectorAll(".paket-card");
-      if (!cards.length) return;
-      const step = cards[0].offsetWidth + 16;
-      const idx = Math.min(cards.length - 1, Math.max(0, Math.round(paketCarousel.scrollLeft / step)));
-      paketDots.forEach((d, i) => d.classList.toggle("active", i === idx));
-
-      const maxScroll = Math.max(0, paketCarousel.scrollWidth - paketCarousel.clientWidth - 4);
-      if (prevBtn) prevBtn.disabled = paketCarousel.scrollLeft <= 4;
-      if (nextBtn) nextBtn.disabled = paketCarousel.scrollLeft >= maxScroll;
-    }
-
-    window.goToPaketSlide = function (index) {
-      if (!paketCarousel) return;
-      const cards = paketCarousel.querySelectorAll(".paket-card");
-      if (!cards[index]) return;
-      const targetLeft = cards[index].offsetLeft - paketCarousel.offsetLeft;
-      paketCarousel.scrollTo({ left: targetLeft, behavior: "smooth" });
-    };
-
-    window.scrollPaketCarousel = function (dir) {
-      if (!paketCarousel) return;
-      const cards = paketCarousel.querySelectorAll(".paket-card");
-      if (!cards.length) return;
-      const step = cards[0].offsetWidth + 16;
-      const currentIdx = Math.round(paketCarousel.scrollLeft / step);
-      const nextIdx = Math.min(cards.length - 1, Math.max(0, currentIdx + dir));
-      goToPaketSlide(nextIdx);
-    };
-
-    window.selectPkgSlide = function (pkgKey) {
-      if (!paketCarousel) return;
-      const cards = [...paketCarousel.querySelectorAll(".paket-card")];
-      const matchIdx = cards.findIndex((c) => c.dataset.pkgKey === String(pkgKey));
-      if (matchIdx >= 0) goToPaketSlide(matchIdx);
-    };
-
-    if (paketCarousel) {
-      paketCarousel.addEventListener("scroll", () => {
-        window.requestAnimationFrame(updateCarouselControls);
-      }, { passive: true });
-      window.addEventListener("resize", updateCarouselControls);
-    }
-
-    window.handleBackdropClick = function (e, modalId) {
-      if (e.target && e.target.id === modalId) {
-        if (modalId === "reg-page-modal") closeRegistrationPage();
-        else if (modalId === "account-modal") closeAccountModal();
-        else closePackageSheet();
-      }
-    };
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closePackageSheet();
-        closeRegistrationPage();
-        closeAccountModal();
-      }
-    });
-
-    window.toggleFaq = function (btn) {
-      const item = btn.closest(".faq-item");
-      if (item) item.classList.toggle("open");
-    };
-
-    window.clearLeadFeedback = function () {
-      const fb = document.getElementById("lead-feedback");
-      if (fb) {
-        fb.classList.remove("error");
-        fb.textContent = "Langsung terhubung ke WA Admin untuk info jadwal dan kuota program.";
-      }
-    };
-
-    window.handleQuickLead = function (e) {
-      e.preventDefault();
-      const now = Date.now();
-      const fb = document.getElementById("lead-feedback");
-      if (now - lastLeadSubmitAt < 3000) {
-        if (fb) {
-          fb.classList.add("error");
-          fb.textContent = "Tunggu sebentar sebelum mengirim nomor WA lagi.";
-        }
-        return;
-      }
-
-      const inputEl = document.getElementById("lead-phone");
-      const cleaned = normalizePhoneDigits(inputEl.value);
-
-      if (!isValidPhoneDigits(cleaned)) {
-        if (fb) {
-          fb.classList.add("error");
-          fb.textContent = "Masukkan nomor WhatsApp aktif (8–14 digit angka tanpa 0 di depan).";
-        }
-        inputEl.focus();
-        return;
-      }
-
-      clearLeadFeedback();
-      lastLeadSubmitAt = now;
-
-      logLeadToSheet({
-        action: "quick_lead",
-        submission_id: generateSubmissionId(),
-        source: "quick_lead_hero",
-        website_url: "",
-        phone: "+62" + cleaned,
-        pkg: "Umum / Konsultasi Program",
-        qty: 1,
-        promo: "-",
-        total: "-",
-        extra: ""
-      });
-
-      const msg = `Halo Admin BIMBEL WANGSIT by Wangsit Om Jero, saya calon peserta/orang tua (+62 ${cleaned}) ingin meminta info jadwal & kuota program Bimbel Wangsit.`;
-      redirectToWhatsApp(msg);
-    };
-
-    const themeBtn = document.getElementById("theme-btn");
-    themeBtn.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      themeBtn.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
-    });
-
-    const revealEls = document.querySelectorAll(".reveal-item");
-    if ("IntersectionObserver" in window && revealEls.length) {
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
-      );
-      revealEls.forEach((el, idx) => {
-        el.style.transitionDelay = `${Math.min(idx % 4, 3) * 55}ms`;
-        revealObserver.observe(el);
-      });
-    } else {
-      revealEls.forEach((el) => el.classList.add("is-visible"));
-    }
-
-    const stickyBar = document.getElementById("sticky-bottom-bar");
-    const heroSection = document.querySelector(".rg-hero");
-
-    function updateStickyBar() {
-      if (!stickyBar || !heroSection) return;
-      const heroBottom = heroSection.getBoundingClientRect().bottom;
-      const shouldShow = heroBottom < 40;
-      stickyBar.classList.toggle("visible", shouldShow);
-    }
-    window.addEventListener("scroll", () => window.requestAnimationFrame(updateStickyBar), { passive: true });
-    updateStickyBar();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker
-          .register("./sw.js", { scope: "./" })
-          .catch(() => {});
-      });
-    }
-
-    updateTopbarAccountUI();
-    updateCarouselControls();
+    updateTopbarAccountButton();
   </script>
 </body>
 </html>
