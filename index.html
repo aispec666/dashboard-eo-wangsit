@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   <style>
     :root {
       --bg: #f5f6fa;
@@ -1150,6 +1151,37 @@
 
     .faq-item.open .faq-a { display: block; }
 
+    .faq-quick-ask {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 208, 56, 0.3);
+      border-radius: 16px;
+      padding: 15px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .faq-topic-btn {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0b1633;
+      background: var(--gold-bright);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+
     /* FOOTER */
     .site-footer {
       background: #050a16;
@@ -1241,7 +1273,7 @@
 
     .sheet-panel {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       max-height: 91vh;
       overflow-y: auto;
       background: var(--surface);
@@ -1358,6 +1390,17 @@
 
     .parent-card-row span { color: #cbd5e1; }
     .parent-card-row strong { color: #ffffff; text-align: right; }
+
+    .parent-bank-box {
+      margin-top: 10px;
+      background: rgba(255, 208, 56, 0.12);
+      border: 1px dashed rgba(255, 208, 56, 0.5);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      color: #f8fafc;
+      line-height: 1.5;
+    }
 
     .parent-card-hint {
       margin-top: 10px;
@@ -1606,9 +1649,14 @@
       border-radius: 999px;
     }
 
+    .profile-badge-ok.pending {
+      background: var(--gold-tint);
+      color: #92400e;
+    }
+
     .superapp-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-top: 12px;
       background: var(--surface-alt);
@@ -1617,9 +1665,13 @@
       border: 1px solid var(--border);
     }
 
+    @media (max-width: 520px) {
+      .superapp-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
     .superapp-tab-btn {
       font-family: inherit;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       border: none;
       background: transparent;
@@ -1649,6 +1701,135 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    /* QR PASS & ATTENDANCE */
+    .qr-pass-card {
+      background: linear-gradient(155deg, #0b1633 0%, #162b5c 100%);
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow-focus);
+    }
+
+    .qr-pass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .qr-canvas-wrap {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 6px auto 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .qr-pass-code {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0b1633;
+      letter-spacing: 0.04em;
+    }
+
+    .qr-locked-box {
+      background: var(--crimson-tint);
+      border: 1.5px dashed rgba(220, 38, 38, 0.38);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .qr-locked-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .qr-locked-desc {
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .attendance-checkpoints {
+      margin-top: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .checkpoint-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.75rem;
+    }
+
+    .checkpoint-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkpoint-pill {
+      font-size: 0.67rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+
+    .checkpoint-pill.checked {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .scanner-box {
+      margin-top: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      display: none;
+      gap: 8px;
+    }
+
+    .scanner-box.open { display: grid; }
+
+    .scanner-video {
+      width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      background: #000000;
+      object-fit: cover;
     }
 
     .pkg-info-banner {
@@ -1684,15 +1865,30 @@
     .checklist-list {
       list-style: none;
       display: grid;
-      gap: 6px;
-      margin-top: 6px;
-      color: var(--ink-muted);
+      gap: 7px;
+      margin-top: 8px;
     }
 
-    .checklist-list li::before {
-      content: "☐ ";
+    .checklist-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
       color: var(--ink);
-      font-weight: 800;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .checklist-item-btn.done {
+      opacity: 0.72;
+      text-decoration: line-through;
+      background: var(--ok-bg);
     }
 
     .subtest-grid {
@@ -1714,7 +1910,45 @@
       margin-top: 10px;
       font-size: 0.78rem;
       display: grid;
-      gap: 4px;
+      gap: 6px;
+    }
+
+    .trend-bars-box {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 84px;
+      padding: 8px 6px 2px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
+    .trend-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .trend-bar {
+      width: 100%;
+      max-width: 34px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--navy-mid);
+      transition: height 0.2s ease;
+    }
+
+    .trend-bar.reached { background: #16a34a; }
+
+    .trend-lbl {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ink-muted);
     }
 
     .tryout-history-list { display: grid; gap: 6px; margin-top: 8px; font-size: 0.74rem; }
@@ -1830,8 +2064,8 @@
             <li>
               <span class="dossier-idx">04</span>
               <div>
-                <div class="dossier-item-h">Portal Cek Status &amp; Target Skor</div>
-                <div class="dossier-item-p">Masuk memakai Email dan 4 digit terakhir nomor WA untuk memantau jadwal, checklist, serta gap skor 7 subtes.</div>
+                <div class="dossier-item-h">QR Pass Venue &amp; Absensi Karantina</div>
+                <div class="dossier-item-p">Peserta berstatus lunas otomatis memperoleh QR Code di Portal Peserta untuk registrasi venue dan absensi harian.</div>
               </div>
             </li>
           </ul>
@@ -1945,7 +2179,7 @@
               <div class="prog-tags">
                 <span class="prog-tag">3H2M Hotel</span>
                 <span class="prog-tag">Bedah Pola Om Jero</span>
-                <span class="prog-tag">Opsi DP 50% &lt; 17 Des</span>
+                <span class="prog-tag">QR Pass &amp; Absensi</span>
               </div>
             </div>
             <div class="prog-actions">
@@ -2025,9 +2259,9 @@
 
           <div class="ed-card ed-span-5">
             <div class="ed-num">Terstruktur</div>
-            <h3 class="ed-title">Pendampingan Kegiatan &amp; Administrasi</h3>
+            <h3 class="ed-title">Pendampingan Kegiatan &amp; Absensi QR</h3>
             <p class="ed-text">
-              Baik di Kebayoran Park Hotel maupun di Dehoek Jakarta, susunan sesi, data peserta, pembagian kamar, serta koordinasi dengan orang tua dikelola secara tertib oleh tim panitia.
+              Baik di Kebayoran Park Hotel maupun di Dehoek Jakarta, susunan sesi, pembagian kamar, serta registrasi masuk venue dan absensi harian peserta yang sudah lunas menggunakan QR Pass resmi.
             </p>
           </div>
         </div>
@@ -2102,7 +2336,7 @@
           <button type="button" class="faq-filter-btn" onclick="filterFaq('holiday', this)">Holiday Camp</button>
           <button type="button" class="faq-filter-btn" onclick="filterFaq('rutin', this)">Bimbel Rutin</button>
           <button type="button" class="faq-filter-btn" onclick="filterFaq('bayar', this)">Daftar &amp; Bayar</button>
-          <button type="button" class="faq-filter-btn" onclick="filterFaq('portal', this)">Portal &amp; Tryout</button>
+          <button type="button" class="faq-filter-btn" onclick="filterFaq('portal', this)">Portal &amp; QR Pass</button>
         </div>
 
         <div class="faq-item open" data-faq-cat="holiday">
@@ -2131,7 +2365,7 @@
             <span class="faq-chev">▾</span>
           </button>
           <div class="faq-a">
-            Peserta cukup menyiapkan identitas diri, pakaian harian yang rapi dan nyaman selama 3 hari 2 malam, perlengkapan pribadi, serta catatan target jurusan atau skor latihan awal. Detail alur check-in dan aturan kamar juga tersedia di tab <em>Jadwal &amp; Info</em> pada Portal Peserta.
+            Peserta cukup menyiapkan identitas diri, pakaian harian yang rapi dan nyaman selama 3 hari 2 malam, perlengkapan pribadi, serta catatan target jurusan atau skor latihan awal. Daftar perlengkapan interaktif dapat dicentang langsung di tab <em>Jadwal &amp; Info</em> pada Portal Peserta.
           </div>
         </div>
 
@@ -2171,17 +2405,30 @@
             <span class="faq-chev">▾</span>
           </button>
           <div class="faq-a">
-            Pada bagian <em>Simulasi Paket</em> maupun setelah pendaftaran terkirim, tekan tombol <strong>Tampilkan &amp; Kirim Info ke Orang Tua</strong>. Akan muncul kartu ringkasan yang siap dibaca bersama atau di-screenshot, lengkap dengan tombol <strong>Kirim ke WhatsApp</strong> untuk langsung diteruskan ke kontak orang tua.
+            Pada bagian <em>Simulasi Paket</em> maupun setelah pendaftaran terkirim, tekan tombol <strong>Tampilkan &amp; Kirim Info ke Orang Tua</strong>. Akan muncul kartu ringkasan lengkap dengan instruksi pembayaran, tombol pengingat kalender, serta tombol <strong>Kirim ke WhatsApp</strong> untuk langsung diteruskan ke kontak orang tua.
           </div>
         </div>
 
         <div class="faq-item" data-faq-cat="portal">
           <button type="button" class="faq-q" onclick="toggleFaq(this)">
-            <span>Bagaimana cara masuk ke Portal Peserta dan menggunakan fitur Tryout 7 Subtes?</span>
+            <span>Kapan QR Code registrasi venue dan absensi karantina muncul di Portal Peserta?</span>
             <span class="faq-chev">▾</span>
           </button>
           <div class="faq-a">
-            Pendaftaran tidak mewajibkan masuk akun di awal. Setelah mengisi formulir, klik tombol <strong>Portal Peserta</strong> di bagian atas, lalu masuk menggunakan <strong>Email terdaftar</strong> dan <strong>4 digit terakhir nomor WhatsApp</strong>. Di tab <em>Tryout 7 Subtes</em>, kamu bisa memasukkan nilai 7 subtes serta target skor rata-rata untuk melihat selisih poin dan 2 subtes terlemah.
+            Masuk ke <strong>Portal Peserta</strong> memakai <strong>Email terdaftar</strong> dan <strong>4 digit terakhir nomor WA</strong>, lalu buka tab <strong>QR Pass &amp; Absensi</strong>. QR Code otomatis aktif setelah pelunasan terverifikasi oleh admin (status <em>Lunas / Terverifikasi</em>) dan dapat diunduh sebagai gambar PNG untuk proses registrasi di venue maupun absensi harian selama kegiatan berlangsung.
+          </div>
+        </div>
+
+        <div class="faq-quick-ask">
+          <div>
+            <div style="font-size:0.84rem; font-weight:800; color:#ffffff;">Masih ada pertanyaan spesifik?</div>
+            <div style="font-size:0.74rem; color:#cbd5e1;">Pilih topik di samping untuk langsung chat admin dengan format siap kirim:</div>
+          </div>
+          <div class="faq-topic-chips">
+            <button type="button" class="faq-topic-btn" onclick="askSpecificWaTopic('kamar')">Tanya Request Kamar</button>
+            <button type="button" class="faq-topic-btn" onclick="askSpecificWaTopic('dp')">Tanya DP 50% &amp; Rekening</button>
+            <button type="button" class="faq-topic-btn" onclick="askSpecificWaTopic('rutin')">Tanya Jadwal Minggu</button>
+            <button type="button" class="faq-topic-btn" onclick="askSpecificWaTopic('qr')">Tanya Verifikasi QR Pass</button>
           </div>
         </div>
       </div>
@@ -2254,34 +2501,39 @@
         <div class="parent-card-title" id="pcard-program">Holiday Camp &amp; Tryout SNBT</div>
         <div class="parent-card-price" id="pcard-amount">Rp 2.800.000</div>
         <div class="parent-card-rows" id="pcard-rows"></div>
+        <div class="parent-bank-box" id="pcard-bank-note">
+          <strong>Instruksi Pembayaran &amp; Aktivasi QR Pass:</strong><br />
+          Konfirmasikan tujuan rekening resmi ke Admin WA <strong>0899-9327-082</strong>, cantumkan <strong>Nama Peserta + Kode Referensi</strong> pada berita transfer, lalu unggah bukti bayar di Portal Peserta untuk mengaktifkan QR Pass registrasi venue.
+        </div>
       </div>
 
       <p class="parent-card-hint">
-        Kartu di atas dapat langsung ditunjukkan kepada orang tua, di-screenshot, atau dikirim otomatis lewat WhatsApp dengan menekan tombol di bawah.
+        Kartu di atas dapat langsung ditunjukkan kepada orang tua, di-screenshot, disimpan ke pengingat kalender, atau dikirim otomatis lewat WhatsApp.
       </p>
 
       <div class="sheet-footer-actions">
+        <button type="button" class="btn-secondary-soft" onclick="downloadCalendarReminder()">Simpan Pengingat Kalender</button>
         <button type="button" class="btn-secondary-soft" id="pcard-copy-btn" onclick="copyParentCardText()">Salin Teks</button>
         <button type="button" class="btn-cta-gold" onclick="shareParentCardViaWhatsApp()">Kirim ke WhatsApp Orang Tua →</button>
       </div>
     </div>
   </div>
 
-  <!-- LOGIN / PORTAL PESERTA MODAL -->
+  <!-- LOGIN / PORTAL PESERTA & PANITIA MODAL -->
   <div class="sheet-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" onclick="handleBackdropClick(event, 'account-modal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div style="font-size:0.7rem; font-weight:800; color:var(--crimson); text-transform:uppercase;" id="account-modal-kicker">Portal Peserta</div>
-          <h3 class="sheet-title" id="account-modal-title">Masuk ke Portal Peserta</h3>
+          <div style="font-size:0.7rem; font-weight:800; color:var(--crimson); text-transform:uppercase;" id="account-modal-kicker">Portal Peserta &amp; Panitia</div>
+          <h3 class="sheet-title" id="account-modal-title">Masuk ke Portal</h3>
         </div>
         <button type="button" class="sheet-close-btn" onclick="closeAccountModal()" aria-label="Tutup modal akun">✕</button>
       </div>
 
       <div id="login-view-box">
         <p style="font-size:0.81rem; color:var(--ink-muted); margin-top:10px;">
-          Sudah mengisi formulir pendaftaran? Masuk menggunakan <strong>Email terdaftar</strong> dan <strong>4 digit terakhir nomor WA</strong> (atau PIN kustom) untuk melihat informasi paket, mengirim bukti bayar, dan menyimpan skor tryout.
+          Sudah mengisi formulir pendaftaran? Masuk menggunakan <strong>Email terdaftar</strong> dan <strong>4 digit terakhir nomor WA</strong> (atau <strong>PIN Panitia</strong> untuk petugas venue) guna melihat status pembayaran, QR Pass absensi, serta analisis skor tryout.
         </p>
 
         <form id="wangsit-login-form" class="reg-form-grid" onsubmit="handleUserLogin(event)" novalidate>
@@ -2315,10 +2567,12 @@
 
         <div class="superapp-tabs" role="tablist">
           <button type="button" class="superapp-tab-btn active" id="tab-btn-overview" onclick="switchSuperappTab('overview')">Profil &amp; Bayar</button>
+          <button type="button" class="superapp-tab-btn" id="tab-btn-qrpass" onclick="switchSuperappTab('qrpass')">QR Pass &amp; Absensi</button>
           <button type="button" class="superapp-tab-btn" id="tab-btn-schedule" onclick="switchSuperappTab('schedule')">Jadwal &amp; Info</button>
           <button type="button" class="superapp-tab-btn" id="tab-btn-tryout" onclick="switchSuperappTab('tryout')">Tryout 7 Subtes</button>
         </div>
 
+        <!-- TAB 1: PROFIL & BAYAR -->
         <div class="superapp-pane active" id="pane-overview">
           <div class="profile-meta-grid">
             <div class="profile-meta-row"><span>Paket Terdaftar</span><strong id="prof-pkg">-</strong></div>
@@ -2329,9 +2583,9 @@
           </div>
 
           <div class="reg-field-card" style="margin-top:11px;">
-            <label class="reg-label" for="payment-proof-file">Unggah Bukti Transfer / DP 50% (Maks. 5 MB)</label>
+            <label class="reg-label" for="payment-proof-file">Unggah Bukti Transfer / Pelunasan (Maks. 5 MB)</label>
             <input type="file" id="payment-proof-file" class="reg-input" accept=".pdf,.jpg,.jpeg,.png,.webp,image/*" />
-            <input type="text" id="payment-proof-note" class="reg-input" placeholder="Catatan opsional (misal: DP 50% Holiday Camp)" />
+            <input type="text" id="payment-proof-note" class="reg-input" placeholder="Catatan opsional (misal: Pelunasan 100% Holiday Camp)" />
             <div class="reg-status" id="payment-upload-status" role="status" aria-live="polite"></div>
             <div class="sheet-footer-actions" style="justify-content:flex-start;">
               <button type="button" class="btn-cta-gold" id="upload-proof-btn" onclick="handleUploadPaymentProof()">Kirim Bukti Bayar</button>
@@ -2340,7 +2594,76 @@
           </div>
         </div>
 
-        <!-- TAB JADWAL & INFO: DINAMIS BERDASARKAN PAKET PESERTA -->
+        <!-- TAB 2: QR PASS VENUE & ABSENSI HARIAN KARANTINA -->
+        <div class="superapp-pane" id="pane-qrpass">
+          <div id="qr-unlocked-view" style="display:none;">
+            <div class="qr-pass-card">
+              <div class="qr-pass-header">
+                <span>OFFICIAL PASS · BIMBEL WANGSIT</span>
+                <span style="background:rgba(34,197,94,0.22); color:#86efac; padding:2px 8px; border-radius:999px;">LUNAS / AKTIF</span>
+              </div>
+              <div style="font-weight:800; font-size:1.05rem;" id="qr-holder-name">-</div>
+              <div style="font-size:0.74rem; color:#cbd5e1; margin-bottom:6px;" id="qr-holder-pkg">-</div>
+
+              <div class="qr-canvas-wrap">
+                <canvas id="participant-qr-canvas" width="188" height="188"></canvas>
+                <div class="qr-pass-code" id="qr-pass-id-text">WANGSIT-PASS</div>
+              </div>
+
+              <div style="font-size:0.72rem; color:#cbd5e1; line-height:1.45;">
+                Tunjukkan QR Code ini kepada panitia saat <strong>registrasi ulang di venue</strong> dan <strong>absensi harian</strong> selama kegiatan berlangsung.
+              </div>
+
+              <div class="sheet-footer-actions" style="justify-content:center; margin-top:10px;">
+                <button type="button" class="btn-cta-gold" onclick="downloadParticipantQrPng()">Unduh PNG QR Pass</button>
+                <button type="button" class="btn-ghost-light" id="staff-scan-toggle-btn" style="width:auto; display:none;" onclick="toggleStaffScannerBox()">Mode Petugas Scan</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="qr-locked-view" class="qr-locked-box">
+            <div class="qr-locked-title">QR Pass Belum Aktif (Menunggu Pelunasan Lunas)</div>
+            <p class="qr-locked-desc" id="qr-locked-reason">
+              QR Code untuk registrasi di venue kegiatan dan absensi harian karantina otomatis diterbitkan setelah pembayaran lunas 100% diverifikasi oleh admin.
+            </p>
+            <div class="sheet-footer-actions" style="justify-content:center;">
+              <button type="button" class="btn-cta-gold" onclick="switchSuperappTab('overview')">Unggah Bukti Pelunasan</button>
+              <button type="button" class="btn-secondary-soft" onclick="refreshUserProfileFromSheet()">Cek Status Verifikasi</button>
+            </div>
+          </div>
+
+          <div class="attendance-checkpoints">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:0.8rem;" id="checkpoint-heading">Jadwal Sesi Absensi Karantina</strong>
+              <span style="font-size:0.69rem; color:var(--ink-muted);" id="checkpoint-sub">Kebayoran Park Hotel</span>
+            </div>
+            <ul class="checkpoint-list" id="checkpoint-list"></ul>
+          </div>
+
+          <!-- MODE PETUGAS SCANNER DI VENUE -->
+          <div class="scanner-box" id="staff-scanner-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:0.78rem;">Scanner Registrasi &amp; Absensi Panitia</strong>
+              <button type="button" class="btn-secondary-soft" style="padding:4px 9px; font-size:0.69rem;" onclick="toggleStaffScannerBox()">Tutup</button>
+            </div>
+            <select id="scanner-session-select" class="reg-select" style="font-size:0.76rem;">
+              <option value="day1_checkin">Hari 1 (21 Des) — Registrasi Venue &amp; Check-In</option>
+              <option value="day1_night">Hari 1 (21 Des) — Sesi Malam</option>
+              <option value="day2_morning">Hari 2 (22 Des) — Sesi Pagi</option>
+              <option value="day2_night">Hari 2 (22 Des) — Sesi Malam</option>
+              <option value="day3_final">Hari 3 (23 Des) — Final Tryout &amp; Checkout</option>
+            </select>
+            <video id="staff-scanner-video" class="scanner-video" playsinline muted style="display:none;"></video>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-cta-gold" style="font-size:0.73rem; padding:7px 11px;" onclick="startCameraQrScan()">Buka Kamera Scan</button>
+              <input type="text" id="manual-scan-code" class="reg-input" style="flex:1; min-width:140px; font-size:0.75rem;" placeholder="Atau tempel Kode QR / Email peserta" />
+              <button type="button" class="btn-secondary-soft" onclick="submitManualOrScannedPass()">Catat Hadir</button>
+            </div>
+            <div class="reg-status" id="scanner-status-box"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: JADWAL & INFO -->
         <div class="superapp-pane" id="pane-schedule">
           <div class="pkg-info-banner">
             <div class="pkg-info-kicker" id="pkg-info-kicker">Detail Paket Terdaftar</div>
@@ -2348,11 +2671,15 @@
           </div>
           <div class="profile-meta-grid" id="pkg-info-rows"></div>
           <div class="checklist-card">
-            <strong id="pkg-checklist-title">Checklist Persiapan Paket</strong>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong id="pkg-checklist-title">Checklist Persiapan Paket</strong>
+              <span style="font-size:0.69rem; color:var(--ink-muted);" id="pkg-checklist-progress">0/0 selesai</span>
+            </div>
             <ul class="checklist-list" id="pkg-checklist-items"></ul>
           </div>
         </div>
 
+        <!-- TAB 4: TRYOUT 7 SUBTES -->
         <div class="superapp-pane" id="pane-tryout">
           <form id="tryout-score-form" onsubmit="handleSaveTryoutScore(event)">
             <div class="reg-field-card">
@@ -2385,14 +2712,15 @@
             <div>Rata-rata Skor: <strong id="tryout-avg-val" style="font-size:1.05rem;">-</strong></div>
             <div id="tryout-gap-val">Target skor belum dihitung.</div>
             <div id="tryout-weak-subtests">Belum ada data tryout tersimpan.</div>
+            <div class="trend-bars-box" id="tryout-trend-bars" style="display:none;"></div>
           </div>
           <div class="tryout-history-list" id="tryout-history-list"></div>
         </div>
 
         <div class="sheet-footer-actions" style="margin-top:12px;">
           <button type="button" class="btn-secondary-soft" onclick="logoutUserSession()">Keluar</button>
-          <button type="button" class="btn-secondary-soft" onclick="openRegistrationWithProfile()">Daftar Paket Lain</button>
-          <button type="button" class="btn-cta-gold" onclick="openProfileWaConfirm()">Konfirmasi ke WA Admin →</button>
+          <button type="button" class="btn-secondary-soft" id="prof-register-more-btn" onclick="openRegistrationWithProfile()">Daftar Paket Lain</button>
+          <button type="button" class="btn-cta-gold" id="prof-wa-confirm-btn" onclick="openProfileWaConfirm()">Konfirmasi ke WA Admin →</button>
         </div>
       </div>
     </div>
@@ -2607,7 +2935,7 @@
               "Dapat menuliskan permintaan teman sekamar di formulir",
               "Konsumsi harian dan coffee break selama kegiatan",
               "Sesi bedah pola soal langsung bersama Om Jero dan tim",
-              "Modul cetak Wangsit, tryout harian, dan pendampingan panitia"
+              "Modul cetak Wangsit, tryout harian, dan QR Pass absensi venue"
             ]
           },
           single: {
@@ -2623,7 +2951,7 @@
               "Ruang istirahat dan belajar mandiri lebih tenang",
               "Konsumsi harian dan coffee break selama kegiatan",
               "Sesi bedah pola soal langsung bersama Om Jero dan tim",
-              "Modul cetak Wangsit, tryout harian, dan pendampingan panitia"
+              "Modul cetak Wangsit, tryout harian, dan QR Pass absensi venue"
             ]
           }
         }
@@ -2647,7 +2975,7 @@
               "Pertemuan tatap muka setiap hari Minggu (4 sesi/bulan) di Dehoek Jakarta",
               "Diskusi soal langsung di kelas bersama pengajar Wangsit",
               "Materi latihan dan pembahasan terstruktur pada tiap pertemuan",
-              "Konsultasi perkembangan belajar dan arah jurusan"
+              "QR Pass registrasi kehadiran setiap pertemuan Minggu"
             ]
           },
           online: {
@@ -2752,7 +3080,7 @@
       };
     }
 
-    /* PARENT VISUAL CARD + DIRECT WHATSAPP SHARE */
+    /* PARENT VISUAL CARD + DIRECT WHATSAPP SHARE + CALENDAR REMINDER */
     let activeParentCardPayload = null;
 
     function openParentSummaryModal(data, triggerEl) {
@@ -2795,6 +3123,9 @@
         ["Total Biaya Paket", formatRupiah(variant.price)],
         ["Kontak Admin WA", "0899-9327-082 (Bimbel Wangsit)"]
       ];
+      if (isDp) {
+        rows.splice(3, 0, ["Sisa Pelunasan", `${formatRupiah(dueAmount)} sebelum 21 Des`]);
+      }
 
       const waMessage = [
         "Halo Ayah/Bunda, berikut rincian program persiapan SNBT di BIMBEL WANGSIT (Om Jero):",
@@ -2813,7 +3144,9 @@
         programTitle: `${pkg.title} — ${variant.shortTitle}`,
         amountText: formatRupiah(dueAmount),
         rows,
-        waMessage
+        waMessage,
+        isHoliday: simState.prog === "holiday",
+        isDp
       }, triggerEl);
     };
 
@@ -2847,7 +3180,9 @@
         programTitle: `${s.pkgTitle} — ${s.variantTitle}`,
         amountText: s.totalFormatted,
         rows,
-        waMessage
+        waMessage,
+        isHoliday: s.pkgTitle.toLowerCase().includes("holiday"),
+        isDp: s.paymentLabel.toLowerCase().includes("50%")
       }, triggerEl);
     };
 
@@ -2867,6 +3202,42 @@
           setTimeout(() => { btn.textContent = orig; }, 1800);
         }
       } catch (_) {}
+    };
+
+    window.downloadCalendarReminder = function () {
+      const isDp = activeParentCardPayload && activeParentCardPayload.isDp;
+      const summary = isDp
+        ? "Batas Pembayaran DP 50% Holiday Camp Bimbel Wangsit"
+        : "Holiday Camp & Tryout SNBT — Bimbel Wangsit (Kebayoran Park Hotel)";
+      const dtStart = isDp ? "20261216T090000" : "20261221T080000";
+      const dtEnd = isDp ? "20261216T170000" : "20261223T170000";
+      const location = isDp ? "Transfer Bank / Konfirmasi WA 0899-9327-082" : "Kebayoran Park Hotel";
+
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Bimbel Wangsit//SNBT Event//ID",
+        "BEGIN:VEVENT",
+        `UID:wangsit-${Date.now()}@bimbelwangsit.id`,
+        `DTSTAMP:20261207T120000Z`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${summary}`,
+        `LOCATION:${location}`,
+        "DESCRIPTION:BIMBEL WANGSIT by Wangsit Om Jero. Admin WA: 0899-9327-082.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = isDp ? "pengingat-dp-bimbel-wangsit.ics" : "jadwal-holiday-camp-wangsit.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     };
 
     window.setSimProgram = function (progKey) {
@@ -2952,6 +3323,10 @@
       updateTopbarAccountUI();
     }
 
+    function isStaffUser(user) {
+      return Boolean(user && String(user.role || "").toLowerCase() === "staff");
+    }
+
     function updateTopbarAccountUI() {
       const user = readSavedProfile();
       const dot = document.getElementById("auth-status-dot");
@@ -2960,19 +3335,315 @@
       if (user) {
         const firstName = String(user.nama_panggilan || user.nama_lengkap || "Profil").trim().split(/\s+/)[0];
         if (dot) dot.style.display = "inline-block";
-        label.textContent = firstName;
+        label.textContent = isStaffUser(user) ? `Panitia · ${firstName}` : firstName;
       } else {
         if (dot) dot.style.display = "none";
         label.textContent = "Portal Peserta";
       }
     }
 
-    /* RENDER JADWAL, INFO & CHECKLIST BERDASARKAN PAKET YANG DIPILIH PESERTA */
+    /* CHECK WHETHER PARTICIPANT STATUS IS PAID IN FULL (LUNAS) */
+    function isUserPaidInFull(user) {
+      if (!user) return false;
+      const statusText = String(user.status_verifikasi || "").toLowerCase();
+      const billingText = String(user.skema_promo || "").toLowerCase();
+      const isPending = statusText.includes("menunggu") || statusText.includes("belum") || statusText.includes("tolak");
+      const isDpOnly = statusText.includes("dp") && !statusText.includes("lunas");
+      if (isPending || isDpOnly) return false;
+
+      const isVerified = statusText.includes("lunas") || statusText.includes("terverifikasi") || statusText.includes("verified") || statusText.includes("aktif");
+      if (!isVerified) return false;
+
+      if (billingText.includes("50%") && !statusText.includes("lunas")) return false;
+      return true;
+    }
+
+    function buildParticipantPassCode(user) {
+      const cleanEmail = String((user && user.email) || "guest").trim().toLowerCase();
+      const cleanWa = String((user && user.no_wa) || "0000").replace(/\D/g, "").slice(-4);
+      const hashBase = btoa(unescape(encodeURIComponent(`${cleanEmail}|${cleanWa}`))).replace(/[^A-Z0-9]/gi, "").slice(0, 8).toUpperCase();
+      return `WS27-${cleanWa || "0000"}-${hashBase}`;
+    }
+
+    function getAttendanceStorageKey(user) {
+      return `wangsit_attendance_v1_${user && user.email ? user.email.toLowerCase() : "guest"}`;
+    }
+
+    function readAttendanceLog(user) {
+      try {
+        return JSON.parse(localStorage.getItem(getAttendanceStorageKey(user)) || "{}");
+      } catch (_) { return {}; }
+    }
+
+    function saveAttendanceLog(user, mapObj) {
+      try { localStorage.setItem(getAttendanceStorageKey(user), JSON.stringify(mapObj)); } catch (_) {}
+    }
+
+    function renderQrPassAndAttendance(user) {
+      const unlockedBox = document.getElementById("qr-unlocked-view");
+      const lockedBox = document.getElementById("qr-locked-view");
+      const lockedReason = document.getElementById("qr-locked-reason");
+      const holderName = document.getElementById("qr-holder-name");
+      const holderPkg = document.getElementById("qr-holder-pkg");
+      const passIdText = document.getElementById("qr-pass-id-text");
+      const canvas = document.getElementById("participant-qr-canvas");
+      const checkHeading = document.getElementById("checkpoint-heading");
+      const checkSub = document.getElementById("checkpoint-sub");
+      const checkListEl = document.getElementById("checkpoint-list");
+      const checkpointsWrap = document.querySelector(".attendance-checkpoints");
+      const scannerBox = document.getElementById("staff-scanner-box");
+      const scanToggleBtn = document.getElementById("staff-scan-toggle-btn");
+
+      if (!unlockedBox || !lockedBox) return;
+
+      const staffMode = isStaffUser(user);
+
+      // JIKA LOGIN SEBAGAI PANITIA: Langsung tampilkan Scanner Venue, sembunyikan QR Pass pribadi
+      if (staffMode) {
+        unlockedBox.style.display = "none";
+        lockedBox.style.display = "none";
+        if (checkpointsWrap) checkpointsWrap.style.display = "none";
+        if (scanToggleBtn) scanToggleBtn.style.display = "none";
+        if (scannerBox) scannerBox.classList.add("open");
+        return;
+      }
+
+      // JIKA LOGIN SEBAGAI PESERTA BIASA: Sembunyikan total fitur scanner panitia
+      if (checkpointsWrap) checkpointsWrap.style.display = "block";
+      if (scanToggleBtn) scanToggleBtn.style.display = "none";
+      if (scannerBox) {
+        scannerBox.classList.remove("open");
+        stopCameraQrScan();
+      }
+
+      const paid = isUserPaidInFull(user);
+      const isRutin = String((user && user.paket_dipilih) || "").toLowerCase().includes("rutin");
+
+      if (paid) {
+        unlockedBox.style.display = "block";
+        lockedBox.style.display = "none";
+
+        const passCode = buildParticipantPassCode(user);
+        if (holderName) holderName.textContent = user.nama_lengkap || user.nama_panggilan || "Peserta Wangsit";
+        if (holderPkg) holderPkg.textContent = `${user.paket_dipilih || "Program SNBT"}${user.asal_sekolah ? " · " + user.asal_sekolah : ""}`;
+        if (passIdText) passIdText.textContent = passCode;
+
+        const qrPayload = JSON.stringify({
+          app: "BIMBEL_WANGSIT",
+          pass_id: passCode,
+          nama: user.nama_lengkap || user.nama_panggilan || "",
+          email: user.email || "",
+          paket: user.paket_dipilih || "",
+          status: user.status_verifikasi || "LUNAS"
+        });
+
+        if (canvas && window.QRCode && typeof window.QRCode.toCanvas === "function") {
+          window.QRCode.toCanvas(canvas, qrPayload, {
+            width: 188,
+            margin: 1,
+            color: { dark: "#0b1633", light: "#ffffff" }
+          }, () => {});
+        }
+      } else {
+        unlockedBox.style.display = "none";
+        lockedBox.style.display = "block";
+        if (lockedReason) {
+          lockedReason.textContent = `Status akun saat ini: "${(user && user.status_verifikasi) || "Menunggu Verifikasi"}". QR Code untuk registrasi venue dan absensi harian otomatis aktif setelah pembayaran lunas 100% terverifikasi.`;
+        }
+      }
+
+      const sessions = isRutin
+        ? [
+            { id: "minggu_1", label: "Pertemuan Minggu ke-1 — Registrasi Kelas" },
+            { id: "minggu_2", label: "Pertemuan Minggu ke-2 — Absensi Sesi" },
+            { id: "minggu_3", label: "Pertemuan Minggu ke-3 — Absensi Sesi" },
+            { id: "minggu_4", label: "Pertemuan Minggu ke-4 — Evaluasi Bulanan" }
+          ]
+        : [
+            { id: "day1_checkin", label: "Hari 1 (21 Des) — Registrasi Venue & Check-In Hotel" },
+            { id: "day1_night", label: "Hari 1 (21 Des) — Absensi Sesi Malam" },
+            { id: "day2_morning", label: "Hari 2 (22 Des) — Absensi Sesi Pagi" },
+            { id: "day2_night", label: "Hari 2 (22 Des) — Absensi Sesi Malam" },
+            { id: "day3_final", label: "Hari 3 (23 Des) — Final Tryout & Checkout" }
+          ];
+
+      if (checkHeading) checkHeading.textContent = isRutin ? "Log Kehadiran Kelas Mingguan" : "Jadwal Registrasi Venue & Absensi Karantina";
+      if (checkSub) checkSub.textContent = isRutin ? "Dehoek Jakarta / Kelas Aktif" : "Kebayoran Park Hotel (21–23 Des)";
+
+      const attLog = readAttendanceLog(user);
+      if (checkListEl) {
+        checkListEl.innerHTML = sessions.map((s) => {
+          const stamped = attLog[s.id];
+          return `
+            <li class="checkpoint-item">
+              <span>${s.label}</span>
+              <span class="checkpoint-pill ${stamped ? "checked" : ""}">${stamped ? "Hadir · " + stamped : "Belum Scan"}</span>
+            </li>
+          `;
+        }).join("");
+      }
+    }
+
+    window.downloadParticipantQrPng = function () {
+      const canvas = document.getElementById("participant-qr-canvas");
+      const user = readSavedProfile();
+      if (!canvas || !user) return;
+      const link = document.createElement("a");
+      link.download = `QR-Pass-Wangsit-${(user.nama_panggilan || "Peserta").replace(/\s+/g, "_")}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    };
+
+    let scannerStream = null;
+    let scannerRafId = null;
+
+    window.toggleStaffScannerBox = function () {
+      const currentUser = readSavedProfile();
+      if (!isStaffUser(currentUser)) return;
+      const box = document.getElementById("staff-scanner-box");
+      if (!box) return;
+      const opening = !box.classList.contains("open");
+      box.classList.toggle("open", opening);
+      if (!opening) stopCameraQrScan();
+    };
+
+    function stopCameraQrScan() {
+      if (scannerRafId) {
+        cancelAnimationFrame(scannerRafId);
+        scannerRafId = null;
+      }
+      if (scannerStream) {
+        scannerStream.getTracks().forEach((t) => t.stop());
+        scannerStream = null;
+      }
+      const video = document.getElementById("staff-scanner-video");
+      if (video) {
+        video.srcObject = null;
+        video.style.display = "none";
+      }
+    }
+
+    function showScannerStatus(type, msg) {
+      const box = document.getElementById("scanner-status-box");
+      if (!box) return;
+      box.className = `reg-status show ${type}`;
+      box.textContent = msg;
+    }
+
+    window.startCameraQrScan = async function () {
+      const currentUser = readSavedProfile();
+      if (!isStaffUser(currentUser)) {
+        return showScannerStatus("err", "Akses kamera scanner khusus akun Panitia.");
+      }
+
+      const video = document.getElementById("staff-scanner-video");
+      if (!video) return;
+
+      if (!("BarcodeDetector" in window)) {
+        return showScannerStatus("err", "Browser ini belum mendukung kamera BarcodeDetector langsung. Silakan tempel Kode Pass QR atau Email peserta pada kolom input.");
+      }
+
+      try {
+        stopCameraQrScan();
+        scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        video.srcObject = scannerStream;
+        video.style.display = "block";
+        await video.play();
+
+        const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+        const scanLoop = async () => {
+          if (!scannerStream) return;
+          try {
+            const barcodes = await detector.detect(video);
+            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+              document.getElementById("manual-scan-code").value = barcodes[0].rawValue;
+              stopCameraQrScan();
+              submitManualOrScannedPass();
+              return;
+            }
+          } catch (_) {}
+          scannerRafId = requestAnimationFrame(scanLoop);
+        };
+        scannerRafId = requestAnimationFrame(scanLoop);
+      } catch (err) {
+        showScannerStatus("err", "Tidak dapat mengakses kamera perangkat. Gunakan input manual kode QR di samping.");
+      }
+    };
+
+    window.submitManualOrScannedPass = async function () {
+      const currentUser = readSavedProfile();
+      if (!isStaffUser(currentUser)) {
+        return showScannerStatus("err", "Akses ditolak. Fitur scanner hanya untuk akun Panitia.");
+      }
+
+      const rawVal = document.getElementById("manual-scan-code")?.value.trim();
+      const sessionKey = document.getElementById("scanner-session-select")?.value || "day1_checkin";
+      const sessionLabel = document.getElementById("scanner-session-select")?.selectedOptions?.[0]?.textContent || sessionKey;
+      if (!rawVal) return showScannerStatus("err", "Scan QR Code atau masukkan Kode Pass / Email peserta terlebih dahulu.");
+
+      let parsedPass = { pass_id: rawVal, email: "", nama: "" };
+      try {
+        const obj = JSON.parse(rawVal);
+        if (obj && (obj.pass_id || obj.email)) parsedPass = obj;
+      } catch (_) {}
+
+      const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      showScannerStatus("ok", "Menyimpan data kehadiran ke spreadsheet...");
+
+      try {
+        const res = await postToAppsScript({
+          action: "qr_attendance_checkin",
+          submission_id: generateSubmissionId(),
+          source: "venue_qr_scanner",
+          pass_id: parsedPass.pass_id || rawVal,
+          email: parsedPass.email || rawVal,
+          nama_lengkap: parsedPass.nama || "-",
+          session_key: sessionKey,
+          session_label: sessionLabel,
+          timestamp_wib: `${timeStr} WIB`,
+          staff_email: currentUser.email || ""
+        });
+
+        if (res && res.status === "success") {
+          document.getElementById("manual-scan-code").value = "";
+          showScannerStatus("ok", `Presensi tercatat (${timeStr} WIB) — ${parsedPass.nama || parsedPass.pass_id || rawVal} (${sessionLabel}).`);
+        } else {
+          showScannerStatus("err", (res && res.message) || "Gagal menyimpan presensi ke spreadsheet.");
+        }
+      } catch (err) {
+        showScannerStatus("err", err && err.message ? err.message : "Koneksi gagal saat mencatat presensi.");
+      }
+    };
+
+    /* RENDER JADWAL, INFO & INTERACTIVE CHECKLIST BERDASARKAN PAKET */
+    function getChecklistStorageKey(user) {
+      return `wangsit_checklist_v1_${user && user.email ? user.email.toLowerCase() : "guest"}`;
+    }
+
+    function readChecklistState(user) {
+      try {
+        return JSON.parse(localStorage.getItem(getChecklistStorageKey(user)) || "{}");
+      } catch (_) { return {}; }
+    }
+
+    function saveChecklistState(user, stateObj) {
+      try { localStorage.setItem(getChecklistStorageKey(user), JSON.stringify(stateObj)); } catch (_) {}
+    }
+
+    window.toggleChecklistItem = function (idx) {
+      const user = readSavedProfile();
+      const state = readChecklistState(user);
+      state[idx] = !state[idx];
+      saveChecklistState(user, state);
+      renderPackageScheduleAndInfo(user);
+    };
+
     function renderPackageScheduleAndInfo(user) {
       const kickerEl = document.getElementById("pkg-info-kicker");
       const headingEl = document.getElementById("pkg-info-heading");
       const rowsEl = document.getElementById("pkg-info-rows");
       const checkTitleEl = document.getElementById("pkg-checklist-title");
+      const checkProgEl = document.getElementById("pkg-checklist-progress");
       const checkListEl = document.getElementById("pkg-checklist-items");
       if (!kickerEl || !headingEl || !rowsEl || !checkTitleEl || !checkListEl) return;
 
@@ -3008,7 +3679,7 @@
           : [
               "Pastikan rute menuju Dehoek Jakarta dan waktu keberangkatan sudah sesuai",
               "Bawa modul atau materi latihan, catatan, serta alat tulis lengkap",
-              "Hubungi admin jika berhalangan hadir pada jadwal hari Minggu"
+              "Unduh QR Pass di tab QR Pass & Absensi untuk registrasi kehadiran"
             ];
       } else {
         kickerEl.textContent = "Jadwal & Info · Holiday Camp & Tryout SNBT";
@@ -3018,11 +3689,12 @@
           ["Lokasi Karantina", "Kebayoran Park Hotel"],
           ["Tipe Kamar Terpilih", isSingle ? "Sekamar Sendiri (Single Room)" : "Sharing Berdua (Twin Bed)"],
           ["Skema & Tagihan", `${schemeText} · ${tagihanText}`],
-          ["Info Pembayaran / DP", "Angsuran 50% sebelum tanggal 17 Desember; pelunasan & check-in dikonfirmasi admin"]
+          ["Info Pembayaran & QR", "Lunas 100% membuka QR Pass untuk registrasi di venue & absensi harian"]
         ];
         checkTitle = "Checklist Persiapan Holiday Camp (Kebayoran Park Hotel)";
         checkItems = [
-          "Selesaikan DP 50% sebelum tanggal 17 Desember atau pelunasan sesuai skema",
+          "Selesaikan pelunasan paket agar QR Pass registrasi venue aktif",
+          "Unduh PNG QR Pass ke galeri ponsel sebelum keberangkatan ke hotel",
           "Siapkan kartu identitas, pakaian sopan dan nyaman untuk 3H2M, serta perlengkapan pribadi",
           isSingle
             ? "Kamar Single Room (1 peserta per kamar) — pastikan konfirmasi check-in ke panitia"
@@ -3035,8 +3707,23 @@
         <div class="profile-meta-row"><span>${k}</span><strong>${v}</strong></div>
       `).join("");
 
+      const state = readChecklistState(user);
+      let doneCount = 0;
       checkTitleEl.textContent = checkTitle;
-      checkListEl.innerHTML = checkItems.map((item) => `<li>${item}</li>`).join("");
+      checkListEl.innerHTML = checkItems.map((item, idx) => {
+        const isDone = Boolean(state[idx]);
+        if (isDone) doneCount++;
+        return `
+          <li>
+            <button type="button" class="checklist-item-btn ${isDone ? "done" : ""}" onclick="toggleChecklistItem(${idx})">
+              <span>${isDone ? "☑" : "☐"}</span>
+              <span>${item}</span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      if (checkProgEl) checkProgEl.textContent = `${doneCount}/${checkItems.length} selesai`;
     }
 
     function renderAccountModalContent() {
@@ -3046,6 +3733,9 @@
       const loginBox = document.getElementById("login-view-box");
       const profileBox = document.getElementById("profile-view-box");
       const loginStatus = document.getElementById("login-status-box");
+      const tabsBar = document.querySelector(".superapp-tabs");
+      const regMoreBtn = document.getElementById("prof-register-more-btn");
+      const waConfirmBtn = document.getElementById("prof-wa-confirm-btn");
 
       if (loginStatus) {
         loginStatus.className = "reg-status";
@@ -3053,21 +3743,40 @@
       }
 
       if (!user) {
-        if (kicker) kicker.textContent = "Portal Peserta";
-        if (title) title.textContent = "Masuk ke Portal Peserta";
+        if (kicker) kicker.textContent = "Portal Peserta & Panitia";
+        if (title) title.textContent = "Masuk ke Portal";
         if (loginBox) loginBox.style.display = "block";
         if (profileBox) profileBox.style.display = "none";
         return;
       }
 
-      if (kicker) kicker.textContent = "Portal Peserta · Aktif";
-      if (title) title.textContent = "Dashboard Peserta";
+      const staffMode = isStaffUser(user);
+      if (kicker) kicker.textContent = staffMode ? "Mode Panitia · Aktif" : "Portal Peserta · Aktif";
+      if (title) title.textContent = staffMode ? "Scanner Registrasi & Absensi Venue" : "Dashboard Peserta";
       if (loginBox) loginBox.style.display = "none";
       if (profileBox) profileBox.style.display = "block";
 
-      document.getElementById("prof-fullname").textContent = user.nama_lengkap || user.nama_panggilan || "Peserta Wangsit";
-      document.getElementById("prof-email-school").textContent = `${user.email}${user.asal_sekolah ? " · " + user.asal_sekolah : ""}`;
-      document.getElementById("prof-status").textContent = user.status_verifikasi || "Menunggu Verifikasi";
+      const statusBadge = document.getElementById("prof-status");
+      if (statusBadge) {
+        statusBadge.textContent = user.status_verifikasi || (staffMode ? "PANITIA AKTIF" : "Menunggu Verifikasi");
+        statusBadge.classList.toggle("pending", !staffMode && !isUserPaidInFull(user));
+      }
+
+      document.getElementById("prof-fullname").textContent = user.nama_lengkap || user.nama_panggilan || "Pengguna Wangsit";
+      document.getElementById("prof-email-school").textContent = staffMode
+        ? `${user.email} · Petugas Venue`
+        : `${user.email}${user.asal_sekolah ? " · " + user.asal_sekolah : ""}`;
+
+      if (regMoreBtn) regMoreBtn.style.display = staffMode ? "none" : "inline-flex";
+      if (waConfirmBtn) waConfirmBtn.style.display = staffMode ? "none" : "inline-flex";
+
+      if (staffMode) {
+        if (tabsBar) tabsBar.style.display = "none";
+        switchSuperappTab("qrpass");
+        return;
+      }
+
+      if (tabsBar) tabsBar.style.display = "grid";
       document.getElementById("prof-pkg").textContent = user.paket_dipilih || "Belum ada paket";
       document.getElementById("prof-billing").textContent = [user.skema_promo, user.total_tagihan].filter(Boolean).join(" · ") || "-";
       document.getElementById("prof-wa").textContent = user.no_wa || "-";
@@ -3080,6 +3789,7 @@
           : "Belum diunggah";
       }
 
+      renderQrPassAndAttendance(user);
       renderPackageScheduleAndInfo(user);
       renderTryoutAnalysis();
     }
@@ -3091,6 +3801,7 @@
     };
 
     window.closeAccountModal = function () {
+      stopCameraQrScan();
       document.getElementById("account-modal")?.classList.remove("open");
       if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
         lastModalTriggerEl.focus();
@@ -3099,6 +3810,7 @@
     };
 
     window.logoutUserSession = function () {
+      stopCameraQrScan();
       clearProfileSession();
       renderAccountModalContent();
     };
@@ -3108,7 +3820,7 @@
       if (!user) return window.openWaAdmin();
       const chosen = getAdminWaContact(0);
       const msg = [
-        `Halo ${chosen.label}, saya ingin mengonfirmasi data peserta:`,
+        `Halo ${chosen.label}, saya ingin mengonfirmasi data peserta & aktivasi QR Pass:`,
         `• Nama: ${user.nama_lengkap || user.nama_panggilan || "-"}`,
         `• Email: ${user.email}`,
         `• No. WA: ${user.no_wa || "-"}`,
@@ -3176,10 +3888,12 @@
     }
 
     window.switchSuperappTab = function (tabName) {
-      ["overview", "schedule", "tryout"].forEach((t) => {
+      if (tabName !== "qrpass") stopCameraQrScan();
+      ["overview", "qrpass", "schedule", "tryout"].forEach((t) => {
         document.getElementById(`tab-btn-${t}`)?.classList.toggle("active", t === tabName);
         document.getElementById(`pane-${t}`)?.classList.toggle("active", t === tabName);
       });
+      if (tabName === "qrpass") renderQrPassAndAttendance(readSavedProfile());
       if (tabName === "schedule") renderPackageScheduleAndInfo(readSavedProfile());
       if (tabName === "tryout") renderTryoutAnalysis();
     };
@@ -3189,6 +3903,7 @@
       const avgEl = document.getElementById("tryout-avg-val");
       const gapEl = document.getElementById("tryout-gap-val");
       const weakEl = document.getElementById("tryout-weak-subtests");
+      const trendEl = document.getElementById("tryout-trend-bars");
       const histEl = document.getElementById("tryout-history-list");
       if (!avgEl || !gapEl || !weakEl || !histEl) return;
 
@@ -3196,6 +3911,7 @@
         avgEl.textContent = "-";
         gapEl.textContent = "Isi nilai 7 subtes dan target skor untuk melihat selisih poin.";
         weakEl.textContent = "Belum ada data tryout yang tersimpan.";
+        if (trendEl) trendEl.style.display = "none";
         histEl.innerHTML = "";
         return;
       }
@@ -3210,6 +3926,24 @@
         ? `Target <strong>${targetNum}</strong> · Selisih <strong>+${diff} poin</strong> lagi.`
         : `Target <strong>${targetNum}</strong> · Sudah terlampaui (<strong>+${Math.abs(Number(diff)).toFixed(1)} poin</strong>).`;
       weakEl.innerHTML = `<strong>Fokus Perbaikan (${latest.label}):</strong> Prioritaskan <strong>${latest.weakest.join(" & ")}</strong>.`;
+
+      if (trendEl) {
+        const chronological = records.slice(0, 6).reverse();
+        trendEl.style.display = "flex";
+        trendEl.innerHTML = chronological.map((r) => {
+          const val = Number(r.avg || 0);
+          const pct = Math.max(12, Math.min(100, Math.round((val / 1000) * 100)));
+          const reached = val >= Number(r.target || 650);
+          return `
+            <div class="trend-col" title="${r.label}: ${r.avg}">
+              <span class="trend-lbl">${r.avg}</span>
+              <div class="trend-bar ${reached ? "reached" : ""}" style="height:${pct}%;"></div>
+              <span class="trend-lbl">${String(r.label).slice(0, 7)}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
       histEl.innerHTML = records.slice(0, 5).map((r) => `
         <div class="tryout-history-item">
           <div><strong>${r.label}</strong> · Terlemah: ${r.weakest.join(", ")}</div>
@@ -3317,7 +4051,7 @@
 
     function applyLoggedInProfileAutofill() {
       const user = readSavedProfile();
-      if (!user) return;
+      if (!user || isStaffUser(user)) return;
       const map = [
         ["reg-email", user.email],
         ["reg-fullname", user.nama_lengkap],
@@ -3407,6 +4141,17 @@
     window.openWaAdmin = function () {
       const chosen = getAdminWaContact(0);
       redirectToWhatsApp(`Halo ${chosen.label}, saya ingin menanyakan jadwal dan kuota Holiday Camp (21–23 Des) serta Bimbel Rutin Mingguan bersama Om Jero.`);
+    };
+
+    window.askSpecificWaTopic = function (topic) {
+      const chosen = getAdminWaContact(0);
+      const prompts = {
+        kamar: `Halo ${chosen.label}, saya ingin menanyakan ketersediaan kamar (Sharing Berdua / Sekamar Sendiri) dan cara request teman sekamar untuk Holiday Camp 21–23 Des.`,
+        dp: `Halo ${chosen.label}, saya ingin menanyakan detail rekening pembayaran dan ketentuan angsuran DP 50% sebelum 17 Desember untuk Holiday Camp.`,
+        rutin: `Halo ${chosen.label}, saya ingin menanyakan jadwal pertemuan hari Minggu dan ketersediaan kelas Bimbel Rutin (Offline Dehoek / Online).`,
+        qr: `Halo ${chosen.label}, saya sudah melakukan pelunasan dan ingin mengonfirmasi verifikasi akun agar QR Pass registrasi venue aktif.`
+      };
+      redirectToWhatsApp(prompts[topic] || prompts.dp);
     };
 
     function buildConfirmedSummaryText(s) {
@@ -3527,9 +4272,9 @@
 
       if (scheme === "angsuran50") {
         const half = variant.price * 0.5;
-        summaryEl.textContent = `DP tahap pertama sebesar ${formatRupiah(half)} (50%) sebelum tanggal 17 Desember. Sisa ${formatRupiah(half)} dilunasi sebelum hari pelaksanaan.`;
+        summaryEl.textContent = `DP tahap pertama sebesar ${formatRupiah(half)} (50%) sebelum tanggal 17 Desember. Sisa ${formatRupiah(half)} dilunasi sebelum hari pelaksanaan untuk mengaktifkan QR Pass.`;
       } else {
-        summaryEl.textContent = `Pelunasan penuh sebesar ${formatRupiah(variant.price)} (${variant.shortTitle}).`;
+        summaryEl.textContent = `Pelunasan penuh sebesar ${formatRupiah(variant.price)} (${variant.shortTitle}) — QR Pass registrasi venue aktif setelah verifikasi.`;
       }
     };
 
@@ -3758,6 +4503,8 @@
         };
 
         saveProfileSession({
+          role: "participant",
+          submission_id: activeSubmissionId,
           email,
           nama_lengkap: fullname,
           nama_panggilan: nickname,
