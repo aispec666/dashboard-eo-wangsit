@@ -725,6 +725,29 @@
       font-weight: 800;
     }
 
+    .sim-receipt-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .btn-ghost-light {
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-ghost-light:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
     /* PROGRAM CATALOG GRID */
     .catalog-active-grid {
       display: grid;
@@ -780,6 +803,20 @@
     .prog-pill.hot {
       background: var(--crimson);
       color: #ffffff;
+    }
+
+    .slot-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--crimson-tint);
+      color: var(--crimson);
+    }
+
+    .slot-badge.open-slot {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
     }
 
     .prog-title {
@@ -1039,6 +1076,31 @@
       margin: 0 auto;
     }
 
+    .faq-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .faq-filter-btn {
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .faq-filter-btn.active {
+      background: var(--gold);
+      color: #0b1633;
+      border-color: var(--gold);
+    }
+
     .faq-item {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1046,6 +1108,8 @@
       margin-bottom: 10px;
       overflow: hidden;
     }
+
+    .faq-item.filtered-out { display: none; }
 
     .faq-q {
       width: 100%;
@@ -1529,6 +1593,29 @@
       font-weight: 800;
     }
 
+    .checklist-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 8px;
+      font-size: 0.77rem;
+    }
+
+    .checklist-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin-top: 6px;
+      color: var(--ink-muted);
+    }
+
+    .checklist-list li::before {
+      content: "☐ ";
+      color: var(--ink);
+      font-weight: 800;
+    }
+
     .subtest-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1547,6 +1634,8 @@
       padding: 12px;
       margin-top: 10px;
       font-size: 0.78rem;
+      display: grid;
+      gap: 4px;
     }
 
     .tryout-history-list { display: grid; gap: 6px; margin-top: 8px; font-size: 0.74rem; }
@@ -1562,7 +1651,7 @@
   </style>
 </head>
 <body id="top">
-  <div class="live-ticker">
+  <div class="live-ticker" id="countdown-ticker">
     <span>SNBT 2027</span> ·
     <span>HOLIDAY CAMP 21–23 DES (KEBAYORAN PARK HOTEL) — BISA DP 50% SEBELUM TGL 17</span> ·
     <span>BIMBEL RUTIN TIAP MINGGU (DEHOEK JAKARTA &amp; ONLINE)</span>
@@ -1604,7 +1693,7 @@
     <section class="hero-arena">
       <div class="hero-grid">
         <div>
-          <div class="hero-eyebrow">SNBT 2027 · Logika &amp; Pola Soal</div>
+          <div class="hero-eyebrow" id="hero-countdown-pill">SNBT 2027 · Batas DP 50% Sebelum 17 Des</div>
           <h1 class="hero-h1">
             Pahami Pola Soal SNBT Lebih Dalam <span class="accent-word">Bareng Om Jero</span>
           </h1>
@@ -1662,8 +1751,8 @@
             <li>
               <span class="dossier-idx">04</span>
               <div>
-                <div class="dossier-item-h">Portal Cek Status &amp; Skor 7 Subtes</div>
-                <div class="dossier-item-p">Masuk memakai Email + 4 digit terakhir WA untuk lihat info paket &amp; progres tryout.</div>
+                <div class="dossier-item-h">Portal Cek Status &amp; Target Skor</div>
+                <div class="dossier-item-p">Masuk pakai Email + 4 digit WA untuk cek jadwal paket, checklist, &amp; gap skor 7 subtes.</div>
               </div>
             </li>
           </ul>
@@ -1683,7 +1772,7 @@
           <a href="#sec-program" class="jump-chip"><span class="tag-dot" style="background:var(--teal);"></span>Bimbel Rutin Mingguan</a>
           <a href="#sec-tutor" class="jump-chip"><span class="tag-dot" style="background:#3b82f6;"></span>Tim Pengajar</a>
         </div>
-        <span style="font-size:0.73rem; font-weight:700; color:var(--ink-muted);">Daftar langsung tanpa login</span>
+        <span style="font-size:0.73rem; font-weight:700; color:var(--ink-muted);" id="deadline-sub-note">DP 50% sebelum 17 Des · Camp 21–23 Des</span>
       </div>
     </div>
 
@@ -1739,9 +1828,14 @@
                 <p class="receipt-note" id="sim-rec-note">Karantina 3 hari 2 malam sekamar berdua (twin bed) di Kebayoran Park Hotel.</p>
                 <ul class="receipt-bullets" id="sim-rec-bullets"></ul>
               </div>
-              <button type="button" class="btn-cta-gold" style="width:100%;" id="sim-rec-cta">
-                Lanjut ke Formulir Pendaftaran →
-              </button>
+              <div class="sim-receipt-actions">
+                <button type="button" class="btn-cta-gold" style="width:100%;" id="sim-rec-cta">
+                  Lanjut ke Formulir Pendaftaran →
+                </button>
+                <button type="button" class="btn-ghost-light" id="sim-copy-parent-btn" onclick="copySimulatorParentSummary()">
+                  Salin Ringkasan untuk Orang Tua
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1762,7 +1856,7 @@
             <div>
               <div class="prog-meta-top">
                 <span class="prog-pill hot">21–23 Des · Kebayoran Park Hotel</span>
-                <span style="font-size:0.72rem; font-weight:800; color:var(--crimson);">Kuota Terbatas</span>
+                <span class="slot-badge">Kuota Terbatas</span>
               </div>
               <h3 class="prog-title">Holiday Camp &amp; Tryout SNBT</h3>
               <div class="prog-price-tag">Rp 2.800.000 – Rp 3.200.000</div>
@@ -1785,7 +1879,7 @@
             <div>
               <div class="prog-meta-top">
                 <span class="prog-pill">Tiap Hari Minggu · Bulanan</span>
-                <span style="font-size:0.72rem; font-weight:800; color:var(--teal);">Offline &amp; Online</span>
+                <span class="slot-badge open-slot">Slot Tersedia</span>
               </div>
               <h3 class="prog-title">Bimbel Rutin Mingguan</h3>
               <div class="prog-price-tag">Rp 1.500.000 – Rp 2.000.000 / bln</div>
@@ -1922,9 +2016,16 @@
     <section class="faq-section" id="sec-faq">
       <div class="faq-box">
         <div class="sec-kicker" style="color:var(--gold-bright);">Tanya Jawab</div>
-        <h2 class="sec-title" style="margin-bottom:18px;">Pertanyaan yang Sering Ditanyakan</h2>
+        <h2 class="sec-title" style="margin-bottom:12px;">Pertanyaan yang Sering Ditanyakan</h2>
 
-        <div class="faq-item open">
+        <div class="faq-filter-bar" role="tablist" aria-label="Filter kategori FAQ">
+          <button type="button" class="faq-filter-btn active" onclick="filterFaq('all', this)">Semua</button>
+          <button type="button" class="faq-filter-btn" onclick="filterFaq('holiday', this)">Holiday Camp</button>
+          <button type="button" class="faq-filter-btn" onclick="filterFaq('rutin', this)">Bimbel Rutin</button>
+          <button type="button" class="faq-filter-btn" onclick="filterFaq('bayar', this)">Daftar &amp; Bayar</button>
+        </div>
+
+        <div class="faq-item open" data-faq-cat="rutin">
           <button type="button" class="faq-q" onclick="toggleFaq(this)">
             <span>Bagaimana jadwal, lokasi, dan biaya Bimbel Rutin offline maupun online?</span>
             <span class="faq-chev">▾</span>
@@ -1934,7 +2035,7 @@
           </div>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-item" data-faq-cat="holiday">
           <button type="button" class="faq-q" onclick="toggleFaq(this)">
             <span>Apa saja pilihan kamar dan opsi pembayaran di Holiday Camp SNBT?</span>
             <span class="faq-chev">▾</span>
@@ -1944,13 +2045,13 @@
           </div>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-item" data-faq-cat="bayar">
           <button type="button" class="faq-q" onclick="toggleFaq(this)">
-            <span>Apakah harus login dulu untuk daftar paket?</span>
+            <span>Apakah harus login dulu untuk daftar paket dan kirim bukti bayar?</span>
             <span class="faq-chev">▾</span>
           </button>
           <div class="faq-a">
-            Tidak perlu. Kamu bisa langsung isi formulir pendaftaran dan unggah foto diri tanpa akun. Setelah mendaftar, kamu bisa masuk ke Portal Peserta memakai Email + 4 digit terakhir nomor WhatsApp untuk melihat detail paket, mengunggah bukti transfer, dan mencatat skor tryout.
+            Tidak perlu login untuk mengisi formulir pendaftaran. Setelah mendaftar, kamu bisa masuk ke Portal Peserta memakai Email + 4 digit terakhir nomor WhatsApp untuk melihat detail paket, checklist persiapan, mengunggah bukti transfer, dan mencatat target skor tryout.
           </div>
         </div>
       </div>
@@ -2083,13 +2184,25 @@
             <div class="pkg-info-heading" id="pkg-info-heading">-</div>
           </div>
           <div class="profile-meta-grid" id="pkg-info-rows"></div>
+          <div class="checklist-card">
+            <strong id="pkg-checklist-title">Checklist Persiapan Paket</strong>
+            <ul class="checklist-list" id="pkg-checklist-items"></ul>
+          </div>
         </div>
 
         <div class="superapp-pane" id="pane-tryout">
           <form id="tryout-score-form" onsubmit="handleSaveTryoutScore(event)">
             <div class="reg-field-card">
-              <label class="reg-label" for="tryout-label-input">Nama / Label Tryout</label>
-              <input type="text" id="tryout-label-input" class="reg-input" placeholder="Cth: TO Simulasi #1" required />
+              <div class="reg-two-col">
+                <div>
+                  <label class="reg-label" for="tryout-label-input">Nama / Label Tryout</label>
+                  <input type="text" id="tryout-label-input" class="reg-input" placeholder="Cth: TO Simulasi #1" required />
+                </div>
+                <div>
+                  <label class="reg-label" for="tryout-target-input">Target Skor Rata-rata</label>
+                  <input type="number" id="tryout-target-input" class="reg-input" min="100" max="1000" value="650" required />
+                </div>
+              </div>
               <div class="subtest-grid">
                 <div><label class="reg-help" for="score-pu">Penalaran Umum (PU)</label><input type="number" id="score-pu" class="reg-input" min="0" max="1000" required /></div>
                 <div><label class="reg-help" for="score-ppu">PPU</label><input type="number" id="score-ppu" class="reg-input" min="0" max="1000" required /></div>
@@ -2107,6 +2220,7 @@
 
           <div class="tryout-summary-card">
             <div>Rata-rata Skor: <strong id="tryout-avg-val" style="font-size:1.05rem;">-</strong></div>
+            <div id="tryout-gap-val">Target skor belum dihitung.</div>
             <div id="tryout-weak-subtests">Belum ada data tryout tersimpan.</div>
           </div>
           <div class="tryout-history-list" id="tryout-history-list"></div>
@@ -2277,6 +2391,7 @@
         <div class="reg-after-actions" id="reg-after-actions">
           <button type="button" class="btn-cta-gold" id="reg-confirm-wa-btn" onclick="openConfirmedRegistrationWa()">Konfirmasi ke WA Admin →</button>
           <button type="button" class="btn-secondary-soft" id="reg-copy-summary-btn" onclick="copyConfirmedRegistrationSummary()">Salin Ringkasan</button>
+          <button type="button" class="btn-secondary-soft" id="reg-copy-parent-after-btn" onclick="copyConfirmedParentSummary()">Salin untuk Orang Tua</button>
           <button type="button" class="btn-secondary-soft" onclick="resetRegistrationFormOnly()">Daftar Peserta Lain</button>
         </div>
 
@@ -2391,6 +2506,27 @@
       }
     };
 
+    /* COUNTDOWN HELPER (DP 50% BEFORE DEC 17, 2026 & CAMP DEC 21, 2026) */
+    function renderCountdownBadges() {
+      const now = new Date();
+      const dpDeadline = new Date("2026-12-17T00:00:00+07:00");
+      const campStart = new Date("2026-12-21T08:00:00+07:00");
+      const daysToDp = Math.max(0, Math.ceil((dpDeadline - now) / (1000 * 60 * 60 * 24)));
+      const daysToCamp = Math.max(0, Math.ceil((campStart - now) / (1000 * 60 * 60 * 24)));
+
+      const heroPill = document.getElementById("hero-countdown-pill");
+      if (heroPill) {
+        heroPill.textContent = daysToDp > 0
+          ? `SNBT 2027 · ${daysToDp} Hari Lagi Batas DP 50% (17 Des)`
+          : "SNBT 2027 · Pendaftaran & Konfirmasi Slot Aktif";
+      }
+
+      const subNote = document.getElementById("deadline-sub-note");
+      if (subNote) {
+        subNote.textContent = `DP 50% < 17 Des (H-${daysToDp}) · Holiday Camp 21–23 Des (H-${daysToCamp})`;
+      }
+    }
+
     /* INTERACTIVE SIMULATOR STATE */
     let simState = {
       prog: "holiday",
@@ -2452,6 +2588,33 @@
         openRegistrationPage(simState.prog, simState.variant, cta, simState.pay);
       };
     }
+
+    window.copySimulatorParentSummary = async function () {
+      const btn = document.getElementById("sim-copy-parent-btn");
+      const pkg = PROGRAM_CATALOG[simState.prog] || PROGRAM_CATALOG.holiday;
+      const variant = pkg.variants[simState.variant] || pkg.variants[pkg.defaultVariant];
+      const isDp = pkg.hasInstallment && simState.pay === "angsuran50";
+      const dueAmount = isDp ? variant.price * 0.5 : variant.price;
+      const chosen = getAdminWaContact(0);
+
+      const text = [
+        "Ringkasan Program — BIMBEL WANGSIT by Wangsit Om Jero",
+        `• Program: ${pkg.title} (${variant.shortTitle})`,
+        `• Jadwal/Lokasi: ${pkg.kicker}`,
+        `• Skema: ${isDp ? "Angsuran DP 50% (sebelum 17 Des)" : "Lunas 100%"}`,
+        `• Nominal: ${formatRupiah(dueAmount)} (Total paket: ${formatRupiah(variant.price)})`,
+        `• Admin WA: 0899-9327-082 (${chosen.label})`
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = "Ringkasan Ortu Tersalin ✓";
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        }
+      } catch (_) {}
+    };
 
     window.setSimProgram = function (progKey) {
       simState.prog = progKey;
@@ -2551,12 +2714,14 @@
       }
     }
 
-    /* RENDER JADWAL & INFO BERDASARKAN PAKET YANG DIPILIH PESERTA */
+    /* RENDER JADWAL, INFO & CHECKLIST BERDASARKAN PAKET YANG DIPILIH PESERTA */
     function renderPackageScheduleAndInfo(user) {
       const kickerEl = document.getElementById("pkg-info-kicker");
       const headingEl = document.getElementById("pkg-info-heading");
       const rowsEl = document.getElementById("pkg-info-rows");
-      if (!kickerEl || !headingEl || !rowsEl) return;
+      const checkTitleEl = document.getElementById("pkg-checklist-title");
+      const checkListEl = document.getElementById("pkg-checklist-items");
+      if (!kickerEl || !headingEl || !rowsEl || !checkTitleEl || !checkListEl) return;
 
       const pkgText = String((user && user.paket_dipilih) || "").toLowerCase();
       const schemeText = String((user && user.skema_promo) || "-");
@@ -2567,6 +2732,9 @@
       const isSingle = pkgText.includes("sendiri") || pkgText.includes("single");
 
       let rows = [];
+      let checkTitle = "";
+      let checkItems = [];
+
       if (isRutin) {
         kickerEl.textContent = "Jadwal & Info · Bimbel Rutin Mingguan";
         headingEl.textContent = user.paket_dipilih || "Bimbel Rutin Mingguan";
@@ -2577,6 +2745,18 @@
           ["Skema & Tagihan", `${schemeText} · ${tagihanText}`],
           ["Ketentuan Kehadiran", "Konfirmasi kehadiran/izin sebelum jadwal sesi dimulai"]
         ];
+        checkTitle = "Checklist Persiapan Kelas Mingguan";
+        checkItems = isOnline
+          ? [
+              "Pastikan koneksi internet & perangkat (laptop/tablet/HP) siap sebelum sesi Minggu dimulai",
+              "Siapkan buku catatan & alat tulis untuk bedah pola soal",
+              "Cek grup/portal untuk materi latihan & akses rekaman pembahasan"
+            ]
+          : [
+              "Pastikan rute menuju Dehoek Jakarta & jam berangkat sudah aman",
+              "Bawa modul/handout, catatan latihan, & alat tulis lengkap",
+              "Konfirmasi ke admin jika berhalangan hadir di hari Minggu"
+            ];
       } else {
         kickerEl.textContent = "Jadwal & Info · Holiday Camp & Tryout SNBT";
         headingEl.textContent = user.paket_dipilih || "Holiday Camp & Tryout SNBT";
@@ -2587,11 +2767,23 @@
           ["Skema & Tagihan", `${schemeText} · ${tagihanText}`],
           ["Info Pembayaran / DP", "Angsuran 50% sebelum tgl 17 Desember; pelunasan & check-in dikonfirmasi admin"]
         ];
+        checkTitle = "Checklist Persiapan Holiday Camp (Kebayoran Park Hotel)";
+        checkItems = [
+          "Selesaikan DP 50% sebelum tanggal 17 Desember atau pelunasan sesuai skema",
+          "Siapkan identitas diri, pakaian sopan/nyaman untuk 3H2M, & perlengkapan pribadi",
+          isSingle
+            ? "Kamar Single Room (1 peserta/kamar) — pastikan konfirmasi check-in ke panitia"
+            : "Kamar Twin Sharing (berdua) — pastikan request teman sekamar sudah sesuai data",
+          "Siapkan target prodi & catatan hasil tryout awal untuk sesi evaluasi"
+        ];
       }
 
       rowsEl.innerHTML = rows.map(([k, v]) => `
         <div class="profile-meta-row"><span>${k}</span><strong>${v}</strong></div>
       `).join("");
+
+      checkTitleEl.textContent = checkTitle;
+      checkListEl.innerHTML = checkItems.map((item) => `<li>${item}</li>`).join("");
     }
 
     function renderAccountModalContent() {
@@ -2742,19 +2934,28 @@
     function renderTryoutAnalysis() {
       const records = readTryoutRecords();
       const avgEl = document.getElementById("tryout-avg-val");
+      const gapEl = document.getElementById("tryout-gap-val");
       const weakEl = document.getElementById("tryout-weak-subtests");
       const histEl = document.getElementById("tryout-history-list");
-      if (!avgEl || !weakEl || !histEl) return;
+      if (!avgEl || !gapEl || !weakEl || !histEl) return;
 
       if (!records.length) {
         avgEl.textContent = "-";
+        gapEl.textContent = "Isi skor 7 subtes & target skor untuk melihat gap poin.";
         weakEl.textContent = "Belum ada data tryout tersimpan.";
         histEl.innerHTML = "";
         return;
       }
 
       const latest = records[0];
+      const avgNum = Number(latest.avg || 0);
+      const targetNum = Number(latest.target || 650);
+      const diff = (targetNum - avgNum).toFixed(1);
+
       avgEl.textContent = `${latest.avg} / 1000`;
+      gapEl.innerHTML = diff > 0
+        ? `Target <strong>${targetNum}</strong> · Kurang <strong>+${diff} poin</strong> lagi.`
+        : `Target <strong>${targetNum}</strong> · Sudah terlampaui (<strong>+${Math.abs(Number(diff)).toFixed(1)} poin</strong>).`;
       weakEl.innerHTML = `<strong>Fokus Perbaikan (${latest.label}):</strong> Prioritaskan <strong>${latest.weakest.join(" & ")}</strong>.`;
       histEl.innerHTML = records.slice(0, 5).map((r) => `
         <div class="tryout-history-item">
@@ -2767,6 +2968,9 @@
     window.handleSaveTryoutScore = function (e) {
       e.preventDefault();
       const label = document.getElementById("tryout-label-input").value.trim();
+      const target = Number(document.getElementById("tryout-target-input")?.value || 650);
+      if (isNaN(target) || target < 100 || target > 1000) return alert("Target skor harus 100–1000.");
+
       const fields = [
         { code: "PU", id: "score-pu" }, { code: "PPU", id: "score-ppu" },
         { code: "PBM", id: "score-pbm" }, { code: "PK", id: "score-pk" },
@@ -2782,7 +2986,7 @@
       const avg = (scores.reduce((a, b) => a + b.val, 0) / scores.length).toFixed(1);
       const weakest = [...scores].sort((a, b) => a.val - b.val).slice(0, 2).map((s) => `${s.code} (${s.val})`);
       const existing = readTryoutRecords();
-      existing.unshift({ label: label || `TO #${existing.length + 1}`, avg, weakest, savedAt: new Date().toISOString() });
+      existing.unshift({ label: label || `TO #${existing.length + 1}`, target, avg, weakest, savedAt: new Date().toISOString() });
       saveTryoutRecords(existing.slice(0, 15));
       renderTryoutAnalysis();
     };
@@ -2966,6 +3170,18 @@
       ].join("\n");
     }
 
+    function buildConfirmedParentSummaryText(s) {
+      return [
+        "Info Pendaftaran Anak — BIMBEL WANGSIT by Wangsit Om Jero",
+        `• Kode Ref: ${s.submissionId}`,
+        `• Peserta: ${s.fullname} (${s.school})`,
+        `• Program: ${s.pkgTitle} - ${s.variantTitle}`,
+        `• Skema Bayar: ${s.paymentLabel}`,
+        `• Nominal Tagihan/DP: ${s.totalFormatted}`,
+        "• WA Admin: 0899-9327-082"
+      ].join("\n");
+    }
+
     window.openConfirmedRegistrationWa = function () {
       if (!lastConfirmedSummary) return window.openWaAdmin();
       redirectToWhatsApp(buildConfirmedSummaryText(lastConfirmedSummary));
@@ -2980,6 +3196,20 @@
         if (btn) {
           const orig = btn.textContent;
           btn.textContent = "Tersalin ✓";
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        }
+      } catch (_) {}
+    };
+
+    window.copyConfirmedParentSummary = async function () {
+      const btn = document.getElementById("reg-copy-parent-after-btn");
+      if (!lastConfirmedSummary) return;
+      const text = buildConfirmedParentSummaryText(lastConfirmedSummary);
+      try {
+        await navigator.clipboard.writeText(text);
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = "Ringkasan Ortu Tersalin ✓";
           setTimeout(() => { btn.textContent = orig; }, 1800);
         }
       } catch (_) {}
@@ -3346,6 +3576,15 @@
       btn.closest(".faq-item")?.classList.toggle("open");
     };
 
+    window.filterFaq = function (cat, btnEl) {
+      document.querySelectorAll(".faq-filter-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        const itemCat = item.getAttribute("data-faq-cat");
+        item.classList.toggle("filtered-out", cat !== "all" && itemCat !== cat);
+      });
+    };
+
     window.clearLeadFeedback = function () {
       const fb = document.getElementById("lead-feedback");
       if (fb) {
@@ -3408,6 +3647,7 @@
       });
     }
 
+    renderCountdownBadges();
     renderSimulator();
     updateTopbarAccountUI();
   </script>
