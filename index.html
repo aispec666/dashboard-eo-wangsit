@@ -1858,7 +1858,6 @@
         </div>
 
         <div class="paket-carousel" id="paket-carousel">
-          <!-- 1. Holiday Camp (2 Opsi Kamar + Angsuran 50% sebelum tgl 17) -->
           <div class="paket-card reveal-item" data-pkg-key="holiday">
             <div>
               <div class="pk-head-row">
@@ -1887,7 +1886,6 @@
             </div>
           </div>
 
-          <!-- 2. Bimbel Rutin Offline / Online (2 Opsi Tipe Kelas) -->
           <div class="paket-card reveal-item" data-pkg-key="rutin">
             <div>
               <div class="pk-head-row">
@@ -1916,7 +1914,6 @@
             </div>
           </div>
 
-          <!-- 3. Supercamp (Coming Soon) -->
           <div class="paket-card is-coming-soon reveal-item" aria-disabled="true">
             <div>
               <div class="pk-head-row">
@@ -1945,7 +1942,6 @@
             </div>
           </div>
 
-          <!-- 4. Tryout CBT (Coming Soon) -->
           <div class="paket-card is-coming-soon reveal-item" aria-disabled="true">
             <div>
               <div class="pk-head-row">
@@ -1974,7 +1970,6 @@
             </div>
           </div>
 
-          <!-- 5. Paket Modul (Slot Habis) -->
           <div class="paket-card is-locked-soldout reveal-item" aria-disabled="true">
             <div>
               <div class="pk-head-row">
@@ -2229,7 +2224,7 @@
     </div>
   </div>
 
-  <!-- Package Detail Bottom Sheet Drawer (Dengan Opsi Kamar / Tipe Kelas Otomatis) -->
+  <!-- Package Detail Bottom Sheet Drawer -->
   <div class="sheet-backdrop" id="pkg-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onclick="handleBackdropClick(event, 'pkg-sheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -2258,7 +2253,7 @@
     </div>
   </div>
 
-  <!-- Dedicated Registration Page Modal (Langsung ke Spreadsheet & Google Drive, Tanpa GForm) -->
+  <!-- Dedicated Registration Page Modal -->
   <div class="sheet-backdrop" id="reg-page-modal" role="dialog" aria-modal="true" aria-labelledby="reg-page-title" onclick="handleBackdropClick(event, 'reg-page-modal')">
     <div class="sheet-panel reg-panel">
       <div class="sheet-handle"></div>
@@ -2276,8 +2271,8 @@
           <span>Lengkapi identitas &amp; pilihan prodi</span>
         </div>
         <div class="reg-step-pill">
-          <strong>2. Upload Foto Diri</strong>
-          <span>Tersimpan otomatis ke Google Drive</span>
+          <strong>2. Kompres &amp; Upload Foto</strong>
+          <span>Otomatis diringkas lalu ke Drive</span>
         </div>
         <div class="reg-step-pill">
           <strong>3. Rekap Spreadsheet</strong>
@@ -2286,7 +2281,6 @@
       </div>
 
       <form id="wangsit-reg-form" class="reg-form-grid" onsubmit="handleRegistrationSubmit(event)" novalidate>
-        <!-- Honeypot field anti-bot -->
         <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
           <label for="reg-website-hp">Website</label>
           <input type="text" id="reg-website-hp" name="website_url" tabindex="-1" autocomplete="off" />
@@ -2388,11 +2382,11 @@
 
         <div class="reg-field-card">
           <label class="reg-label" for="reg-photo">FOTO DIRI (formal/bebas) <span class="reg-req">*</span></label>
-          <div class="reg-help">Upload 1 file yang didukung: PDF, document, atau image (JPG/PNG/WEBP). Maks 5 MB.</div>
+          <div class="reg-help">Upload 1 file yang didukung: PDF, document, atau image (JPG/PNG/WEBP). Maks 5 MB (foto otomatis dikompres sebelum dikirim).</div>
           <input type="file" id="reg-photo" class="reg-input" accept=".pdf,.doc,.docx,image/*" onchange="updatePhotoFileMeta()" required />
           <div class="reg-file-meta" id="reg-photo-meta">Belum ada file dipilih.</div>
           <div class="reg-drive-note">
-            File otomatis diunggah ke folder Google Drive panitia dan tautan file langsung tercatat di Spreadsheet saat tombol kirim ditekan.
+            File gambar otomatis dikompres di perangkat agar upload lebih cepat, lalu disimpan ke folder Google Drive panitia.
           </div>
         </div>
 
@@ -2408,7 +2402,7 @@
         <div class="reg-status" id="reg-status-box" role="status" aria-live="polite"></div>
 
         <div class="reg-after-actions" id="reg-after-actions">
-          <button type="button" class="btn-gold-pill" onclick="openWaAdmin()">Konfirmasi ke WA Admin →</button>
+          <button type="button" class="btn-gold-pill" id="reg-confirm-wa-btn" onclick="openConfirmedRegistrationWa()">Konfirmasi ke WA Admin →</button>
           <button type="button" class="btn-secondary-soft" onclick="resetRegistrationFormOnly()">Daftar Peserta Lain</button>
         </div>
 
@@ -2423,7 +2417,9 @@
   <script>
     const ADMIN_WA_NUMBER = "6281219550717";
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwt4JSOp6ZqkFcsXgBqkzoKIlES6ZTsEMkiWs9xtqdf8zYHU4UN59d2N0VsgLTDsYOx/exec";
-    const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB (batas aman payload POST Google Apps Script)
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
+    const MAX_IMAGE_DIMENSION = 1200;
+    const IMAGE_JPEG_QUALITY = 0.78;
 
     const PROGRAM_CATALOG = {
       holiday: {
@@ -2512,10 +2508,17 @@
     let activeSheetVariantKey = "sharing";
     let activeRegPkgKey = "holiday";
     let activeRegVariantKey = "sharing";
+    let activeSubmissionId = generateSubmissionId();
+    let lastConfirmedSummary = null;
     let lastModalTriggerEl = null;
     let isSubmittingReg = false;
     let lastRegSubmitAt = 0;
     let lastLeadSubmitAt = 0;
+
+    function generateSubmissionId() {
+      const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
+      return `WS-${Date.now().toString(36).toUpperCase()}-${rand}`;
+    }
 
     function formatRupiah(num) {
       return "Rp " + Number(num || 0).toLocaleString("id-ID");
@@ -2533,30 +2536,90 @@
       return digits.length >= 8 && digits.length <= 14;
     }
 
-    function readFileAsBase64Payload(file) {
+    function readRawFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
-        if (!file) {
-          reject(new Error("File foto diri belum dipilih."));
-          return;
-        }
-        if (file.size > MAX_FILE_BYTES) {
-          reject(new Error("Ukuran file foto diri melebihi batas 5 MB."));
-          return;
-        }
         const reader = new FileReader();
-        reader.onload = () => {
-          const rawResult = String(reader.result || "");
-          const base64Data = rawResult.includes(",") ? rawResult.split(",")[1] : rawResult;
-          resolve({
-            name: file.name,
-            mimeType: file.type || "application/octet-stream",
-            size: file.size,
-            base64: base64Data
-          });
-        };
-        reader.onerror = () => reject(new Error("Gagal membaca file foto dari perangkat."));
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Gagal membaca file dari perangkat."));
         reader.readAsDataURL(file);
       });
+    }
+
+    function compressImageDataUrl(dataUrl, originalName) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let width = img.width;
+          let height = img.height;
+          if (!width || !height) {
+            resolve(null);
+            return;
+          }
+          if (width > MAX_IMAGE_DIMENSION || height > MAX_IMAGE_DIMENSION) {
+            if (width >= height) {
+              height = Math.round((height * MAX_IMAGE_DIMENSION) / width);
+              width = MAX_IMAGE_DIMENSION;
+            } else {
+              width = Math.round((width * MAX_IMAGE_DIMENSION) / height);
+              height = MAX_IMAGE_DIMENSION;
+            }
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            resolve(null);
+            return;
+          }
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedUrl = canvas.toDataURL("image/jpeg", IMAGE_JPEG_QUALITY);
+          const base64Part = compressedUrl.includes(",") ? compressedUrl.split(",")[1] : compressedUrl;
+          const approxBytes = Math.floor((base64Part.length * 3) / 4);
+          const baseName = String(originalName || "foto_diri").replace(/\.[^.]+$/, "");
+
+          resolve({
+            name: `${baseName}_compressed.jpg`,
+            mimeType: "image/jpeg",
+            size: approxBytes,
+            base64: base64Part,
+            compressed: true
+          });
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      });
+    }
+
+    async function prepareUploadFilePayload(file) {
+      if (!file) {
+        throw new Error("File foto diri belum dipilih.");
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        throw new Error("Ukuran file foto diri melebihi batas 5 MB.");
+      }
+
+      const dataUrl = await readRawFileAsDataUrl(file);
+      const rawBase64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
+
+      if (file.type && file.type.startsWith("image/")) {
+        const compressed = await compressImageDataUrl(dataUrl, file.name);
+        if (compressed && compressed.base64 && compressed.size < file.size && compressed.size <= MAX_FILE_BYTES) {
+          return compressed;
+        }
+      }
+
+      return {
+        name: file.name,
+        mimeType: file.type || "application/octet-stream",
+        size: file.size,
+        base64: rawBase64,
+        compressed: false
+      };
     }
 
     function logLeadToSheet(payload) {
@@ -2586,6 +2649,26 @@
       redirectToWhatsApp(msg);
     };
 
+    window.openConfirmedRegistrationWa = function () {
+      if (!lastConfirmedSummary) {
+        window.openWaAdmin();
+        return;
+      }
+      const s = lastConfirmedSummary;
+      const msg = [
+        "Halo Admin Bimbel Wangsit, saya sudah mengisi form pendaftaran:",
+        `• Kode Ref: ${s.submissionId}`,
+        `• Nama: ${s.fullname} (${s.nickname})`,
+        `• Asal Sekolah: ${s.school}`,
+        `• WA Peserta: ${s.waPeserta}`,
+        `• Paket & Opsi: ${s.pkgTitle} - ${s.variantTitle}`,
+        `• Skema Bayar: ${s.paymentLabel}`,
+        `• Tagihan/DP: ${s.totalFormatted}`,
+        `• File Foto: ${s.fileName}`
+      ].join("\n");
+      redirectToWhatsApp(msg);
+    };
+
     function renderVariantPills(containerId, pkgKey, selectedVariantKey, onSelectFnName) {
       const container = document.getElementById(containerId);
       const pkg = PROGRAM_CATALOG[pkgKey];
@@ -2608,7 +2691,6 @@
       });
     }
 
-    /* Package Bottom Sheet Logic */
     function renderPackageSheetContent() {
       const pkg = PROGRAM_CATALOG[activeSheetPkgKey];
       if (!pkg) return;
@@ -2676,7 +2758,6 @@
       }
     };
 
-    /* Registration Modal Logic */
     window.updatePaymentSummaryNote = function () {
       const pkg = PROGRAM_CATALOG[activeRegPkgKey];
       const summaryEl = document.getElementById("reg-payment-summary");
@@ -2750,6 +2831,9 @@
       if (file.size > MAX_FILE_BYTES) {
         metaEl.textContent = `${file.name} (${sizeMb} MB) — Melebihi batas maksimal 5 MB!`;
         metaEl.classList.add("warn");
+      } else if (file.type && file.type.startsWith("image/")) {
+        metaEl.textContent = `${file.name} (${sizeMb} MB) — Akan otomatis dikompres sebelum dikirim.`;
+        metaEl.classList.remove("warn");
       } else {
         metaEl.textContent = `Siap diunggah ke Drive: ${file.name} (${sizeMb} MB)`;
         metaEl.classList.remove("warn");
@@ -2760,6 +2844,8 @@
       const form = document.getElementById("wangsit-reg-form");
       const statusBox = document.getElementById("reg-status-box");
       const afterActions = document.getElementById("reg-after-actions");
+      activeSubmissionId = generateSubmissionId();
+      lastConfirmedSummary = null;
       if (form) form.reset();
       syncRegPackageUI(activeRegPkgKey, activeRegVariantKey);
       updatePhotoFileMeta();
@@ -2777,6 +2863,7 @@
       const statusBox = document.getElementById("reg-status-box");
       const afterActions = document.getElementById("reg-after-actions");
 
+      activeSubmissionId = generateSubmissionId();
       syncRegPackageUI(pkgKey, variantKey);
 
       if (statusBox) {
@@ -2811,12 +2898,12 @@
       }
     }
 
-    function setRegSubmitting(state) {
+    function setRegSubmitting(state, labelText) {
       isSubmittingReg = state;
       const btn = document.getElementById("reg-submit-btn");
       if (btn) {
         btn.disabled = state;
-        btn.textContent = state ? "Mengunggah ke Drive & Menyimpan..." : "Kirim Pendaftaran →";
+        btn.textContent = state ? (labelText || "Mengunggah ke Drive & Menyimpan...") : "Kirim Pendaftaran →";
       }
     }
 
@@ -2907,38 +2994,43 @@
         }
       }
 
-      setRegSubmitting(true);
+      setRegSubmitting(true, "Mengompres & Mengunggah...");
 
       try {
-        const photoPayload = await readFileAsBase64Payload(photoFile);
+        const photoPayload = await prepareUploadFilePayload(photoFile);
+        const totalFormatted = formatRupiah(dueNow);
+        const waPesertaFormatted = "+62" + waPesertaDigits;
+        const waOrtuFormatted = "+62" + waOrtuDigits;
 
         const parts = [
+          `Ref: ${activeSubmissionId}`,
           `Opsi: ${variant.shortTitle}`,
           `Bayar: ${paymentLabel}`,
           `Email: ${email}`,
           `Nama: ${fullname} (${nickname})`,
           `Sekolah: ${school}`,
           `Gender: ${gender}`,
-          `WA Ortu: +62${waOrtuDigits} (${parentName})`
+          `WA Ortu: ${waOrtuFormatted} (${parentName})`
         ];
         if (isSharingRoom) {
           parts.push(`Kamar: ${roommate || "-"}`);
         }
         parts.push(
           `Prodi: ${major.replace(/\s+/g, " ")}`,
-          `File Foto: ${photoFile.name} (${Math.round(photoFile.size / 1024)} KB)`,
+          `File Foto: ${photoPayload.name} (${Math.max(1, Math.round(photoPayload.size / 1024))} KB)`,
           `Setuju: Ya`
         );
 
         const requestPayload = {
           action: "register_full",
+          submission_id: activeSubmissionId,
           source: "page_pendaftaran_form",
           website_url: honeypotVal,
-          phone: "+62" + waPesertaDigits,
+          phone: waPesertaFormatted,
           pkg: variant.waLabel,
           qty: 1,
           promo: paymentLabel,
-          total: formatRupiah(dueNow),
+          total: totalFormatted,
           extra: parts.join(" | "),
           paket_program: pkg.title,
           opsi_varian: variant.shortTitle,
@@ -2948,9 +3040,9 @@
           nama_lengkap: fullname,
           nama_panggilan: nickname,
           asal_sekolah: school,
-          no_wa_peserta: "+62" + waPesertaDigits,
+          no_wa_peserta: waPesertaFormatted,
           nama_orang_tua: parentName,
-          no_wa_orang_tua: "+62" + waOrtuDigits,
+          no_wa_orang_tua: waOrtuFormatted,
           jenis_kelamin: gender,
           request_teman_kamar: isSharingRoom ? (roommate || "-") : "-",
           pilihan_kampus_jurusan: major,
@@ -2966,9 +3058,25 @@
         });
 
         lastRegSubmitAt = Date.now();
+        lastConfirmedSummary = {
+          submissionId: activeSubmissionId,
+          fullname,
+          nickname,
+          school,
+          waPeserta: waPesertaFormatted,
+          pkgTitle: pkg.title,
+          variantTitle: variant.shortTitle,
+          paymentLabel,
+          totalFormatted,
+          fileName: photoPayload.name
+        };
+
+        const kbFinal = Math.max(1, Math.round(photoPayload.size / 1024));
+        const compressNote = photoPayload.compressed ? ` (dikompres jadi ~${kbFinal} KB)` : ` (~${kbFinal} KB)`;
+
         showRegStatus(
           "ok",
-          `Pendaftaran berhasil! Data ${fullname} (${variant.shortTitle} · ${paymentLabel}) dan file "${photoFile.name}" sudah masuk ke Spreadsheet & Google Drive.`,
+          `Pendaftaran berhasil! Data ${fullname} (${variant.shortTitle} · ${paymentLabel}) dan file "${photoPayload.name}"${compressNote} sudah terkirim ke Spreadsheet & Google Drive. Kode Ref: ${activeSubmissionId}.`,
           true
         );
       } catch (err) {
@@ -3088,6 +3196,7 @@
 
       logLeadToSheet({
         action: "quick_lead",
+        submission_id: generateSubmissionId(),
         source: "quick_lead_hero",
         website_url: "",
         phone: "+62" + cleaned,
