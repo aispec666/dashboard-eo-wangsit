@@ -1288,6 +1288,84 @@
       cursor: pointer;
     }
 
+    /* PARENT VISUAL CARD */
+    .parent-card-frame {
+      margin-top: 14px;
+      background: linear-gradient(155deg, #0b1633 0%, #162b5c 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 208, 56, 0.55);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 14px 32px rgba(11, 22, 51, 0.24);
+    }
+
+    .parent-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 12px;
+    }
+
+    .parent-card-brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .parent-card-tag {
+      font-size: 0.67rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .parent-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .parent-card-price {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .parent-card-rows {
+      display: grid;
+      gap: 7px;
+      font-size: 0.78rem;
+    }
+
+    .parent-card-row {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .parent-card-row span { color: #cbd5e1; }
+    .parent-card-row strong { color: #ffffff; text-align: right; }
+
+    .parent-card-hint {
+      margin-top: 10px;
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
     .variant-picker-box {
       margin-top: 12px;
       background: var(--surface-alt);
@@ -1383,7 +1461,7 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: flex-end;
-      padding-top: 8px;
+      padding-top: 10px;
     }
 
     .btn-secondary-soft {
@@ -1833,8 +1911,8 @@
                 <button type="button" class="btn-cta-gold" style="width:100%;" id="sim-rec-cta">
                   Lanjut ke Formulir Pendaftaran →
                 </button>
-                <button type="button" class="btn-ghost-light" id="sim-copy-parent-btn" onclick="copySimulatorParentSummary()">
-                  Salin Ringkasan untuk Orang Tua
+                <button type="button" class="btn-ghost-light" id="sim-copy-parent-btn" onclick="openParentSummaryFromSimulator(this)">
+                  Tampilkan &amp; Kirim Info ke Orang Tua
                 </button>
               </div>
             </div>
@@ -2089,11 +2167,11 @@
 
         <div class="faq-item" data-faq-cat="bayar">
           <button type="button" class="faq-q" onclick="toggleFaq(this)">
-            <span>Apakah siswa atau orang tua bisa menyalin ringkasan biaya terlebih dahulu sebelum mendaftar?</span>
+            <span>Bagaimana cara membagikan rincian biaya dan jadwal ke orang tua?</span>
             <span class="faq-chev">▾</span>
           </button>
           <div class="faq-a">
-            Bisa. Pada bagian <em>Simulasi Paket</em> maupun setelah pendaftaran terkirim, tersedia tombol <strong>Salin Ringkasan untuk Orang Tua</strong> yang memuat nama program, pilihan kamar/kelas, skema bayar, nominal tagihan/DP, dan kontak Admin WA.
+            Pada bagian <em>Simulasi Paket</em> maupun setelah pendaftaran terkirim, tekan tombol <strong>Tampilkan &amp; Kirim Info ke Orang Tua</strong>. Akan muncul kartu ringkasan yang siap dibaca bersama atau di-screenshot, lengkap dengan tombol <strong>Kirim ke WhatsApp</strong> untuk langsung diteruskan ke kontak orang tua.
           </div>
         </div>
 
@@ -2153,6 +2231,39 @@
         <div style="font-family:'Space Grotesk',sans-serif; font-size:0.92rem; font-weight:700;">Holiday Camp &amp; Bimbel Rutin SNBT</div>
       </div>
       <button type="button" class="btn-cta-gold" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar Sekarang →</button>
+    </div>
+  </div>
+
+  <!-- PARENT VISUAL CARD & DIRECT WA SHARE MODAL -->
+  <div class="sheet-backdrop" id="parent-summary-modal" role="dialog" aria-modal="true" aria-labelledby="parent-modal-title" onclick="handleBackdropClick(event, 'parent-summary-modal')">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div style="font-size:0.7rem; font-weight:800; color:var(--crimson); text-transform:uppercase;">Informasi untuk Orang Tua</div>
+          <h3 class="sheet-title" id="parent-modal-title">Ringkasan Program &amp; Biaya</h3>
+        </div>
+        <button type="button" class="sheet-close-btn" onclick="closeParentSummaryModal()" aria-label="Tutup ringkasan orang tua">✕</button>
+      </div>
+
+      <div class="parent-card-frame" id="parent-visual-card">
+        <div class="parent-card-top">
+          <span class="parent-card-brand">BIMBEL WANGSIT · OM JERO</span>
+          <span class="parent-card-tag" id="pcard-badge">Rincian Resmi</span>
+        </div>
+        <div class="parent-card-title" id="pcard-program">Holiday Camp &amp; Tryout SNBT</div>
+        <div class="parent-card-price" id="pcard-amount">Rp 2.800.000</div>
+        <div class="parent-card-rows" id="pcard-rows"></div>
+      </div>
+
+      <p class="parent-card-hint">
+        Kartu di atas dapat langsung ditunjukkan kepada orang tua, di-screenshot, atau dikirim otomatis lewat WhatsApp dengan menekan tombol di bawah.
+      </p>
+
+      <div class="sheet-footer-actions">
+        <button type="button" class="btn-secondary-soft" id="pcard-copy-btn" onclick="copyParentCardText()">Salin Teks</button>
+        <button type="button" class="btn-cta-gold" onclick="shareParentCardViaWhatsApp()">Kirim ke WhatsApp Orang Tua →</button>
+      </div>
     </div>
   </div>
 
@@ -2442,8 +2553,8 @@
 
         <div class="reg-after-actions" id="reg-after-actions">
           <button type="button" class="btn-cta-gold" id="reg-confirm-wa-btn" onclick="openConfirmedRegistrationWa()">Konfirmasi ke WA Admin →</button>
+          <button type="button" class="btn-secondary-soft" id="reg-copy-parent-after-btn" onclick="openParentSummaryFromConfirmed(this)">Tampilkan &amp; Kirim Info ke Orang Tua</button>
           <button type="button" class="btn-secondary-soft" id="reg-copy-summary-btn" onclick="copyConfirmedRegistrationSummary()">Salin Ringkasan</button>
-          <button type="button" class="btn-secondary-soft" id="reg-copy-parent-after-btn" onclick="copyConfirmedParentSummary()">Salin untuk Orang Tua</button>
           <button type="button" class="btn-secondary-soft" onclick="resetRegistrationFormOnly()">Daftar Peserta Lain</button>
         </div>
 
@@ -2641,28 +2752,118 @@
       };
     }
 
-    window.copySimulatorParentSummary = async function () {
-      const btn = document.getElementById("sim-copy-parent-btn");
+    /* PARENT VISUAL CARD + DIRECT WHATSAPP SHARE */
+    let activeParentCardPayload = null;
+
+    function openParentSummaryModal(data, triggerEl) {
+      if (triggerEl) lastModalTriggerEl = triggerEl;
+      activeParentCardPayload = data;
+
+      document.getElementById("pcard-badge").textContent = data.badge || "Rincian Resmi";
+      document.getElementById("pcard-program").textContent = data.programTitle;
+      document.getElementById("pcard-amount").textContent = data.amountText;
+
+      const rowsEl = document.getElementById("pcard-rows");
+      rowsEl.innerHTML = data.rows.map(([label, val]) => `
+        <div class="parent-card-row">
+          <span>${label}</span>
+          <strong>${val}</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("parent-summary-modal")?.classList.add("open");
+    }
+
+    window.closeParentSummaryModal = function () {
+      document.getElementById("parent-summary-modal")?.classList.remove("open");
+      if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
+        lastModalTriggerEl.focus();
+        lastModalTriggerEl = null;
+      }
+    };
+
+    window.openParentSummaryFromSimulator = function (triggerEl) {
       const pkg = PROGRAM_CATALOG[simState.prog] || PROGRAM_CATALOG.holiday;
       const variant = pkg.variants[simState.variant] || pkg.variants[pkg.defaultVariant];
       const isDp = pkg.hasInstallment && simState.pay === "angsuran50";
       const dueAmount = isDp ? variant.price * 0.5 : variant.price;
-      const chosen = getAdminWaContact(0);
 
-      const text = [
-        "Ringkasan Program — BIMBEL WANGSIT by Wangsit Om Jero",
+      const rows = [
+        ["Opsi Paket", variant.shortTitle],
+        ["Jadwal & Lokasi", pkg.kicker],
+        ["Skema Pembayaran", isDp ? "Angsuran DP 50% (sebelum 17 Des)" : "Lunas 100%"],
+        ["Total Biaya Paket", formatRupiah(variant.price)],
+        ["Kontak Admin WA", "0899-9327-082 (Bimbel Wangsit)"]
+      ];
+
+      const waMessage = [
+        "Halo Ayah/Bunda, berikut rincian program persiapan SNBT di BIMBEL WANGSIT (Om Jero):",
+        "",
         `• Program: ${pkg.title} (${variant.shortTitle})`,
         `• Jadwal/Lokasi: ${pkg.kicker}`,
-        `• Skema: ${isDp ? "Angsuran DP 50% (sebelum 17 Des)" : "Lunas 100%"}`,
-        `• Nominal: ${formatRupiah(dueAmount)} (Total paket: ${formatRupiah(variant.price)})`,
-        `• Admin WA: 0899-9327-082 (${chosen.label})`
+        `• Skema Pembayaran: ${isDp ? "Angsuran DP 50% sebelum tanggal 17 Desember" : "Lunas 100%"}`,
+        `• Nominal yang Dibayarkan: ${formatRupiah(dueAmount)} (Total paket: ${formatRupiah(variant.price)})`,
+        "• Kontak Admin Resmi: 0899-9327-082",
+        "",
+        "Mohon izin pertimbangannya ya."
       ].join("\n");
 
+      openParentSummaryModal({
+        badge: "Simulasi Biaya",
+        programTitle: `${pkg.title} — ${variant.shortTitle}`,
+        amountText: formatRupiah(dueAmount),
+        rows,
+        waMessage
+      }, triggerEl);
+    };
+
+    window.openParentSummaryFromConfirmed = function (triggerEl) {
+      if (!lastConfirmedSummary) return;
+      const s = lastConfirmedSummary;
+
+      const rows = [
+        ["Kode Referensi", s.submissionId],
+        ["Nama Peserta", `${s.fullname} (${s.school})`],
+        ["Paket Terdaftar", `${s.pkgTitle} · ${s.variantTitle}`],
+        ["Skema Pembayaran", s.paymentLabel],
+        ["Kontak Admin WA", "0899-9327-082 (Bimbel Wangsit)"]
+      ];
+
+      const waMessage = [
+        "Halo Ayah/Bunda, pendaftaran BIMBEL WANGSIT (Om Jero) sudah berhasil dikirim dengan rincian berikut:",
+        "",
+        `• Kode Referensi: ${s.submissionId}`,
+        `• Peserta: ${s.fullname} (${s.school})`,
+        `• Program: ${s.pkgTitle} — ${s.variantTitle}`,
+        `• Skema Bayar: ${s.paymentLabel}`,
+        `• Nominal Tagihan/DP: ${s.totalFormatted}`,
+        "• Kontak Admin Resmi: 0899-9327-082",
+        "",
+        "Mohon bantuannya untuk proses pembayaran ya."
+      ].join("\n");
+
+      openParentSummaryModal({
+        badge: `Ref: ${s.submissionId}`,
+        programTitle: `${s.pkgTitle} — ${s.variantTitle}`,
+        amountText: s.totalFormatted,
+        rows,
+        waMessage
+      }, triggerEl);
+    };
+
+    window.shareParentCardViaWhatsApp = function () {
+      if (!activeParentCardPayload) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(activeParentCardPayload.waMessage)}`, "_blank", "noopener");
+    };
+
+    window.copyParentCardText = async function () {
+      const btn = document.getElementById("pcard-copy-btn");
+      if (!activeParentCardPayload) return;
       try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(activeParentCardPayload.waMessage);
         if (btn) {
           const orig = btn.textContent;
-          btn.textContent = "Ringkasan Orang Tua Tersalin ✓";
+          btn.textContent = "Teks Tersalin ✓";
           setTimeout(() => { btn.textContent = orig; }, 1800);
         }
       } catch (_) {}
@@ -3222,18 +3423,6 @@
       ].join("\n");
     }
 
-    function buildConfirmedParentSummaryText(s) {
-      return [
-        "Informasi Pendaftaran Anak — BIMBEL WANGSIT by Wangsit Om Jero",
-        `• Kode Ref: ${s.submissionId}`,
-        `• Peserta: ${s.fullname} (${s.school})`,
-        `• Program: ${s.pkgTitle} - ${s.variantTitle}`,
-        `• Skema Bayar: ${s.paymentLabel}`,
-        `• Nominal Tagihan/DP: ${s.totalFormatted}`,
-        "• WA Admin: 0899-9327-082"
-      ].join("\n");
-    }
-
     window.openConfirmedRegistrationWa = function () {
       if (!lastConfirmedSummary) return window.openWaAdmin();
       redirectToWhatsApp(buildConfirmedSummaryText(lastConfirmedSummary));
@@ -3248,20 +3437,6 @@
         if (btn) {
           const orig = btn.textContent;
           btn.textContent = "Tersalin ✓";
-          setTimeout(() => { btn.textContent = orig; }, 1800);
-        }
-      } catch (_) {}
-    };
-
-    window.copyConfirmedParentSummary = async function () {
-      const btn = document.getElementById("reg-copy-parent-after-btn");
-      if (!lastConfirmedSummary) return;
-      const text = buildConfirmedParentSummaryText(lastConfirmedSummary);
-      try {
-        await navigator.clipboard.writeText(text);
-        if (btn) {
-          const orig = btn.textContent;
-          btn.textContent = "Ringkasan Orang Tua Tersalin ✓";
           setTimeout(() => { btn.textContent = orig; }, 1800);
         }
       } catch (_) {}
@@ -3612,6 +3787,7 @@
       if (e.target && e.target.id === modalId) {
         if (modalId === "reg-page-modal") closeRegistrationPage();
         else if (modalId === "account-modal") closeAccountModal();
+        else if (modalId === "parent-summary-modal") closeParentSummaryModal();
         else closePackageSheet();
       }
     };
@@ -3621,6 +3797,7 @@
         closePackageSheet();
         closeRegistrationPage();
         closeAccountModal();
+        closeParentSummaryModal();
       }
     });
 
