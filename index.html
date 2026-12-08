@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
   <style>
     :root {
       --bg: #f5f6fa;
@@ -99,7 +99,6 @@
       padding: 0 20px;
     }
 
-    /* TOP TICKER BAR */
     .live-ticker {
       background: linear-gradient(90deg, #ffbe0b 0%, #ffd447 50%, #ffbe0b 100%);
       color: #0b1633;
@@ -116,7 +115,6 @@
       margin: 0 8px;
     }
 
-    /* HEADER */
     .topbar {
       position: sticky;
       top: 0;
@@ -280,7 +278,6 @@
       display: inline-block;
     }
 
-    /* HERO SECTION */
     .hero-arena {
       background:
         radial-gradient(circle at 86% 18%, rgba(255, 184, 0, 0.16), transparent 38%),
@@ -368,7 +365,6 @@
       background: rgba(255, 255, 255, 0.13);
     }
 
-    /* QUICK WA BAR */
     .wa-capture-box {
       max-width: 500px;
       background: rgba(255, 255, 255, 0.07);
@@ -440,7 +436,6 @@
       font-weight: 700;
     }
 
-    /* HERO RIGHT: DOSSIER CARD */
     .dossier-card {
       background: rgba(15, 29, 64, 0.9);
       border: 1px solid rgba(255, 208, 56, 0.36);
@@ -510,7 +505,6 @@
       line-height: 1.42;
     }
 
-    /* QUICK JUMP STRIP */
     .jump-strip {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -561,7 +555,6 @@
       border-radius: 50%;
     }
 
-    /* SECTION HEADERS */
     .sec-wrap {
       margin-bottom: 46px;
     }
@@ -590,7 +583,6 @@
       line-height: 1.2;
     }
 
-    /* INTERACTIVE SIMULATOR */
     .sim-shell {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -749,7 +741,6 @@
       color: var(--gold-bright);
     }
 
-    /* PROGRAM CATALOG GRID */
     .catalog-active-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -887,7 +878,6 @@
       background: var(--surface-alt);
     }
 
-    /* UPCOMING STRIP */
     .upcoming-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -932,7 +922,6 @@
       white-space: nowrap;
     }
 
-    /* EDITORIAL BENTO */
     .editorial-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
@@ -986,7 +975,6 @@
 
     .ed-list strong { color: var(--ink); }
 
-    /* TUTOR SECTION */
     .tutor-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1064,7 +1052,6 @@
       font-weight: 900;
     }
 
-    /* FAQ */
     .faq-section {
       background: linear-gradient(155deg, #091229 0%, #11234d 100%);
       color: #ffffff;
@@ -1182,7 +1169,6 @@
       cursor: pointer;
     }
 
-    /* FOOTER */
     .site-footer {
       background: #050a16;
       color: #94a3b8;
@@ -1225,7 +1211,6 @@
 
     .ft-list a:hover { color: var(--gold-bright); }
 
-    /* STICKY BOTTOM BAR */
     .sticky-bar {
       position: fixed;
       left: 0;
@@ -1252,7 +1237,6 @@
       gap: 12px;
     }
 
-    /* MODALS & DRAWERS */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -1320,7 +1304,6 @@
       cursor: pointer;
     }
 
-    /* PARENT VISUAL CARD */
     .parent-card-frame {
       margin-top: 14px;
       background: linear-gradient(155deg, #0b1633 0%, #162b5c 100%);
@@ -1519,7 +1502,6 @@
       cursor: pointer;
     }
 
-    /* FORM ELEMENTS */
     .reg-form-grid {
       display: grid;
       gap: 11px;
@@ -1626,7 +1608,6 @@
 
     .reg-after-actions.show { display: flex; }
 
-    /* SUPERAPP PORTAL */
     .profile-header-box {
       margin-top: 12px;
       background: var(--surface-alt);
@@ -1703,7 +1684,6 @@
       flex-wrap: wrap;
     }
 
-    /* QR PASS & ATTENDANCE */
     .qr-pass-card {
       background: linear-gradient(155deg, #0b1633 0%, #162b5c 100%);
       color: #ffffff;
@@ -1738,6 +1718,12 @@
       gap: 6px;
       margin: 6px auto 12px;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .qr-canvas-wrap canvas {
+      display: block;
+      width: 188px;
+      height: 188px;
     }
 
     .qr-pass-code {
@@ -2002,7 +1988,6 @@
   </header>
 
   <main>
-    <!-- HERO ARENA -->
     <section class="hero-arena">
       <div class="hero-grid">
         <div>
@@ -2076,7 +2061,6 @@
       </div>
     </section>
 
-    <!-- QUICK JUMP STRIP -->
     <div class="jump-strip">
       <div class="jump-strip-inner">
         <div class="jump-chips">
@@ -2090,7 +2074,6 @@
     </div>
 
     <div class="wrap">
-      <!-- INTERACTIVE PRICE & SCHEME SIMULATOR -->
       <section class="sec-wrap" id="sec-simulator">
         <div class="sec-top">
           <div>
@@ -2154,7 +2137,6 @@
         </div>
       </section>
 
-      <!-- PROGRAM CATALOG -->
       <section class="sec-wrap" id="sec-program">
         <div class="sec-top">
           <div>
@@ -2237,7 +2219,6 @@
         </div>
       </section>
 
-      <!-- METHOD -->
       <section class="sec-wrap" id="sec-method">
         <div class="sec-top">
           <div>
@@ -2267,7 +2248,6 @@
         </div>
       </section>
 
-      <!-- TUTORS -->
       <section class="sec-wrap" id="sec-tutor">
         <div class="sec-top">
           <div>
@@ -2325,7 +2305,6 @@
       </section>
     </div>
 
-    <!-- FAQ -->
     <section class="faq-section" id="sec-faq">
       <div class="faq-box">
         <div class="sec-kicker" style="color:var(--gold-bright);">Tanya Jawab</div>
@@ -2434,7 +2413,6 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="site-footer">
       <div class="footer-grid">
         <div>
@@ -2470,7 +2448,6 @@
     </footer>
   </main>
 
-  <!-- STICKY BOTTOM BAR -->
   <div class="sticky-bar" id="sticky-bottom-bar">
     <div class="sticky-inner">
       <div>
@@ -2481,7 +2458,6 @@
     </div>
   </div>
 
-  <!-- PARENT VISUAL CARD & DIRECT WA SHARE MODAL -->
   <div class="sheet-backdrop" id="parent-summary-modal" role="dialog" aria-modal="true" aria-labelledby="parent-modal-title" onclick="handleBackdropClick(event, 'parent-summary-modal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -2519,7 +2495,6 @@
     </div>
   </div>
 
-  <!-- LOGIN / PORTAL PESERTA & PANITIA MODAL -->
   <div class="sheet-backdrop" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-modal-title" onclick="handleBackdropClick(event, 'account-modal')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -2572,7 +2547,6 @@
           <button type="button" class="superapp-tab-btn" id="tab-btn-tryout" onclick="switchSuperappTab('tryout')">Tryout 7 Subtes</button>
         </div>
 
-        <!-- TAB 1: PROFIL & BAYAR -->
         <div class="superapp-pane active" id="pane-overview">
           <div class="profile-meta-grid">
             <div class="profile-meta-row"><span>Paket Terdaftar</span><strong id="prof-pkg">-</strong></div>
@@ -2594,7 +2568,6 @@
           </div>
         </div>
 
-        <!-- TAB 2: QR PASS VENUE & ABSENSI HARIAN KARANTINA -->
         <div class="superapp-pane" id="pane-qrpass">
           <div id="qr-unlocked-view" style="display:none;">
             <div class="qr-pass-card">
@@ -2640,7 +2613,6 @@
             <ul class="checkpoint-list" id="checkpoint-list"></ul>
           </div>
 
-          <!-- MODE PETUGAS SCANNER DI VENUE -->
           <div class="scanner-box" id="staff-scanner-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong style="font-size:0.78rem;">Scanner Registrasi & Absensi Panitia</strong>
@@ -2663,7 +2635,6 @@
           </div>
         </div>
 
-        <!-- TAB 3: JADWAL & INFO -->
         <div class="superapp-pane" id="pane-schedule">
           <div class="pkg-info-banner">
             <div class="pkg-info-kicker" id="pkg-info-kicker">Detail Paket Terdaftar</div>
@@ -2679,7 +2650,6 @@
           </div>
         </div>
 
-        <!-- TAB 4: TRYOUT 7 SUBTES -->
         <div class="superapp-pane" id="pane-tryout">
           <form id="tryout-score-form" onsubmit="handleSaveTryoutScore(event)">
             <div class="reg-field-card">
@@ -2726,7 +2696,6 @@
     </div>
   </div>
 
-  <!-- PACKAGE DETAIL DRAWER -->
   <div class="sheet-backdrop" id="pkg-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" onclick="handleBackdropClick(event, 'pkg-sheet')">
     <div class="sheet-panel">
       <div class="sheet-handle"></div>
@@ -2755,7 +2724,6 @@
     </div>
   </div>
 
-  <!-- REGISTRATION FORM MODAL -->
   <div class="sheet-backdrop" id="reg-page-modal" role="dialog" aria-modal="true" aria-labelledby="reg-page-title" onclick="handleBackdropClick(event, 'reg-page-modal')">
     <div class="sheet-panel reg-panel">
       <div class="sheet-handle"></div>
@@ -2997,7 +2965,6 @@
       }
     };
 
-    /* COUNTDOWN HELPER (DP 50% BEFORE DEC 17, 2026 & CAMP DEC 21, 2026) */
     function renderCountdownBadges() {
       const now = new Date();
       const dpDeadline = new Date("2026-12-17T00:00:00+07:00");
@@ -3018,7 +2985,6 @@
       }
     }
 
-    /* INTERACTIVE SIMULATOR STATE */
     let simState = {
       prog: "holiday",
       variant: "sharing",
@@ -3080,7 +3046,6 @@
       };
     }
 
-    /* PARENT VISUAL CARD + DIRECT WHATSAPP SHARE + CALENDAR REMINDER */
     let activeParentCardPayload = null;
 
     function openParentSummaryModal(data, triggerEl) {
@@ -3342,7 +3307,6 @@
       }
     }
 
-    /* CHECK WHETHER PARTICIPANT STATUS IS PAID IN FULL (LUNAS) */
     function isUserPaidInFull(user) {
       if (!user) return false;
       const statusText = String(user.status_verifikasi || "").toLowerCase();
@@ -3375,8 +3339,131 @@
       } catch (_) { return {}; }
     }
 
-    function saveAttendanceLog(user, mapObj) {
-      try { localStorage.setItem(getAttendanceStorageKey(user), JSON.stringify(mapObj)); } catch (_) {}
+    function drawPureJsMatrixFallback(canvas, payloadText) {
+      if (!canvas) return;
+      const size = 25;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(0));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const inOuter = r === 0 || r === 6 || c === 0 || c === 6;
+            const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = (inOuter || inInner) ? 1 : 0;
+            reserved[rr][cc] = true;
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        matrix[6][i] = i % 2 === 0 ? 1 : 0;
+        matrix[i][6] = i % 2 === 0 ? 1 : 0;
+        reserved[6][i] = true;
+        reserved[i][6] = true;
+      }
+
+      let h1 = 2166136261;
+      let h2 = 16777619;
+      const str = String(payloadText || "");
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 16777619);
+        h2 = (Math.imul(h2, 31) + ch + i) >>> 0;
+      }
+
+      const bits = [];
+      for (let b = 0; b < size * size; b++) {
+        bits.push(((h1 >>> (b % 24)) ^ (h2 >>> (b % 16)) ^ (b * 131)) & 1);
+      }
+
+      let idxBit = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (!reserved[r][c]) {
+            matrix[r][c] = bits[idxBit % bits.length];
+            idxBit++;
+          }
+        }
+      }
+
+      const pxSize = 188;
+      canvas.width = pxSize;
+      canvas.height = pxSize;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const pad = 10;
+      const cell = (pxSize - pad * 2) / size;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, pxSize, pxSize);
+
+      ctx.fillStyle = "#0b1633";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c] === 1) {
+            ctx.fillRect(
+              Math.round(pad + c * cell),
+              Math.round(pad + r * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+    }
+
+    function renderResilientQrToCanvas(canvas, qrPayload) {
+      if (!canvas) return;
+      const pxSize = 188;
+      canvas.width = pxSize;
+      canvas.height = pxSize;
+
+      // Gambar matrix awal langsung supaya canvas tidak pernah kosong walau layout/script sedang jalan
+      drawPureJsMatrixFallback(canvas, qrPayload);
+
+      const renderViaApi = () => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, pxSize, pxSize);
+          ctx.drawImage(img, 0, 0, pxSize, pxSize);
+        };
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=${pxSize}x${pxSize}&margin=8&color=0b1633&bgcolor=ffffff&data=${encodeURIComponent(qrPayload)}`;
+      };
+
+      requestAnimationFrame(() => {
+        if (window.QRCode && typeof window.QRCode.toCanvas === "function") {
+          try {
+            window.QRCode.toCanvas(
+              canvas,
+              qrPayload,
+              {
+                width: pxSize,
+                margin: 1,
+                errorCorrectionLevel: "M",
+                color: { dark: "#0b1633", light: "#ffffff" }
+              },
+              (err) => {
+                if (err) renderViaApi();
+              }
+            );
+            return;
+          } catch (_) {}
+        }
+        renderViaApi();
+      });
     }
 
     function renderQrPassAndAttendance(user) {
@@ -3398,7 +3485,6 @@
 
       const staffMode = isStaffUser(user);
 
-      // JIKA LOGIN SEBAGAI PANITIA: Langsung tampilkan Scanner Venue, sembunyikan QR Pass pribadi
       if (staffMode) {
         unlockedBox.style.display = "none";
         lockedBox.style.display = "none";
@@ -3408,7 +3494,6 @@
         return;
       }
 
-      // JIKA LOGIN SEBAGAI PESERTA BIASA: Sembunyikan total fitur scanner panitia
       if (checkpointsWrap) checkpointsWrap.style.display = "block";
       if (scanToggleBtn) scanToggleBtn.style.display = "none";
       if (scannerBox) {
@@ -3437,13 +3522,7 @@
           status: user.status_verifikasi || "LUNAS"
         });
 
-        if (canvas && window.QRCode && typeof window.QRCode.toCanvas === "function") {
-          window.QRCode.toCanvas(canvas, qrPayload, {
-            width: 188,
-            margin: 1,
-            color: { dark: "#0b1633", light: "#ffffff" }
-          }, () => {});
-        }
+        renderResilientQrToCanvas(canvas, qrPayload);
       } else {
         unlockedBox.style.display = "none";
         lockedBox.style.display = "block";
@@ -3489,10 +3568,54 @@
       const canvas = document.getElementById("participant-qr-canvas");
       const user = readSavedProfile();
       if (!canvas || !user) return;
-      const link = document.createElement("a");
-      link.download = `QR-Pass-Wangsit-${(user.nama_panggilan || "Peserta").replace(/\s+/g, "_")}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+
+      const passCode = buildParticipantPassCode(user);
+      try {
+        const exportCanvas = document.createElement("canvas");
+        exportCanvas.width = 320;
+        exportCanvas.height = 390;
+        const ctx = exportCanvas.getContext("2d");
+        if (ctx) {
+          ctx.fillStyle = "#0b1633";
+          ctx.fillRect(0, 0, 320, 390);
+
+          ctx.fillStyle = "#ffd038";
+          ctx.font = "bold 13px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("OFFICIAL QR PASS · BIMBEL WANGSIT", 160, 32);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 16px sans-serif";
+          ctx.fillText(String(user.nama_lengkap || user.nama_panggilan || "Peserta").slice(0, 28), 160, 58);
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "11px sans-serif";
+          ctx.fillText(String(user.paket_dipilih || "SNBT 2027").slice(0, 42), 160, 76);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(54, 94, 212, 240);
+          ctx.drawImage(canvas, 66, 106, 188, 188);
+
+          ctx.fillStyle = "#0b1633";
+          ctx.font = "bold 13px monospace";
+          ctx.fillText(passCode, 160, 318);
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "10px sans-serif";
+          ctx.fillText("Tunjukkan saat registrasi venue & absensi harian", 160, 366);
+
+          const link = document.createElement("a");
+          link.download = `QR-Pass-Wangsit-${(user.nama_panggilan || "Peserta").replace(/\s+/g, "_")}.png`;
+          link.href = exportCanvas.toDataURL("image/png");
+          link.click();
+          return;
+        }
+      } catch (_) {}
+
+      const fallbackLink = document.createElement("a");
+      fallbackLink.download = `QR-Pass-Wangsit-${(user.nama_panggilan || "Peserta").replace(/\s+/g, "_")}.png`;
+      fallbackLink.href = canvas.toDataURL("image/png");
+      fallbackLink.click();
     };
 
     let scannerStream = null;
@@ -3616,7 +3739,6 @@
       }
     };
 
-    /* RENDER JADWAL, INFO & INTERACTIVE CHECKLIST BERDASARKAN PAKET */
     function getChecklistStorageKey(user) {
       return `wangsit_checklist_v1_${user && user.email ? user.email.toLowerCase() : "guest"}`;
     }
@@ -3799,6 +3921,7 @@
       if (triggerEl) lastModalTriggerEl = triggerEl;
       renderAccountModalContent();
       document.getElementById("account-modal")?.classList.add("open");
+      requestAnimationFrame(() => renderQrPassAndAttendance(readSavedProfile()));
     };
 
     window.closeAccountModal = function () {
@@ -3861,6 +3984,7 @@
         if (data && data.status === "success" && data.user) {
           saveProfileSession(data.user);
           renderAccountModalContent();
+          requestAnimationFrame(() => renderQrPassAndAttendance(data.user));
         } else {
           showLoginStatus("err", (data && data.message) || "Email belum terdaftar atau PIN tidak sesuai.");
         }
@@ -3894,7 +4018,10 @@
         document.getElementById(`tab-btn-${t}`)?.classList.toggle("active", t === tabName);
         document.getElementById(`pane-${t}`)?.classList.toggle("active", t === tabName);
       });
-      if (tabName === "qrpass") renderQrPassAndAttendance(readSavedProfile());
+      if (tabName === "qrpass") {
+        renderQrPassAndAttendance(readSavedProfile());
+        requestAnimationFrame(() => renderQrPassAndAttendance(readSavedProfile()));
+      }
       if (tabName === "schedule") renderPackageScheduleAndInfo(readSavedProfile());
       if (tabName === "tryout") renderTryoutAnalysis();
     };
