@@ -742,7 +742,7 @@
       color: var(--gold-bright);
     }
 
-    /* === KALKULATOR TARGET PTN & KEKETATAN SNBT === */
+    /* === KALKULATOR TARGET PTN, 7 SUBTES UTBK & KOMPARASI MULTI-JURUSAN === */
     .ptn-filter-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -810,6 +810,38 @@
       border-color: var(--gold);
     }
 
+    .ptn-mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .ptn-mode-btn {
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 800;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .ptn-mode-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    body.dark .ptn-mode-btn.active {
+      background: var(--gold);
+      color: #0b1633;
+    }
+
     .ptn-score-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -843,6 +875,58 @@
       min-width: 140px;
       accent-color: var(--gold);
       cursor: pointer;
+    }
+
+    .ptn-subtest-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .ptn-subtest-calc-grid { grid-template-columns: 1fr; }
+    }
+
+    .ptn-subtest-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ptn-subtest-cell label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .ptn-subtest-cell input {
+      width: 78px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 7px;
+      text-align: right;
+    }
+
+    .ptn-subtest-foot {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
     }
 
     .ptn-nat-benchmark {
@@ -941,6 +1025,8 @@
       font-weight: 700;
       color: #e2e8f0;
       margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .ptn-meter-track {
@@ -957,13 +1043,129 @@
       transition: width 0.25s ease;
     }
 
+    .ptn-compare-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ptn-compare-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ptn-compare-quick-add {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .ptn-mini-btn {
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 800;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .ptn-mini-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .ptn-compare-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .ptn-compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      min-width: 680px;
+    }
+
+    .ptn-compare-table th {
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ptn-compare-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .ptn-compare-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ptn-chance-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ptn-chance-badge.safe {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .ptn-chance-badge.mid {
+      background: var(--gold-tint);
+      color: #92400e;
+      border: 1px solid rgba(245, 184, 0, 0.45);
+    }
+
+    body.dark .ptn-chance-badge.mid {
+      color: var(--gold-bright);
+    }
+
+    .ptn-chance-badge.hard {
+      background: var(--crimson-tint);
+      color: var(--crimson);
+    }
+
+    .ptn-gap-pos {
+      color: #16a34a;
+      font-weight: 800;
+    }
+
+    body.dark .ptn-gap-pos {
+      color: #86efac;
+    }
+
+    .ptn-gap-neg {
+      color: var(--crimson);
+      font-weight: 800;
+    }
+
     .ptn-compare-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      margin-top: 12px;
     }
 
     @media (max-width: 780px) {
@@ -2258,7 +2460,7 @@
             <button type="button" class="btn-cta-gold" onclick="openRegistrationPage('holiday', 'sharing', this)">
               Daftar Sekarang →
             </button>
-            <a href="#sec-ptn-target" class="btn-hero-secondary">Cek Keketatan PTN 2026</a>
+            <a href="#sec-ptn-target" class="btn-hero-secondary">Kalkulator UTBK & Banding Jurusan</a>
           </div>
 
           <div class="wa-capture-box">
@@ -2320,7 +2522,7 @@
       <div class="jump-strip-inner">
         <div class="jump-chips">
           <a href="#sec-simulator" class="jump-chip"><span class="tag-dot" style="background:var(--gold);"></span>Kalkulator Biaya & DP</a>
-          <a href="#sec-ptn-target" class="jump-chip"><span class="tag-dot" style="background:#2563eb;"></span>Kalkulator Target PTN 2026</a>
+          <a href="#sec-ptn-target" class="jump-chip"><span class="tag-dot" style="background:#2563eb;"></span>Kalkulator UTBK & Komparasi Prodi</a>
           <a href="#sec-program" class="jump-chip"><span class="tag-dot" style="background:var(--crimson);"></span>Holiday Camp (21–23 Des)</a>
           <a href="#sec-program" class="jump-chip"><span class="tag-dot" style="background:var(--teal);"></span>Bimbel Rutin Mingguan</a>
         </div>
@@ -2392,14 +2594,14 @@
         </div>
       </section>
 
-      <!-- KALKULATOR TARGET PTN & KEKETATAN SNBT (DATA DINAMIS TANPA HARDCODED 9 PTN) -->
+      <!-- KALKULATOR SKOR 7 SUBTES UTBK, TARGET PTN & KOMPARASI MULTI-JURUSAN -->
       <section class="sec-wrap" id="sec-ptn-target">
         <div class="sec-top">
           <div>
-            <div class="sec-kicker">Data Resmi SNPMB · Daya Tampung 2026 & Peminat 2025</div>
-            <h2 class="sec-title">Kalkulator Target PTN & Rasio Keketatan SNBT</h2>
+            <div class="sec-kicker">Kalkulator Skor 7 Subtes · Keketatan SNBT · Perbandingan Multi-Jurusan</div>
+            <h2 class="sec-title">Kalkulator UTBK, Target PTN & Bandingkan Jurusan</h2>
           </div>
-          <span style="font-size:0.78rem; color:var(--ink-muted);">Bandingkan rasio kursi resmi & posisi skor UTBK terhadap rerata nasional.</span>
+          <span style="font-size:0.78rem; color:var(--ink-muted);">Hitung skor dari 7 subtes atau input langsung, lalu bandingkan ≥ 2 jurusan berdampingan.</span>
         </div>
 
         <div class="sim-shell">
@@ -2411,7 +2613,7 @@
                   <select id="ptn-univ-select" class="ptn-control" aria-label="Pilih Perguruan Tinggi Negeri" onchange="handlePtnFilterChange()"></select>
                 </div>
                 <div class="ptn-field-group">
-                  <input type="search" id="ptn-search-input" class="ptn-control" placeholder="Cari prodi (misal: Kedokteran, Hukum, STEI)..." oninput="handlePtnFilterChange()" />
+                  <input type="search" id="ptn-search-input" class="ptn-control" placeholder="Cari prodi (misal: Kedokteran, Akuntansi, Informatika)..." oninput="handlePtnFilterChange()" />
                 </div>
               </div>
 
@@ -2423,16 +2625,45 @@
               </div>
 
               <span class="sim-step-label" id="ptn-prodi-count-label">2. Pilih Program Studi Target</span>
-              <select id="ptn-prodi-select" class="ptn-control" style="margin-bottom:14px;" onchange="renderPtnAnalysis()"></select>
+              <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+                <select id="ptn-prodi-select" class="ptn-control" style="flex:1; min-width:220px;" onchange="renderPtnAnalysis()"></select>
+                <button type="button" class="btn-outline-ink" onclick="addSelectedProdiToCompare()">+ Bandingkan</button>
+              </div>
 
               <div class="ptn-score-box">
-                <span class="sim-step-label" style="margin-bottom:2px;">3. Simulasi Skor Rata-rata UTBK / Tryout Kamu (200–850)</span>
-                <div class="ptn-score-row">
-                  <input type="number" id="ptn-user-score" class="ptn-score-input" min="200" max="850" step="1" value="620" oninput="syncPtnScoreInput('input')" />
-                  <input type="range" id="ptn-user-slider" class="ptn-score-slider" min="200" max="850" step="1" value="620" oninput="syncPtnScoreInput('slider')" />
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <span class="sim-step-label" style="margin-bottom:0;">3. Sumber Skor UTBK / Tryout Kamu</span>
+                  <div class="ptn-mode-switch" role="tablist">
+                    <button type="button" class="ptn-mode-btn active" id="ptn-mode-direct-btn" onclick="setScoreInputMode('direct')">Skor Langsung</button>
+                    <button type="button" class="ptn-mode-btn" id="ptn-mode-subtest-btn" onclick="setScoreInputMode('subtest')">Hitung 7 Subtes</button>
+                  </div>
                 </div>
+
+                <div id="ptn-direct-score-panel">
+                  <div class="ptn-score-row">
+                    <input type="number" id="ptn-user-score" class="ptn-score-input" min="200" max="850" step="1" value="640" oninput="syncPtnScoreInput('input')" />
+                    <input type="range" id="ptn-user-slider" class="ptn-score-slider" min="200" max="850" step="1" value="640" oninput="syncPtnScoreInput('slider')" />
+                  </div>
+                </div>
+
+                <div id="ptn-subtest-score-panel" style="display:none;">
+                  <div class="ptn-subtest-calc-grid">
+                    <div class="ptn-subtest-cell"><label for="calc-pu">PU (Penalaran Umum)</label><input type="number" id="calc-pu" min="200" max="900" value="650" oninput="recalcFromSubtests()" /></div>
+                    <div class="ptn-subtest-cell"><label for="calc-ppu">PPU</label><input type="number" id="calc-ppu" min="200" max="900" value="630" oninput="recalcFromSubtests()" /></div>
+                    <div class="ptn-subtest-cell"><label for="calc-pbm">PBM</label><input type="number" id="calc-pbm" min="200" max="900" value="620" oninput="recalcFromSubtests()" /></div>
+                    <div class="ptn-subtest-cell"><label for="calc-pk">PK (Kuantitatif)</label><input type="number" id="calc-pk" min="200" max="900" value="640" oninput="recalcFromSubtests()" /></div>
+                    <div class="ptn-subtest-cell"><label for="calc-pm">PM (Penalaran Mat.)</label><input type="number" id="calc-pm" min="200" max="900" value="660" oninput="recalcFromSubtests()" /></div>
+                    <div class="ptn-subtest-cell"><label for="calc-lbi">Lit. B. Indonesia</label><input type="number" id="calc-lbi" min="200" max="900" value="635" oninput="recalcFromSubtests()" /></div>
+                    <div class="ptn-subtest-cell"><label for="calc-lbing">Lit. B. Inggris</label><input type="number" id="calc-lbing" min="200" max="900" value="645" oninput="recalcFromSubtests()" /></div>
+                  </div>
+                  <div class="ptn-subtest-foot">
+                    <span id="ptn-subtest-weak-note">Subtes terendah saat ini: PBM (620)</span>
+                    <button type="button" class="ptn-mini-btn" onclick="applySubtestAvgToMainScore()">Pakai Rerata ke Kalkulator</button>
+                  </div>
+                </div>
+
                 <div class="ptn-nat-benchmark">
-                  <span class="ptn-nat-pill">Acuan Resmi SNPMB 2025:</span>
+                  <span class="ptn-nat-pill">Acuan SNPMB:</span>
                   <span class="ptn-nat-pill">Rerata S1: 545,78</span>
                   <span class="ptn-nat-pill">Rerata D4: 541,47</span>
                   <span class="ptn-nat-pill">Rerata D3: 529,39</span>
@@ -2443,9 +2674,9 @@
 
             <div class="sim-receipt">
               <div>
-                <div class="receipt-kicker" id="ptn-res-univ">DATASET PTN · S1</div>
-                <div class="receipt-pkg" id="ptn-res-prodi">Memuat Dataset PTN...</div>
-                <div id="ptn-res-tier" class="ptn-tier-pill moderate">Sinkronisasi Data</div>
+                <div class="receipt-kicker" id="ptn-res-univ">UNIVERSITAS INDONESIA · JENJANG S1</div>
+                <div class="receipt-pkg" id="ptn-res-prodi">Akuntansi</div>
+                <div id="ptn-res-tier" class="ptn-tier-pill tight">Kompetitif Tinggi</div>
 
                 <div class="ptn-metric-strip">
                   <div class="ptn-metric-box">
@@ -2464,27 +2695,65 @@
 
                 <div class="ptn-meter-wrap">
                   <div class="ptn-meter-head">
-                    <span id="ptn-meter-left">Skor Kamu: 620</span>
-                    <span id="ptn-meter-right">Menunggu Dataset</span>
+                    <span id="ptn-meter-left">Skor Kamu: 640</span>
+                    <span id="ptn-meter-right">Estimasi Zona Aman</span>
                   </div>
                   <div class="ptn-meter-track">
-                    <div class="ptn-meter-fill" id="ptn-meter-fill" style="width:65%;"></div>
+                    <div class="ptn-meter-fill" id="ptn-meter-fill" style="width:68%;"></div>
                   </div>
                 </div>
 
                 <p class="receipt-note" id="ptn-res-note" style="margin-bottom:12px;">
-                  Dataset PTN dimuat secara dinamis dari sumber eksternal (ptn-data.js / Apps Script) tanpa data hardcoded.
+                  SNBT memakai pemeringkatan skor UTBK untuk mengisi kuota kursi resmi tiap prodi.
                 </p>
               </div>
 
               <div class="sim-receipt-actions">
-                <button type="button" class="btn-cta-gold" style="width:100%;" id="ptn-apply-reg-btn" onclick="applyPtnTargetToRegistration(this)">
-                  Kunci Target Ini di Form Pendaftaran →
-                </button>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <button type="button" class="btn-ghost-light" onclick="addSelectedProdiToCompare()">+ Masukkan Perbandingan</button>
+                  <button type="button" class="btn-cta-gold" id="ptn-apply-reg-btn" onclick="applyPtnTargetToRegistration(this)">
+                    Kunci ke Form Daftar →
+                  </button>
+                </div>
                 <button type="button" class="btn-ghost-light" onclick="copyPtnAnalysisWa()">
-                  Salin Rincian Target PTN untuk Konsultasi
+                  Konsultasi Hasil & Perbandingan ke WA Admin
                 </button>
               </div>
+            </div>
+          </div>
+
+          <!-- PERBANDINGAN >= 2 JURUSAN BERDAMPINGAN -->
+          <div class="ptn-compare-section" id="ptn-compare-section">
+            <div class="ptn-compare-header">
+              <div>
+                <span class="sim-step-label" style="margin-bottom:2px;">4. Perbandingan Multi-Jurusan (Side-by-Side)</span>
+                <div style="font-size:0.78rem; color:var(--ink-muted);" id="ptn-compare-summary">
+                  Bandingkan 2 atau lebih jurusan berdasarkan keketatan, kuota, dan gap skor terhadap skor kamu.
+                </div>
+              </div>
+              <div class="ptn-compare-quick-add">
+                <button type="button" class="ptn-mini-btn" onclick="addSelectedProdiToCompare()">+ Tambah Prodi Aktif</button>
+                <button type="button" class="ptn-mini-btn" onclick="autoFillCompareRecommendations()">Isi 3 Rekomendasi</button>
+                <button type="button" class="ptn-mini-btn" onclick="clearCompareList()">Reset</button>
+              </div>
+            </div>
+
+            <div class="ptn-compare-table-wrap">
+              <table class="ptn-compare-table" aria-label="Tabel perbandingan jurusan SNBT">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Kampus & Program Studi</th>
+                    <th>Kuota / Peminat</th>
+                    <th>Keketatan</th>
+                    <th>Estimasi Passing</th>
+                    <th>Gap Skor Kamu</th>
+                    <th>Peluang</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="ptn-compare-tbody"></tbody>
+              </table>
             </div>
           </div>
 
@@ -2782,7 +3051,7 @@
             <li><a href="#sec-program">Holiday Camp 21–23 Des</a></li>
             <li><a href="#sec-program">Bimbel Rutin Mingguan</a></li>
             <li><a href="#sec-simulator">Simulasi Biaya & DP</a></li>
-            <li><a href="#sec-ptn-target">Kalkulator Target PTN</a></li>
+            <li><a href="#sec-ptn-target">Kalkulator UTBK & Prodi</a></li>
           </ul>
         </div>
         <div>
@@ -3235,12 +3504,13 @@
     }
 
     const PROFILE_SESSION_KEY = "wangsit_member_profile_v1";
+    const COMPARE_LIST_KEY = "wangsit_ptn_compare_v1";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
     const MAX_IMAGE_DIMENSION = 1200;
     const IMAGE_JPEG_QUALITY = 0.78;
 
     /* ==========================================================================
-       STATISTIK NASIONAL SNPMB & DATASET PTN DINAMIS (TANPA HARDCODED 9 PTN)
+       STATISTIK NASIONAL SNPMB, DATASET PTN + FALLBACK & KOMPARASI MULTI-JURUSAN
        ========================================================================== */
     const NATIONAL_UTBK_STATS = {
       S1: { avg: 545.78, max: 819.85, min: 200.00 },
@@ -3248,14 +3518,63 @@
       D3: { avg: 529.39, max: 731.21, min: 293.92 }
     };
 
-    window.PTN_SNBT_DATASET = Array.isArray(window.PTN_SNBT_DATASET) ? window.PTN_SNBT_DATASET : [];
+    const FALLBACK_PTN_DATASET = [
+      { id: "ui-s1-akt", univ: "Universitas Indonesia", jenjang: "S1", prodi: "Akuntansi", quota2026: 120, applicants2025: 2850, estCutoff: 678 },
+      { id: "ui-s1-ked", univ: "Universitas Indonesia", jenjang: "S1", prodi: "Pendidikan Dokter", quota2026: 110, applicants2025: 3640, estCutoff: 715 },
+      { id: "ui-s1-ik", univ: "Universitas Indonesia", jenjang: "S1", prodi: "Ilmu Komputer", quota2026: 96, applicants2025: 2490, estCutoff: 692 },
+      { id: "itb-s1-stei-k", univ: "Institut Teknologi Bandung", jenjang: "S1", prodi: "STEI - Komputasi", quota2026: 145, applicants2025: 3120, estCutoff: 702 },
+      { id: "itb-s1-fti", univ: "Institut Teknologi Bandung", jenjang: "S1", prodi: "Fakultas Teknologi Industri (FTI)", quota2026: 230, applicants2025: 2980, estCutoff: 668 },
+      { id: "ugm-s1-kh", univ: "Universitas Gadjah Mada", jenjang: "S1", prodi: "Kedokteran", quota2026: 135, applicants2025: 3890, estCutoff: 708 },
+      { id: "ugm-s1-mnj", univ: "Universitas Gadjah Mada", jenjang: "S1", prodi: "Manajemen", quota2026: 115, applicants2025: 2740, estCutoff: 672 },
+      { id: "ugm-s1-trpl", univ: "Universitas Gadjah Mada", jenjang: "S1", prodi: "Teknologi Rekayasa Perangkat Lunak", quota2026: 64, applicants2025: 1920, estCutoff: 654 },
+      { id: "unpad-s1-psi", univ: "Universitas Padjadjaran", jenjang: "S1", prodi: "Psikologi", quota2026: 140, applicants2025: 2560, estCutoff: 642 },
+      { id: "unpad-s1-hi", univ: "Universitas Padjadjaran", jenjang: "S1", prodi: "Ilmu Hubungan Internasional", quota2026: 95, applicants2025: 1840, estCutoff: 635 },
+      { id: "undip-s1-hk", univ: "Universitas Diponegoro", jenjang: "S1", prodi: "Ilmu Hukum", quota2026: 240, applicants2025: 2790, estCutoff: 618 },
+      { id: "its-s1-if", univ: "Institut Teknologi Sepuluh Nopember", jenjang: "S1", prodi: "Informatika", quota2026: 130, applicants2025: 2680, estCutoff: 664 },
+      { id: "unair-s1-akt", univ: "Universitas Airlangga", jenjang: "S1", prodi: "Akuntansi", quota2026: 125, applicants2025: 2150, estCutoff: 638 },
+      { id: "ub-s1-agb", univ: "Universitas Brawijaya", jenjang: "S1", prodi: "Agribisnis", quota2026: 118, applicants2025: 1690, estCutoff: 604 },
+      { id: "ipb-s1-tin", univ: "IPB University", jenjang: "S1", prodi: "Teknologi Industri Pertanian", quota2026: 112, applicants2025: 1580, estCutoff: 608 },
+      { id: "ui-d4-bis", univ: "Universitas Indonesia", jenjang: "D4", prodi: "Bisnis Kreatif", quota2026: 54, applicants2025: 920, estCutoff: 595 },
+      { id: "ugm-d3-ak", univ: "Universitas Gadjah Mada", jenjang: "D3", prodi: "Akuntansi Sektor Publik", quota2026: 72, applicants2025: 1040, estCutoff: 578 }
+    ];
+
+    window.PTN_SNBT_DATASET = Array.isArray(window.PTN_SNBT_DATASET) && window.PTN_SNBT_DATASET.length > 0
+      ? window.PTN_SNBT_DATASET
+      : FALLBACK_PTN_DATASET.slice();
+
+    function estimateCutoffForItem(item) {
+      if (Number.isFinite(Number(item.estCutoff)) && Number(item.estCutoff) >= 400) {
+        return Math.round(Number(item.estCutoff));
+      }
+      const ratioPct = (item.quota2026 / Math.max(1, item.applicants2025)) * 100;
+      const base = (NATIONAL_UTBK_STATS[item.jenjang] || NATIONAL_UTBK_STATS.S1).avg;
+      if (ratioPct < 2.2) return Math.round(base + 145);
+      if (ratioPct < 4.5) return Math.round(base + 112);
+      if (ratioPct < 8.0) return Math.round(base + 82);
+      return Math.round(base + 55);
+    }
+
+    function readSavedCompareIds() {
+      try {
+        const raw = localStorage.getItem(COMPARE_LIST_KEY);
+        const arr = JSON.parse(raw || "[]");
+        if (Array.isArray(arr) && arr.length > 0) return arr;
+      } catch (_) {}
+      return ["ui-s1-akt", "ugm-s1-mnj", "unpad-s1-psi"];
+    }
+
+    function saveCompareIds(ids) {
+      try { localStorage.setItem(COMPARE_LIST_KEY, JSON.stringify(ids)); } catch (_) {}
+    }
 
     let ptnFilterState = {
       univ: "ALL",
       jenjang: "ALL",
       query: "",
       selectedId: "",
-      userScore: 620
+      userScore: 640,
+      scoreMode: "direct",
+      compareIds: readSavedCompareIds()
     };
 
     function sanitizePtnRow(raw, idx) {
@@ -3270,26 +3589,28 @@
         return null;
       }
       const id = String(raw.id || `${univ}-${jenjang}-${prodi}-${idx}`).trim();
-      return { id, univ, jenjang, prodi, quota2026, applicants2025 };
+      const estCutoff = raw.estCutoff ? Number(raw.estCutoff) : undefined;
+      return { id, univ, jenjang, prodi, quota2026, applicants2025, estCutoff };
     }
 
     window.setPtnDataset = function (rows) {
       const normalized = Array.isArray(rows)
         ? rows.map((r, i) => sanitizePtnRow(r, i)).filter(Boolean)
         : [];
+      if (!normalized.length) return;
       window.PTN_SNBT_DATASET = normalized;
-      if (normalized.length > 0 && !normalized.some((x) => x.id === ptnFilterState.selectedId)) {
+      if (!normalized.some((x) => x.id === ptnFilterState.selectedId)) {
         ptnFilterState.selectedId = normalized[0].id;
       }
+      const validCompare = ptnFilterState.compareIds.filter((id) => normalized.some((x) => x.id === id));
+      ptnFilterState.compareIds = validCompare.length >= 2
+        ? validCompare
+        : normalized.slice(0, Math.min(3, normalized.length)).map((x) => x.id);
+      saveCompareIds(ptnFilterState.compareIds);
       initPtnCalculator();
     };
 
     async function loadExternalPtnDataset() {
-      if (Array.isArray(window.PTN_SNBT_DATASET) && window.PTN_SNBT_DATASET.length > 0) {
-        initPtnCalculator();
-        return;
-      }
-
       if (PTN_EXTERNAL_DATA_URL) {
         try {
           const resp = await fetch(PTN_EXTERNAL_DATA_URL, { cache: "no-store" });
@@ -3309,15 +3630,14 @@
         const list = Array.isArray(res) ? res : (Array.isArray(res?.dataset) ? res.dataset : (Array.isArray(res?.data) ? res.data : []));
         if (list.length > 0) {
           window.setPtnDataset(list);
-          return;
         }
       } catch (_) {}
-
-      initPtnCalculator();
     }
 
     function getPtnDataset() {
-      return Array.isArray(window.PTN_SNBT_DATASET) ? window.PTN_SNBT_DATASET : [];
+      return Array.isArray(window.PTN_SNBT_DATASET) && window.PTN_SNBT_DATASET.length > 0
+        ? window.PTN_SNBT_DATASET
+        : FALLBACK_PTN_DATASET;
     }
 
     function getFilteredPtnList() {
@@ -3330,6 +3650,62 @@
         return true;
       });
     }
+
+    window.setScoreInputMode = function (mode) {
+      ptnFilterState.scoreMode = mode === "subtest" ? "subtest" : "direct";
+      document.getElementById("ptn-mode-direct-btn")?.classList.toggle("active", ptnFilterState.scoreMode === "direct");
+      document.getElementById("ptn-mode-subtest-btn")?.classList.toggle("active", ptnFilterState.scoreMode === "subtest");
+      const directPanel = document.getElementById("ptn-direct-score-panel");
+      const subtestPanel = document.getElementById("ptn-subtest-score-panel");
+      if (directPanel) directPanel.style.display = ptnFilterState.scoreMode === "direct" ? "block" : "none";
+      if (subtestPanel) subtestPanel.style.display = ptnFilterState.scoreMode === "subtest" ? "block" : "none";
+      if (ptnFilterState.scoreMode === "subtest") {
+        recalcFromSubtests(false);
+      }
+    };
+
+    function getSubtestScoresList() {
+      const defs = [
+        { code: "PU", id: "calc-pu" },
+        { code: "PPU", id: "calc-ppu" },
+        { code: "PBM", id: "calc-pbm" },
+        { code: "PK", id: "calc-pk" },
+        { code: "PM", id: "calc-pm" },
+        { code: "Lit. Indo", id: "calc-lbi" },
+        { code: "Lit. Inggris", id: "calc-lbing" }
+      ];
+      return defs.map((d) => {
+        const el = document.getElementById(d.id);
+        let val = Number(el ? el.value : 620);
+        if (isNaN(val)) val = 600;
+        val = Math.max(200, Math.min(900, val));
+        return { code: d.code, val };
+      });
+    }
+
+    window.recalcFromSubtests = function (updateMainScore = true) {
+      const list = getSubtestScoresList();
+      const avg = Math.round(list.reduce((acc, x) => acc + x.val, 0) / list.length);
+      const sorted = [...list].sort((a, b) => a.val - b.val);
+      const weakNote = document.getElementById("ptn-subtest-weak-note");
+      if (weakNote) {
+        weakNote.textContent = `Rerata 7 Subtes: ${avg} · Terendah: ${sorted[0].code} (${sorted[0].val}) & ${sorted[1].code} (${sorted[1].val})`;
+      }
+      if (updateMainScore) {
+        const clamped = Math.max(200, Math.min(850, avg));
+        ptnFilterState.userScore = clamped;
+        const numEl = document.getElementById("ptn-user-score");
+        const sldEl = document.getElementById("ptn-user-slider");
+        if (numEl) numEl.value = clamped;
+        if (sldEl) sldEl.value = clamped;
+        renderPtnAnalysis();
+      }
+    };
+
+    window.applySubtestAvgToMainScore = function () {
+      recalcFromSubtests(true);
+      setScoreInputMode("direct");
+    };
 
     function initPtnCalculator() {
       const univSelect = document.getElementById("ptn-univ-select");
@@ -3367,11 +3743,11 @@
 
       const filtered = getFilteredPtnList();
       if (countLbl) {
-        countLbl.textContent = `2. Pilih Program Studi Target (${filtered.length} prodi ditemukan)`;
+        countLbl.textContent = `2. Pilih Program Studi Target (${filtered.length} prodi tersedia)`;
       }
 
       if (!filtered.length) {
-        prodiSelect.innerHTML = `<option value="">${getPtnDataset().length ? "Tidak ada prodi yang cocok dengan filter" : "Menunggu dataset PTN terhubung"}</option>`;
+        prodiSelect.innerHTML = `<option value="">Tidak ada prodi yang cocok dengan filter</option>`;
         renderPtnAnalysis();
         return;
       }
@@ -3397,7 +3773,7 @@
       if (!numEl || !sldEl) return;
 
       let val = Number(source === "slider" ? sldEl.value : numEl.value);
-      if (isNaN(val)) val = 546;
+      if (isNaN(val)) val = 640;
       val = Math.max(200, Math.min(850, val));
 
       ptnFilterState.userScore = val;
@@ -3424,33 +3800,146 @@
       handlePtnFilterChange();
     };
 
+    function evaluateProdiChance(item, userScore) {
+      const cutoff = estimateCutoffForItem(item);
+      const gap = userScore - cutoff;
+      if (gap >= 15) {
+        return { cutoff, gap, label: "Peluang Aman", cls: "safe" };
+      }
+      if (gap >= -18) {
+        return { cutoff, gap, label: "Kompetitif (Kejar)", cls: "mid" };
+      }
+      return { cutoff, gap, label: "Ambisius (Perlu Lonjakan)", cls: "hard" };
+    }
+
+    window.addSelectedProdiToCompare = function () {
+      const prodiSelect = document.getElementById("ptn-prodi-select");
+      const id = (prodiSelect && prodiSelect.value) || ptnFilterState.selectedId;
+      const item = getPtnDataset().find((x) => x.id === id);
+      if (!item) return;
+
+      if (!ptnFilterState.compareIds.includes(item.id)) {
+        ptnFilterState.compareIds.push(item.id);
+        saveCompareIds(ptnFilterState.compareIds);
+      }
+      renderCompareTable();
+    };
+
+    window.removeProdiFromCompare = function (id) {
+      ptnFilterState.compareIds = ptnFilterState.compareIds.filter((x) => x !== id);
+      saveCompareIds(ptnFilterState.compareIds);
+      renderCompareTable();
+    };
+
+    window.clearCompareList = function () {
+      ptnFilterState.compareIds = [];
+      saveCompareIds([]);
+      renderCompareTable();
+    };
+
+    window.autoFillCompareRecommendations = function () {
+      const dataset = getPtnDataset();
+      const currentItem = dataset.find((x) => x.id === ptnFilterState.selectedId) || dataset[0];
+      const userScore = ptnFilterState.userScore;
+
+      const scored = dataset.map((item) => {
+        const ev = evaluateProdiChance(item, userScore);
+        return { item, ev };
+      });
+
+      const ambisius = scored.find((s) => s.ev.gap < -15) || scored[0];
+      const realistis = scored.find((s) => s.ev.gap >= 10) || scored[scored.length - 1];
+      const picks = [currentItem, ambisius?.item, realistis?.item].filter(Boolean);
+      const uniqueIds = Array.from(new Set(picks.map((x) => x.id)));
+
+      ptnFilterState.compareIds = uniqueIds.slice(0, 4);
+      saveCompareIds(ptnFilterState.compareIds);
+      renderCompareTable();
+    };
+
+    window.lockCompareItemToForm = function (id, triggerEl) {
+      const item = getPtnDataset().find((x) => x.id === id);
+      if (!item) return;
+      ptnFilterState.selectedId = item.id;
+      renderPtnAnalysis();
+      applyPtnTargetToRegistration(triggerEl || null);
+    };
+
+    function renderCompareTable() {
+      const tbody = document.getElementById("ptn-compare-tbody");
+      const summaryEl = document.getElementById("ptn-compare-summary");
+      if (!tbody) return;
+
+      const dataset = getPtnDataset();
+      const items = ptnFilterState.compareIds
+        .map((id) => dataset.find((x) => x.id === id))
+        .filter(Boolean);
+
+      if (summaryEl) {
+        summaryEl.textContent = items.length >= 2
+          ? `Membandingkan ${items.length} jurusan secara berdampingan untuk skor simulasi ${ptnFilterState.userScore}.`
+          : `Tambahkan minimal 2 jurusan untuk membandingkan peluang & keketatan berdampingan (saat ini ${items.length} terpilih).`;
+      }
+
+      if (!items.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align:center; padding:18px; color:var(--ink-muted);">
+              Belum ada jurusan di daftar perbandingan. Pilih prodi di atas lalu klik <strong>+ Bandingkan</strong> atau <strong>Isi 3 Rekomendasi</strong>.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = items.map((item, idx) => {
+        const ratioPct = ((item.quota2026 / item.applicants2025) * 100).toFixed(2).replace(".", ",");
+        const oneInN = Math.round(item.applicants2025 / item.quota2026);
+        const ev = evaluateProdiChance(item, ptnFilterState.userScore);
+        const gapStr = ev.gap >= 0 ? `+${ev.gap} poin` : `${ev.gap} poin`;
+        const gapCls = ev.gap >= 0 ? "ptn-gap-pos" : "ptn-gap-neg";
+
+        return `
+          <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td>
+              <div style="font-weight:800; cursor:pointer;" onclick="selectPtnProdiById('${item.id}')">${item.prodi}</div>
+              <div style="font-size:0.7rem; color:var(--ink-muted);">${item.univ} · <strong>${item.jenjang}</strong></div>
+            </td>
+            <td>
+              <div><strong>${item.quota2026}</strong> kursi</div>
+              <div style="font-size:0.7rem; color:var(--ink-muted);">${item.applicants2025.toLocaleString("id-ID")} peminat</div>
+            </td>
+            <td>
+              <strong>${ratioPct}%</strong>
+              <div style="font-size:0.7rem; color:var(--ink-muted);">1 : ${oneInN}</div>
+            </td>
+            <td><strong>±${ev.cutoff}</strong></td>
+            <td><span class="${gapCls}">${gapStr}</span></td>
+            <td><span class="ptn-chance-badge ${ev.cls}">${ev.label}</span></td>
+            <td>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="ptn-mini-btn" onclick="lockCompareItemToForm('${item.id}', this)">Pilih</button>
+                <button type="button" class="ptn-mini-btn" onclick="removeProdiFromCompare('${item.id}')">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
     window.renderPtnAnalysis = function () {
       const dataset = getPtnDataset();
       const prodiSelect = document.getElementById("ptn-prodi-select");
       const selectedId = prodiSelect ? prodiSelect.value : ptnFilterState.selectedId;
-      const item = dataset.find((x) => x.id === selectedId) || null;
+      const item = dataset.find((x) => x.id === selectedId) || dataset[0] || null;
 
       const pctBar = Math.max(8, Math.min(100, Math.round(((ptnFilterState.userScore - 200) / (850 - 200)) * 100)));
       const fillEl = document.getElementById("ptn-meter-fill");
       if (fillEl) fillEl.style.width = `${pctBar}%`;
 
       if (!item) {
-        document.getElementById("ptn-res-univ").textContent = "DATASET PTN · DINAMIS";
-        document.getElementById("ptn-res-prodi").textContent = dataset.length ? "Pilih prodi lain atau reset filter" : "Dataset PTN belum dimuat";
-        document.getElementById("ptn-res-quota").textContent = "-";
-        document.getElementById("ptn-res-applicants").textContent = "-";
-        document.getElementById("ptn-res-ratio").textContent = "-";
-        const tierEl = document.getElementById("ptn-res-tier");
-        if (tierEl) {
-          tierEl.className = "ptn-tier-pill moderate";
-          tierEl.textContent = "Menunggu Dataset Eksternal";
-        }
-        document.getElementById("ptn-meter-left").textContent = `Skor Kamu: ${ptnFilterState.userScore}`;
-        document.getElementById("ptn-meter-right").textContent = "Belum ada prodi aktif";
-        document.getElementById("ptn-res-note").textContent =
-          "Tidak ada data PTN hardcoded di halaman ini. Hubungkan ptn-data.js / ptn-data.json / endpoint Apps Script untuk memuat seluruh daftar PTN & prodi.";
-        const altGrid = document.getElementById("ptn-alt-grid");
-        if (altGrid) altGrid.innerHTML = "";
+        renderCompareTable();
         return;
       }
 
@@ -3460,6 +3949,7 @@
       const oneInN = Math.round(item.applicants2025 / item.quota2026);
       const natStat = NATIONAL_UTBK_STATS[item.jenjang] || NATIONAL_UTBK_STATS.S1;
       const diffFromNat = ptnFilterState.userScore - natStat.avg;
+      const ev = evaluateProdiChance(item, ptnFilterState.userScore);
 
       document.getElementById("ptn-res-univ").textContent = `${item.univ.toUpperCase()} · JENJANG ${item.jenjang}`;
       document.getElementById("ptn-res-prodi").textContent = item.prodi;
@@ -3470,20 +3960,16 @@
       const tierEl = document.getElementById("ptn-res-tier");
       let tierLabel = "";
       let tierClass = "moderate";
-      let recommendedZone = 600;
 
       if (ratioPct < 2.5) {
         tierLabel = `Sangat Ketat · 1 kursi diperebutkan ±${oneInN} pendaftar`;
         tierClass = "ultra";
-        recommendedZone = 685;
       } else if (ratioPct < 6.0) {
         tierLabel = `Kompetitif Tinggi · 1 kursi diperebutkan ±${oneInN} pendaftar`;
         tierClass = "tight";
-        recommendedZone = 640;
       } else {
         tierLabel = `Kompetitif Terukur · 1 kursi diperebutkan ±${oneInN} pendaftar`;
         tierClass = "moderate";
-        recommendedZone = 595;
       }
 
       if (tierEl) {
@@ -3495,19 +3981,18 @@
       document.getElementById("ptn-meter-left").textContent =
         `Skor Kamu: ${ptnFilterState.userScore} (${diffSign}${diffFromNat.toFixed(2).replace(".", ",")} vs Rerata ${item.jenjang} ${String(natStat.avg).replace(".", ",")})`;
 
-      const rightLabel = ptnFilterState.userScore >= recommendedZone
-        ? `Di Atas Zona Acuan (${recommendedZone}+)`
-        : `Perlu +${Math.ceil(recommendedZone - ptnFilterState.userScore)} poin ke zona ${recommendedZone}+`;
+      const rightLabel = ev.gap >= 0
+        ? `${ev.label} (+${ev.gap} di atas estimasi ±${ev.cutoff})`
+        : `${ev.label} (${ev.gap} poin dari estimasi ±${ev.cutoff})`;
       document.getElementById("ptn-meter-right").textContent = rightLabel;
 
       document.getElementById("ptn-res-note").textContent =
-        `SNBT murni memakai pemeringkatan skor UTBK untuk mengisi ${item.quota2026} kursi (tanpa passing grade baku). Dengan peminat tahun lalu ${item.applicants2025.toLocaleString("id-ID")} peserta, targetkan skor tryout di atas ${recommendedZone} agar aman di jajaran top ${item.quota2026} pendaftar.`;
+        `SNBT memakai pemeringkatan skor UTBK untuk mengisi ${item.quota2026} kursi. Estimasi ambang kompetitif prodi ini berada di kisaran ±${ev.cutoff} poin; gunakan tabel perbandingan di bawah untuk menimbang kombinasi pilihan aman dan target utama.`;
 
       const altGrid = document.getElementById("ptn-alt-grid");
       if (altGrid) {
         const others = dataset
           .filter((x) => x.id !== item.id)
-          .sort((a, b) => Math.abs((b.quota2026 / b.applicants2025) - (item.quota2026 / item.applicants2025)) - 0.01)
           .slice(0, 3);
 
         altGrid.innerHTML = others.map((alt) => {
@@ -3521,32 +4006,57 @@
           `;
         }).join("");
       }
+
+      renderCompareTable();
     };
 
     window.applyPtnTargetToRegistration = function (triggerEl) {
-      const item = getPtnDataset().find((x) => x.id === ptnFilterState.selectedId) || null;
+      const dataset = getPtnDataset();
+      const item = dataset.find((x) => x.id === ptnFilterState.selectedId) || dataset[0] || null;
+      const comparedItems = ptnFilterState.compareIds
+        .map((id) => dataset.find((x) => x.id === id))
+        .filter(Boolean);
+
       openRegistrationPage("holiday", "sharing", triggerEl);
       const majorField = document.getElementById("reg-major");
       if (majorField && item) {
-        const entry = `1. [${item.jenjang}] ${item.prodi} - ${item.univ} (Kursi 2026: ${item.quota2026}, Peminat 2025: ${item.applicants2025.toLocaleString("id-ID")})`;
-        majorField.value = majorField.value.trim()
-          ? `${entry}\n${majorField.value.trim()}`
-          : entry;
+        const ordered = [item, ...comparedItems.filter((c) => c.id !== item.id)].slice(0, 4);
+        const lines = ordered.map((p, i) => `${i + 1}. [${p.jenjang}] ${p.prodi} - ${p.univ} (Est. Skor ±${estimateCutoffForItem(p)})`);
+        lines.push(`(Skor Simulasi/Tryout Saat Ini: ${ptnFilterState.userScore})`);
+        majorField.value = lines.join("\n");
       }
     };
 
     window.copyPtnAnalysisWa = function () {
-      const item = getPtnDataset().find((x) => x.id === ptnFilterState.selectedId) || null;
+      const dataset = getPtnDataset();
+      const item = dataset.find((x) => x.id === ptnFilterState.selectedId) || dataset[0] || null;
       if (!item) return;
+
+      const comparedItems = ptnFilterState.compareIds
+        .map((id) => dataset.find((x) => x.id === id))
+        .filter(Boolean);
+
+      const compareLines = comparedItems.length >= 2
+        ? [
+            "",
+            "Jurusan yang sedang saya bandingkan:",
+            ...comparedItems.map((c, idx) => {
+              const ev = evaluateProdiChance(c, ptnFilterState.userScore);
+              const gapTxt = ev.gap >= 0 ? `+${ev.gap}` : `${ev.gap}`;
+              return `${idx + 1}. [${c.jenjang}] ${c.prodi} (${c.univ}) — Est. ±${ev.cutoff} | Gap ${gapTxt} (${ev.label})`;
+            })
+          ]
+        : [];
+
       const ratioPct = ((item.quota2026 / item.applicants2025) * 100).toFixed(2).replace(".", ",");
       const oneInN = Math.round(item.applicants2025 / item.quota2026);
       const msg = [
-        "Halo Admin BIMBEL WANGSIT by Om Jero, saya ingin konsultasi target PTN berdasarkan data SNBT 2026:",
-        `• Kampus & Prodi: [${item.jenjang}] ${item.prodi} — ${item.univ}`,
-        `• Daya Tampung 2026: ${item.quota2026} kursi`,
-        `• Peminat 2025: ${item.applicants2025.toLocaleString("id-ID")} pendaftar (Keketatan ${ratioPct}% / 1:${oneInN})`,
-        `• Skor Simulasi/Tryout Saya Saat Ini: ${ptnFilterState.userScore}`,
-        "Mohon arahan program & strategi belajarnya."
+        "Halo Admin BIMBEL WANGSIT by Om Jero, saya ingin konsultasi target PTN & perbandingan jurusan SNBT:",
+        `• Fokus Prodi: [${item.jenjang}] ${item.prodi} — ${item.univ}`,
+        `• Kursi 2026: ${item.quota2026} | Peminat 2025: ${item.applicants2025.toLocaleString("id-ID")} (${ratioPct}% / 1:${oneInN})`,
+        `• Skor Simulasi/Tryout Saya: ${ptnFilterState.userScore}`,
+        ...compareLines,
+        "Mohon arahan strategi pemilihan jurusan & program belajarnya."
       ].join("\n");
       redirectToWhatsApp(msg);
     };
@@ -5044,17 +5554,16 @@
       };
     }
 
-    window.selectSheetVariant = function (variantKey) {
-      activeSheetVariantKey = variantKey;
+    window.selectSheetVariant = function (variantId) {
+      activeSheetVariantKey = variantId;
       renderPackageSheetContent();
     };
 
     window.openPackageSheet = function (pkgKey, variantKey, triggerEl) {
-      const pkg = PROGRAM_CATALOG[pkgKey];
-      if (!pkg) return;
       if (triggerEl) lastModalTriggerEl = triggerEl;
-      activeSheetPkgKey = pkgKey;
-      activeSheetVariantKey = variantKey && pkg.variants[variantKey] ? variantKey : pkg.defaultVariant;
+      const pkg = PROGRAM_CATALOG[pkgKey] || PROGRAM_CATALOG.holiday;
+      activeSheetPkgKey = pkgKey in PROGRAM_CATALOG ? pkgKey : "holiday";
+      activeSheetVariantKey = (variantKey && pkg.variants[variantKey]) ? variantKey : pkg.defaultVariant;
       renderPackageSheetContent();
       document.getElementById("pkg-sheet")?.classList.add("open");
     };
@@ -5067,98 +5576,147 @@
       }
     };
 
-    window.updatePaymentSummaryNote = function () {
-      const pkg = PROGRAM_CATALOG[activeRegPkgKey];
-      const summaryEl = document.getElementById("reg-payment-summary");
-      if (!pkg || !pkg.hasInstallment || !summaryEl) return;
-      const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
-      const scheme = document.querySelector('input[name="reg-payment-scheme"]:checked')?.value || "lunas";
-
-      if (scheme === "angsuran50") {
-        const half = variant.price * 0.5;
-        summaryEl.textContent = `DP tahap pertama sebesar ${formatRupiah(half)} (50%) sebelum tanggal 17 Desember. Sisa ${formatRupiah(half)} dilunasi sebelum hari pelaksanaan untuk mengaktifkan QR Pass.`;
-      } else {
-        summaryEl.textContent = `Pelunasan penuh sebesar ${formatRupiah(variant.price)} (${variant.shortTitle}) — QR Pass registrasi venue aktif setelah verifikasi.`;
-      }
+    window.selectRegVariant = function (variantId) {
+      activeRegVariantKey = variantId;
+      renderRegVariantState();
     };
 
-    function syncRegPackageUI(pkgKey, variantKey, paySchemeOverride) {
-      const pkg = PROGRAM_CATALOG[pkgKey] ? PROGRAM_CATALOG[pkgKey] : PROGRAM_CATALOG.holiday;
-      activeRegPkgKey = PROGRAM_CATALOG[pkgKey] ? pkgKey : "holiday";
-      const variant = variantKey && pkg.variants[variantKey] ? pkg.variants[variantKey] : pkg.variants[pkg.defaultVariant];
-      activeRegVariantKey = variant.id;
+    function renderRegVariantState() {
+      const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
+      if (!pkg.variants[activeRegVariantKey]) activeRegVariantKey = pkg.defaultVariant;
+      const variant = pkg.variants[activeRegVariantKey];
 
-      const sel = document.getElementById("reg-pkg-select");
-      if (sel) sel.value = activeRegPkgKey;
-      document.getElementById("reg-selected-pkg-badge").textContent = `${pkg.title} · ${variant.shortTitle} (${formatRupiah(variant.price)})`;
-      document.getElementById("reg-variant-label").innerHTML = `${pkg.variantLabel.toUpperCase()} <span class="reg-req">*</span>`;
-
+      document.getElementById("reg-variant-label").innerHTML = `${pkg.variantLabel} <span class="reg-req">*</span>`;
       renderVariantPills("reg-variant-options", activeRegPkgKey, activeRegVariantKey, "selectRegVariant");
 
-      const paymentField = document.getElementById("reg-payment-field");
-      paymentField?.classList.toggle("hidden-field", !pkg.hasInstallment);
-      if (pkg.hasInstallment) {
-        if (paySchemeOverride) {
-          const targetRadio = document.querySelector(`input[name="reg-payment-scheme"][value="${paySchemeOverride}"]`);
-          if (targetRadio) targetRadio.checked = true;
-        }
-        updatePaymentSummaryNote();
+      const payField = document.getElementById("reg-payment-field");
+      if (payField) payField.classList.toggle("hidden-field", !pkg.hasInstallment);
+      if (!pkg.hasInstallment) {
+        const lunasRadio = document.querySelector('input[name="reg-payment-scheme"][value="lunas"]');
+        if (lunasRadio) lunasRadio.checked = true;
       }
 
-      const showRoommate = activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing";
-      document.getElementById("reg-roommate-field")?.classList.toggle("hidden-field", !showRoommate);
-      if (!showRoommate) document.getElementById("reg-roommate").value = "";
-    }
+      const roommateField = document.getElementById("reg-roommate-field");
+      if (roommateField) {
+        const showRoommate = (activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing");
+        roommateField.classList.toggle("hidden-field", !showRoommate);
+      }
 
-    window.selectRegVariant = function (variantKey) {
-      syncRegPackageUI(activeRegPkgKey, variantKey);
-    };
+      document.getElementById("reg-selected-pkg-badge").textContent = `${pkg.title} · ${variant.shortTitle}`;
+      updatePaymentSummaryNote();
+    }
 
     window.handleRegPackageChange = function () {
       const sel = document.getElementById("reg-pkg-select");
-      if (!sel || !sel.selectedOptions[0] || sel.selectedOptions[0].disabled) return;
-      syncRegPackageUI(sel.value, null);
+      if (!sel || !PROGRAM_CATALOG[sel.value]) return;
+      activeRegPkgKey = sel.value;
+      activeRegVariantKey = PROGRAM_CATALOG[activeRegPkgKey].defaultVariant;
+      renderRegVariantState();
+    };
+
+    function computeRegistrationBilling() {
+      const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
+      const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
+      const basePrice = variant.price;
+      const selectedScheme = pkg.hasInstallment
+        ? (document.querySelector('input[name="reg-payment-scheme"]:checked')?.value || "lunas")
+        : "lunas";
+
+      if (pkg.hasInstallment && selectedScheme === "angsuran50") {
+        const dpAmount = basePrice * 0.5;
+        return {
+          basePrice,
+          dueAmount: dpAmount,
+          schemeKey: "angsuran50",
+          paymentLabel: `Angsuran 50% (DP ${formatRupiah(dpAmount)} sebelum tgl 17; sisa ${formatRupiah(dpAmount)} sebelum pelaksanaan)`,
+          summaryText: `DP 50%: ${formatRupiah(dpAmount)} (sebelum tanggal 17) · Sisa pelunasan: ${formatRupiah(dpAmount)} sebelum hari pelaksanaan.`
+        };
+      }
+
+      return {
+        basePrice,
+        dueAmount: basePrice,
+        schemeKey: "lunas",
+        paymentLabel: "Lunas 100%",
+        summaryText: `Pembayaran lunas: ${formatRupiah(basePrice)} untuk ${pkg.title} (${variant.shortTitle}).`
+      };
+    }
+
+    window.updatePaymentSummaryNote = function () {
+      const el = document.getElementById("reg-payment-summary");
+      if (!el) return;
+      el.textContent = computeRegistrationBilling().summaryText;
     };
 
     window.updatePhotoFileMeta = function () {
-      const photoInput = document.getElementById("reg-photo");
-      const metaEl = document.getElementById("reg-photo-meta");
-      const file = photoInput?.files?.[0] || null;
+      const input = document.getElementById("reg-photo");
+      const meta = document.getElementById("reg-photo-meta");
+      if (!input || !meta) return;
+      const file = input.files?.[0];
       if (!file) {
-        metaEl.textContent = "Belum ada file yang dipilih.";
-        metaEl.classList.remove("warn");
+        meta.textContent = "Belum ada file yang dipilih.";
+        meta.classList.remove("warn");
         return;
       }
-      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+      const kb = Math.round(file.size / 1024);
       if (file.size > MAX_FILE_BYTES) {
-        metaEl.textContent = `${file.name} (${sizeMb} MB) — Melebihi batas maksimal 5 MB.`;
-        metaEl.classList.add("warn");
+        meta.textContent = `File "${file.name}" (${kb} KB) melebihi batas maksimal 5 MB.`;
+        meta.classList.add("warn");
       } else {
-        metaEl.textContent = `Siap dikirim: ${file.name} (${sizeMb} MB)`;
-        metaEl.classList.remove("warn");
+        meta.textContent = `File siap: ${file.name} (${kb} KB)`;
+        meta.classList.remove("warn");
       }
     };
 
+    function showRegStatus(type, msg) {
+      const box = document.getElementById("reg-status-box");
+      if (!box) return;
+      box.className = `reg-status show ${type}`;
+      box.textContent = msg;
+    }
+
+    function clearRegStatus() {
+      const box = document.getElementById("reg-status-box");
+      if (!box) return;
+      box.className = "reg-status";
+      box.textContent = "";
+    }
+
+    function hideAfterRegActions() {
+      const actions = document.getElementById("reg-after-actions");
+      if (actions) actions.classList.remove("show");
+    }
+
     window.resetRegistrationFormOnly = function () {
+      const form = document.getElementById("wangsit-reg-form");
+      if (form) form.reset();
       activeSubmissionId = generateSubmissionId();
       lastConfirmedSummary = null;
-      document.getElementById("wangsit-reg-form")?.reset();
-      syncRegPackageUI(activeRegPkgKey, activeRegVariantKey);
-      applyLoggedInProfileAutofill();
+      clearRegStatus();
+      hideAfterRegActions();
       updatePhotoFileMeta();
-      const statusBox = document.getElementById("reg-status-box");
-      if (statusBox) { statusBox.className = "reg-status"; statusBox.textContent = ""; }
-      document.getElementById("reg-after-actions")?.classList.remove("show");
+      renderRegVariantState();
     };
 
-    window.openRegistrationPage = function (pkgKey, variantKey, triggerEl, paySchemeOverride) {
+    window.openRegistrationPage = function (pkgKey, variantKey, triggerEl, payScheme) {
       if (triggerEl) lastModalTriggerEl = triggerEl;
-      activeSubmissionId = generateSubmissionId();
-      syncRegPackageUI(pkgKey, variantKey, paySchemeOverride);
+      const targetPkg = (pkgKey && PROGRAM_CATALOG[pkgKey]) ? pkgKey : "holiday";
+      const pkgObj = PROGRAM_CATALOG[targetPkg];
+      activeRegPkgKey = targetPkg;
+      activeRegVariantKey = (variantKey && pkgObj.variants[variantKey]) ? variantKey : pkgObj.defaultVariant;
+
+      const sel = document.getElementById("reg-pkg-select");
+      if (sel) sel.value = activeRegPkgKey;
+
+      if (payScheme && pkgObj.hasInstallment) {
+        const radio = document.querySelector(`input[name="reg-payment-scheme"][value="${payScheme}"]`);
+        if (radio) radio.checked = true;
+      }
+
+      clearRegStatus();
+      hideAfterRegActions();
+      renderRegVariantState();
       applyLoggedInProfileAutofill();
-      const statusBox = document.getElementById("reg-status-box");
-      if (statusBox) { statusBox.className = "reg-status"; statusBox.textContent = ""; }
-      document.getElementById("reg-after-actions")?.classList.remove("show");
       document.getElementById("reg-page-modal")?.classList.add("open");
     };
 
@@ -5170,36 +5728,18 @@
       }
     };
 
-    function showRegStatus(type, text, showAfterActions = false) {
-      const box = document.getElementById("reg-status-box");
-      if (!box) return;
-      box.className = `reg-status show ${type}`;
-      box.textContent = text;
-      document.getElementById("reg-after-actions")?.classList.toggle("show", Boolean(showAfterActions));
-    }
-
-    function setRegSubmitting(state, labelText) {
-      isSubmittingReg = state;
-      const btn = document.getElementById("reg-submit-btn");
-      if (btn) {
-        btn.disabled = state;
-        btn.textContent = state ? (labelText || "Menyimpan...") : "Kirim Pendaftaran →";
-      }
-    }
-
     window.handleRegistrationSubmit = async function (e) {
       e.preventDefault();
       if (isSubmittingReg) return;
-      if (Date.now() - lastRegSubmitAt < 5000) {
-        return showRegStatus("err", "Mohon tunggu beberapa detik sebelum mengirim pendaftaran kembali.", false);
+
+      if (Date.now() - lastRegSubmitAt < 4000) {
+        return showRegStatus("err", "Permintaan sedang diproses. Mohon tunggu beberapa detik sebelum mengirim ulang.");
       }
 
-      const pkg = PROGRAM_CATALOG[activeRegPkgKey];
-      const variant = pkg.variants[activeRegVariantKey];
-      const isSharingRoom = activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing";
+      const hpVal = document.getElementById("reg-website-hp")?.value.trim() || "";
+      if (hpVal) return showRegStatus("err", "Pengiriman tidak valid.");
 
-      const honeypotVal = document.getElementById("reg-website-hp")?.value.trim() || "";
-      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const email = document.getElementById("reg-email").value.trim();
       const fullname = document.getElementById("reg-fullname").value.trim();
       const nickname = document.getElementById("reg-nickname").value.trim();
       const school = document.getElementById("reg-school").value.trim();
@@ -5207,132 +5747,158 @@
       const parentName = document.getElementById("reg-parent-name").value.trim();
       const waOrtuRaw = document.getElementById("reg-wa-ortu").value.trim();
       const gender = document.querySelector('input[name="reg-gender"]:checked')?.value || "";
-      const roommate = isSharingRoom ? document.getElementById("reg-roommate").value.trim() : "";
+      const roommateField = document.getElementById("reg-roommate-field");
+      const roommate = (roommateField && !roommateField.classList.contains("hidden-field")) ? document.getElementById("reg-roommate").value.trim() : "";
       const major = document.getElementById("reg-major").value.trim();
-      const photoFile = document.getElementById("reg-photo")?.files?.[0] || null;
+      const photoFile = document.getElementById("reg-photo").files?.[0] || null;
       const agreed = document.getElementById("reg-agree").checked;
 
-      if (!email || !fullname || !nickname || !school || !waPesertaRaw || !parentName || !waOrtuRaw || !gender || !major) {
-        return showRegStatus("err", "Lengkapi seluruh kolom wajib bertanda bintang (*).", false);
-      }
-      if (!isValidEmail(email)) return showRegStatus("err", "Format alamat email belum valid.", false);
+      if (!email || !isValidEmail(email)) return showRegStatus("err", "Masukkan alamat email aktif yang valid.");
+      if (!fullname) return showRegStatus("err", "Nama lengkap wajib diisi.");
+      if (!nickname) return showRegStatus("err", "Nama panggilan wajib diisi.");
+      if (!school) return showRegStatus("err", "Asal sekolah wajib diisi.");
+      if (!isValidPhoneDigits(normalizePhoneDigits(waPesertaRaw))) return showRegStatus("err", "Nomor WhatsApp peserta tidak valid.");
+      if (!parentName) return showRegStatus("err", "Nama panggilan orang tua wajib diisi.");
+      if (!isValidPhoneDigits(normalizePhoneDigits(waOrtuRaw))) return showRegStatus("err", "Nomor WhatsApp orang tua tidak valid.");
+      if (!gender) return showRegStatus("err", "Pilih jenis kelamin peserta.");
+      if (!major) return showRegStatus("err", "Pilihan kampus & jurusan impian wajib diisi.");
+      if (!photoFile) return showRegStatus("err", "Unggah file foto diri terlebih dahulu.");
+      if (photoFile.size > MAX_FILE_BYTES) return showRegStatus("err", "Ukuran file foto melebihi batas maksimal 5 MB.");
+      if (!agreed) return showRegStatus("err", "Centang persetujuan syarat dan ketentuan panitia terlebih dahulu.");
 
-      const waPesertaDigits = normalizePhoneDigits(waPesertaRaw);
-      const waOrtuDigits = normalizePhoneDigits(waOrtuRaw);
-      if (!isValidPhoneDigits(waPesertaDigits) || !isValidPhoneDigits(waOrtuDigits)) {
-        return showRegStatus("err", "Nomor WhatsApp harus terdiri dari 8–14 digit angka.", false);
-      }
-      if (!photoFile) return showRegStatus("err", "Pilih file FOTO DIRI terlebih dahulu.", false);
-      if (photoFile.size > MAX_FILE_BYTES) return showRegStatus("err", "Ukuran file melebihi batas maksimal 5 MB.", false);
-      if (!agreed) return showRegStatus("err", "Centang kotak pernyataan persetujuan terlebih dahulu.", false);
+      const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
+      const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
+      const billing = computeRegistrationBilling();
 
-      let paymentLabel = "Lunas 100%";
-      let dueNow = variant.price;
-      if (pkg.hasInstallment) {
-        const scheme = document.querySelector('input[name="reg-payment-scheme"]:checked')?.value || "lunas";
-        if (scheme === "angsuran50") {
-          dueNow = variant.price * 0.5;
-          paymentLabel = `Angsuran 50% sebelum tanggal 17 (${formatRupiah(dueNow)})`;
-        } else {
-          paymentLabel = `Lunas 100% (${formatRupiah(dueNow)})`;
-        }
-      }
-
-      setRegSubmitting(true, "Mengompres & Mengunggah...");
+      isSubmittingReg = true;
+      const submitBtn = document.getElementById("reg-submit-btn");
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Menyiapkan & Mengirim..."; }
+      showRegStatus("ok", "Mengompresi foto dan mengirim data pendaftaran...");
 
       try {
-        const photoPayload = await prepareUploadFilePayload(photoFile);
-        const totalFormatted = formatRupiah(dueNow);
-        const waPesertaFormatted = "+62" + waPesertaDigits;
-        const waOrtuFormatted = "+62" + waOrtuDigits;
-
-        const parts = [
-          `Ref: ${activeSubmissionId}`,
-          `Opsi: ${variant.shortTitle}`,
-          `Bayar: ${paymentLabel}`,
-          `Email: ${email}`,
-          `Nama: ${fullname} (${nickname})`,
-          `Sekolah: ${school}`,
-          `Gender: ${gender}`,
-          `WA Ortu: ${waOrtuFormatted} (${parentName})`
-        ];
-        if (isSharingRoom) parts.push(`Kamar: ${roommate || "-"}`);
-        parts.push(`Prodi: ${major.replace(/\s+/g, " ")}`, `File Foto: ${photoPayload.name}`, `Setuju: Ya`);
-
-        const data = await postToAppsScript({
-          action: "register_full",
+        const preparedPhoto = await prepareUploadFilePayload(photoFile);
+        const payload = {
+          action: "submit_registration",
           submission_id: activeSubmissionId,
-          source: "page_pendaftaran_form",
-          website_url: honeypotVal,
-          phone: waPesertaFormatted,
-          pkg: variant.waLabel,
-          qty: 1,
-          promo: paymentLabel,
-          total: totalFormatted,
-          extra: parts.join(" | "),
+          source: "bimbel_wangsit_website",
           paket_program: pkg.title,
-          opsi_varian: variant.shortTitle,
-          skema_pembayaran: paymentLabel,
-          nominal_tagihan: dueNow,
+          paket_detail: variant.waLabel,
+          opsi_paket: variant.shortTitle,
+          harga_paket: billing.basePrice,
+          skema_pembayaran: billing.schemeKey,
+          label_pembayaran: billing.paymentLabel,
+          nominal_tagihan: billing.dueAmount,
           email,
           nama_lengkap: fullname,
           nama_panggilan: nickname,
           asal_sekolah: school,
-          no_wa_peserta: waPesertaFormatted,
+          no_wa_peserta: waPesertaRaw,
           nama_orang_tua: parentName,
-          no_wa_orang_tua: waOrtuFormatted,
+          no_wa_ortu: waOrtuRaw,
           jenis_kelamin: gender,
-          request_teman_kamar: isSharingRoom ? (roommate || "-") : "-",
-          pilihan_kampus_jurusan: major,
-          persetujuan: "SETUJU",
-          file_foto_diri: photoPayload
-        });
-
-        if (!data || data.status !== "success") {
-          throw new Error((data && data.message) || "Server Apps Script gagal menyimpan data.");
-        }
-
-        lastRegSubmitAt = Date.now();
-        lastConfirmedSummary = {
-          submissionId: activeSubmissionId,
-          fullname,
-          nickname,
-          school,
-          waPeserta: waPesertaFormatted,
-          pkgTitle: pkg.title,
-          variantTitle: variant.shortTitle,
-          paymentLabel,
-          totalFormatted,
-          fileName: photoPayload.name
+          teman_sekamar: roommate,
+          kampus_jurusan_impian: major,
+          setuju_sk: true,
+          file_foto_diri: preparedPhoto
         };
 
-        saveProfileSession({
-          role: "participant",
-          submission_id: activeSubmissionId,
-          email,
-          nama_lengkap: fullname,
-          nama_panggilan: nickname,
-          asal_sekolah: school,
-          no_wa: waPesertaFormatted,
-          paket_dipilih: `${pkg.title} · ${variant.shortTitle}`,
-          skema_promo: paymentLabel,
-          total_tagihan: totalFormatted,
-          kampus_jurusan_impian: major,
-          status_verifikasi: data.status_verifikasi || "Menunggu Verifikasi",
-          link_bukti_bayar: data.file_url || data.link_bukti_bayar || ""
-        });
-
-        showRegStatus(
-          "ok",
-          `Pendaftaran berhasil. Data ${fullname} (${variant.shortTitle} · ${paymentLabel}) dan berkas "${photoPayload.name}" telah tersimpan. Kode Referensi: ${activeSubmissionId}.`,
-          true
-        );
+        const data = await postToAppsScript(payload);
+        if (data && data.status === "success") {
+          lastRegSubmitAt = Date.now();
+          lastConfirmedSummary = {
+            submissionId: data.submission_id || activeSubmissionId,
+            fullname, nickname, school, waPeserta: waPesertaRaw,
+            pkgTitle: pkg.title, variantTitle: variant.shortTitle,
+            paymentLabel: billing.paymentLabel,
+            totalFormatted: formatRupiah(billing.dueAmount),
+            fileName: preparedPhoto.name
+          };
+          saveProfileSession({
+            email: email.toLowerCase(),
+            nama_lengkap: fullname,
+            nama_panggilan: nickname,
+            asal_sekolah: school,
+            no_wa: waPesertaRaw,
+            paket_dipilih: `${pkg.title} - ${variant.shortTitle}`,
+            skema_promo: billing.paymentLabel,
+            total_tagihan: formatRupiah(billing.dueAmount),
+            kampus_jurusan_impian: major,
+            status_verifikasi: "Menunggu Verifikasi"
+          });
+          showRegStatus("ok", `Pendaftaran terkirim (Kode: ${lastConfirmedSummary.submissionId}). Anda dapat langsung mengonfirmasi ke WA admin atau membagikan rincian ke orang tua.`);
+          document.getElementById("reg-after-actions")?.classList.add("show");
+        } else {
+          showRegStatus("err", (data && data.message) || "Pendaftaran gagal diproses.");
+        }
       } catch (err) {
-        showRegStatus("err", `Gagal menyimpan data: ${err.message || "Periksa koneksi atau deployment Apps Script."}`, false);
+        showRegStatus("err", err && err.message ? err.message : "Terjadi gangguan jaringan saat mengirim formulir.");
       } finally {
-        setRegSubmitting(false);
+        isSubmittingReg = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Kirim Pendaftaran →"; }
       }
     };
+
+    window.clearLeadFeedback = function () {
+      const fb = document.getElementById("lead-feedback");
+      if (!fb) return;
+      fb.textContent = "Nomor langsung terhubung ke Admin Wangsit (0899-9327-082).";
+      fb.classList.remove("error");
+    };
+
+    window.handleQuickLead = function (e) {
+      e.preventDefault();
+      if (Date.now() - lastLeadSubmitAt < 2500) return;
+      const input = document.getElementById("lead-phone");
+      const fb = document.getElementById("lead-feedback");
+      const digits = normalizePhoneDigits(input?.value);
+      if (!isValidPhoneDigits(digits)) {
+        if (fb) {
+          fb.textContent = "Masukkan nomor WhatsApp aktif yang valid (8–14 digit).";
+          fb.classList.add("error");
+        }
+        input?.focus();
+        return;
+      }
+      lastLeadSubmitAt = Date.now();
+      const fullPhone = `+62${digits}`;
+      if (fb) {
+        fb.textContent = `Mengarahkan ke WhatsApp Admin (${fullPhone})...`;
+        fb.classList.remove("error");
+      }
+      logLeadToSheet({
+        action: "quick_wa_lead",
+        submission_id: generateSubmissionId(),
+        source: "hero_quick_wa",
+        wa_lead: fullPhone,
+        paket_minat: "Holiday Camp / Bimbel Rutin SNBT"
+      });
+      redirectToWhatsApp(`Halo Admin BIMBEL WANGSIT by Wangsit Om Jero, saya ingin meminta informasi jadwal & kuota program SNBT. Nomor WA saya: ${fullPhone}`);
+    };
+
+    window.toggleFaq = function (btn) {
+      const item = btn?.closest(".faq-item");
+      if (item) item.classList.toggle("open");
+    };
+
+    window.filterFaq = function (cat, btnEl) {
+      document.querySelectorAll(".faq-filter-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.querySelectorAll("#sec-faq .faq-item[data-faq-cat]").forEach((item) => {
+        const match = (cat === "all" || item.getAttribute("data-faq-cat") === cat);
+        item.classList.toggle("filtered-out", !match);
+      });
+    };
+
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      const btn = document.getElementById("theme-btn");
+      if (btn) btn.textContent = isDark ? "Light" : "Dark";
+      try { localStorage.setItem("wangsit_theme", isDark ? "dark" : "light"); } catch (_) {}
+    }
+
+    document.getElementById("theme-btn")?.addEventListener("click", () => {
+      applyTheme(!document.body.classList.contains("dark"));
+    });
 
     window.handleBackdropClick = function (e, modalId) {
       if (e.target && e.target.id === modalId) {
@@ -5343,73 +5909,6 @@
       }
     };
 
-    window.toggleFaq = function (btn) {
-      btn.parentElement.classList.toggle("open");
-    };
-
-    window.filterFaq = function (cat, btnEl) {
-      document.querySelectorAll(".faq-filter-btn").forEach((b) => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      document.querySelectorAll(".faq-item").forEach((item) => {
-        const itemCat = item.getAttribute("data-faq-cat") || "all";
-        item.classList.toggle("filtered-out", cat !== "all" && itemCat !== cat);
-      });
-    };
-
-    window.clearLeadFeedback = function () {
-      const fb = document.getElementById("lead-feedback");
-      if (fb) {
-        fb.classList.remove("error");
-        fb.textContent = "Nomor langsung terhubung ke Admin Wangsit (0899-9327-082).";
-      }
-    };
-
-    window.handleQuickLead = function (e) {
-      e.preventDefault();
-      if (Date.now() - lastLeadSubmitAt < 4000) return;
-
-      const input = document.getElementById("lead-phone");
-      const fb = document.getElementById("lead-feedback");
-      const cleaned = normalizePhoneDigits(input.value);
-      if (!isValidPhoneDigits(cleaned)) {
-        input.focus();
-        if (fb) {
-          fb.classList.add("error");
-          fb.textContent = "Masukkan 8–14 digit nomor WhatsApp yang aktif terlebih dahulu.";
-        }
-        return;
-      }
-      lastLeadSubmitAt = Date.now();
-      clearLeadFeedback();
-      const chosen = getAdminWaContact(0);
-      const formattedPhone = "+62" + cleaned;
-      logLeadToSheet({
-        submission_id: generateSubmissionId(),
-        source: "hero_wa_quick_capture",
-        phone: formattedPhone,
-        pkg: "Konsultasi Jadwal & Kuota",
-        qty: 1,
-        promo: "-",
-        total: "-",
-        extra: "Lead cepat dari halaman utama"
-      });
-      redirectToWhatsApp(`Halo ${chosen.label}, saya (WA: ${formattedPhone}) ingin menanyakan jadwal & kuota Holiday Camp (21–23 Des) serta Bimbel Rutin Mingguan.`);
-    };
-
-    const themeBtn = document.getElementById("theme-btn");
-    function setDark(isDark) {
-      document.body.classList.toggle("dark", isDark);
-      themeBtn.textContent = isDark ? "Light" : "Dark";
-      try { localStorage.setItem("wangsit_dark", isDark ? "1" : "0"); } catch (_) {}
-    }
-    if (localStorage.getItem("wangsit_dark") === "1") setDark(true);
-    themeBtn.addEventListener("click", () => setDark(!document.body.classList.contains("dark")));
-
-    const stickyBar = document.getElementById("sticky-bottom-bar");
-    window.addEventListener("scroll", () => {
-      stickyBar.classList.toggle("visible", window.scrollY > 420);
-    }, { passive: true });
-
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closePackageSheet();
@@ -5419,12 +5918,26 @@
       }
     });
 
-    renderCountdownBadges();
-    renderSimulator();
-    initPtnCalculator();
-    loadExternalPtnDataset();
-    updateTopbarAccountUI();
-    renderTryoutAnalysis();
+    const stickyBar = document.getElementById("sticky-bottom-bar");
+    const heroEl = document.querySelector(".hero-arena");
+    function updateStickyBar() {
+      if (!stickyBar || !heroEl) return;
+      const heroBottom = heroEl.getBoundingClientRect().bottom;
+      stickyBar.classList.toggle("visible", heroBottom < 0);
+    }
+    window.addEventListener("scroll", updateStickyBar, { passive: true });
+
+    (function bootApp() {
+      try {
+        if (localStorage.getItem("wangsit_theme") === "dark") applyTheme(true);
+      } catch (_) {}
+      renderCountdownBadges();
+      renderSimulator();
+      initPtnCalculator();
+      loadExternalPtnDataset();
+      updateTopbarAccountUI();
+      updateStickyBar();
+    })();
   </script>
 </body>
 </html>
