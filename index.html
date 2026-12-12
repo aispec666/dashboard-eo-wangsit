@@ -2402,7 +2402,9 @@
       display: flex;
       justify-content: space-between;
     }
-  </style>
+   .cmp-picker { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto; gap:8px; margin-bottom:12px; align-items:center; }
+  @media (max-width: 720px) { .cmp-picker { grid-template-columns:1fr; } }
+ </style>
 </head>
 <body id="top">
   <div class="live-ticker" id="countdown-ticker">
@@ -2600,7 +2602,7 @@
             <div class="sec-kicker">Kalkulator Skor 7 Subtes · Keketatan SNBT · Perbandingan Multi-Jurusan</div>
             <h2 class="sec-title">Kalkulator UTBK, Target PTN & Bandingkan Jurusan</h2>
           </div>
-          <span style="font-size:0.78rem; color:var(--ink-muted);">Hitung skor dari 7 subtes atau input langsung, lalu bandingkan ≥ 2 jurusan berdampingan.</span>
+          <span style="font-size:0.78rem; color:var(--ink-muted);">Pilih kampus & prodi, hitung skor 7 subtes, lalu tambah beberapa jurusan ke tabel perbandingan.</span>
         </div>
 
         <div class="sim-shell">
@@ -2690,7 +2692,7 @@
                     <div class="ptn-metric-val" id="ptn-res-applicants">-</div>
                   </div>
                   <div class="ptn-metric-box">
-                    <div class="ptn-metric-lbl">Keketatan</div>
+                    <div class="ptn-metric-lbl">Rasio Peminat</div>
                     <div class="ptn-metric-val" id="ptn-res-ratio">-</div>
                   </div>
                 </div>
@@ -2724,13 +2726,13 @@
             </div>
           </div>
 
-          <!-- PERBANDINGAN >= 2 JURUSAN BERDAMPINGAN -->
+          <!-- PERBANDINGAN >= 2 JURUSAN DENGAN PICKER LANGSUNG -->
           <div class="ptn-compare-section" id="ptn-compare-section">
             <div class="ptn-compare-header">
               <div>
                 <span class="sim-step-label" style="margin-bottom:2px;">4. Perbandingan Multi-Jurusan (Side-by-Side)</span>
                 <div style="font-size:0.78rem; color:var(--ink-muted);" id="ptn-compare-summary">
-                  Bandingkan 2 atau lebih jurusan berdasarkan keketatan, kuota, dan gap skor terhadap skor kamu.
+                  Pilih prodi langsung dari daftar di bawah untuk ditambahkan ke tabel perbandingan.
                 </div>
               </div>
               <div class="ptn-compare-quick-add">
@@ -2740,6 +2742,15 @@
               </div>
             </div>
 
+            <!-- Baris Tambah Prodi Langsung ke Perbandingan -->
+            <div class="cmp-picker">
+              <select id="cmp-univ-select" class="ptn-control" aria-label="Pilih Kampus untuk Dibandingkan" onchange="populateCompareProdiSelect()">
+                <option value="ALL">Semua Kampus</option>
+              </select>
+              <select id="cmp-prodi-select" class="ptn-control" aria-label="Pilih Program Studi untuk Dibandingkan"></select>
+              <button type="button" class="btn-cta-gold" style="padding:10px 14px;" onclick="addProdiFromComparePicker()">+ Tambah ke Tabel</button>
+            </div>
+
             <div class="ptn-compare-table-wrap">
               <table class="ptn-compare-table" aria-label="Tabel perbandingan jurusan SNBT">
                 <thead>
@@ -2747,7 +2758,7 @@
                     <th>No</th>
                     <th>Kampus & Program Studi</th>
                     <th>Kuota / Peminat</th>
-                    <th>Keketatan</th>
+                    <th>Rasio & Keketatan</th>
                     <th>Estimasi Passing</th>
                     <th>Gap Skor Kamu</th>
                     <th>Peluang</th>
@@ -2763,7 +2774,7 @@
         </div>
       </section>
 
-      <section class="sec-wrap" id="sec-program">
+   <section class="sec-wrap" id="sec-program">
         <div class="sec-top">
           <div>
             <div class="sec-kicker">Pilihan Program</div>
@@ -3516,7 +3527,8 @@
 
     /* ==========================================================================
        STATISTIK NASIONAL SNPMB, DATASET PTN (APPS SCRIPT) & KOMPARASI JURUSAN
-       ========================================================================== */
+      
+========================================================================== */
     const NATIONAL_UTBK_STATS = {
       S1: { avg: 545.78, max: 819.85, min: 200.00 },
       D4: { avg: 541.47, max: 774.38, min: 284.16 },
@@ -3568,6 +3580,12 @@
       compareIds: readSavedCompareIds()
     };
 
+    function formatDecimalId(num, digits = 2) {
+      const n = Number(num);
+      if (!Number.isFinite(n)) return "-";
+      return n.toFixed(digits).replace(".", ",");
+    }
+
     function sanitizePtnRow(raw, idx) {
       if (!raw || typeof raw !== "object") return null;
       const univ = String(raw.univ || "").trim();
@@ -3583,19 +3601,19 @@
         : null;
 
       let keketatanPct = null;
-      if (raw.keketatanPct !== null && raw.keketatanPct !== undefined && !Number.isNaN(Number(raw.keketatanPct))) {
-        keketatanPct = Number(raw.keketatanPct);
-      } else if (quota2026 > 0 && applicants2025 && applicants2025 > 0) {
+      if (quota2026 > 0 && applicants2025 && applicants2025 > 0) {
         keketatanPct = Number(((quota2026 / applicants2025) * 100).toFixed(2));
+      } else if (raw.keketatanPct !== null && raw.keketatanPct !== undefined && !Number.isNaN(Number(raw.keketatanPct))) {
+        keketatanPct = Number(Number(raw.keketatanPct).toFixed(2));
       }
 
-      const keketatanText = raw.keketatanText && raw.keketatanText !== "-"
-        ? String(raw.keketatanText)
-        : (keketatanPct !== null ? `${keketatanPct.toFixed(2).replace(".", ",")}%` : "Baru");
+      const keketatanText = keketatanPct !== null
+        ? `${formatDecimalId(keketatanPct, 2)}%`
+        : "Baru";
 
-      const rasio = raw.rasio && raw.rasio !== "-"
-        ? String(raw.rasio)
-        : (quota2026 > 0 && applicants2025 ? `${(applicants2025 / quota2026).toFixed(1)} : 1` : "Prodi Baru");
+      const rasio = (quota2026 > 0 && applicants2025)
+        ? `${formatDecimalId(applicants2025 / quota2026, 1)} : 1`
+        : (raw.rasio && raw.rasio !== "-" ? String(raw.rasio) : "Prodi Baru");
 
       const id = String(raw.id || `${univ}-${jenjang}-${prodi}-${idx}`).trim();
       return {
@@ -3613,7 +3631,50 @@
       };
     }
 
-    window.setPtnDataset = function (rows) {
+    function populateCompareUnivAndProdi() {
+      const cmpUniv = document.getElementById("cmp-univ-select");
+      if (!cmpUniv) return;
+      const dataset = getPtnDataset();
+      const prevUniv = cmpUniv.value || "ALL";
+      const univs = Array.from(new Set(dataset.map((x) => x.univ))).sort((a, b) => a.localeCompare(b, "id"));
+
+      cmpUniv.innerHTML = `<option value="ALL">Semua Kampus (${univs.length})</option>` +
+        univs.map((u) => `<option value="${u}">${u}</option>`).join("");
+      cmpUniv.value = (prevUniv === "ALL" || univs.includes(prevUniv)) ? prevUniv : "ALL";
+      populateCompareProdiSelect();
+    }
+
+    window.populateCompareProdiSelect = function () {
+      const cmpUniv = document.getElementById("cmp-univ-select");
+      const cmpProdi = document.getElementById("cmp-prodi-select");
+      if (!cmpUniv || !cmpProdi) return;
+
+      const selectedUniv = cmpUniv.value || "ALL";
+      const dataset = getPtnDataset().filter((x) => selectedUniv === "ALL" || x.univ === selectedUniv);
+
+      if (!dataset.length) {
+        cmpProdi.innerHTML = `<option value="">Belum ada prodi</option>`;
+        return;
+      }
+
+      cmpProdi.innerHTML = dataset.map((item) => {
+        const subInfo = item.keketatanPct !== null ? `Keketatan ${item.keketatanText} · Rasio ${item.rasio}` : "Prodi Baru";
+        return `<option value="${item.id}">[${item.jenjang}] ${item.prodi} — ${item.univ} (${subInfo})</option>`;
+      }).join("");
+    };
+
+    window.addProdiFromComparePicker = function () {
+      const cmpProdi = document.getElementById("cmp-prodi-select");
+      const id = cmpProdi ? cmpProdi.value : "";
+      if (!id) return;
+      if (!ptnFilterState.compareIds.includes(id)) {
+        ptnFilterState.compareIds.push(id);
+        saveCompareIds(ptnFilterState.compareIds);
+      }
+      renderCompareTable();
+    };
+
+  window.setPtnDataset = function (rows) {
       const normalized = Array.isArray(rows)
         ? rows.map((r, i) => sanitizePtnRow(r, i)).filter(Boolean)
         : [];
@@ -3798,6 +3859,8 @@
       if (!univSelect) return;
 
       const dataset = getPtnDataset();
+
+      populateCompareUnivAndProdi();
       if (!dataset.length) {
         const statusMsg = ptnDatasetState.status === "loading"
           ? "Memuat database PTN dari Google Apps Script..."
@@ -4004,9 +4067,9 @@
               <div style="font-size:0.7rem; color:var(--ink-muted);">${applicantsStr}</div>
             </td>
             <td>
-              <strong>${item.keketatanText}</strong>
-              <div style="font-size:0.7rem; color:var(--ink-muted);">${item.rasio}</div>
-            </td>
+            <strong>${item.rasio}</strong>
+            <div style="font-size:0.7rem; color:var(--ink-muted);">Daya tampung: ${item.keketatanText}</div>
+          </td>
             <td><strong>±${ev.cutoff}</strong></td>
             <td><span class="${gapCls}">${gapStr}</span></td>
             <td><span class="ptn-chance-badge ${ev.cls}">${ev.label}</span></td>
@@ -4061,8 +4124,8 @@
         ? item.applicants2025.toLocaleString("id-ID")
         : "Prodi Baru";
       document.getElementById("ptn-res-ratio").textContent = hasApplicants
-        ? `${item.keketatanText} (${item.rasio})`
-        : "Belum Ada Data 2025";
+        ? `${item.rasio} (${item.keketatanText})`
+        : "Prodi Baru";
 
       const tierEl = document.getElementById("ptn-res-tier");
       let tierLabel = item.kategori || "";
