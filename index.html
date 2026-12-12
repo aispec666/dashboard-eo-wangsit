@@ -2674,13 +2674,13 @@
 
             <div class="sim-receipt">
               <div>
-                <div class="receipt-kicker" id="ptn-res-univ">UNIVERSITAS INDONESIA · JENJANG S1</div>
-                <div class="receipt-pkg" id="ptn-res-prodi">Akuntansi</div>
-                <div id="ptn-res-tier" class="ptn-tier-pill tight">Kompetitif Tinggi</div>
+                <div class="receipt-kicker" id="ptn-res-univ">DATABASE SNBT 2026</div>
+                <div class="receipt-pkg" id="ptn-res-prodi">Memuat Data PTN...</div>
+                <div id="ptn-res-tier" class="ptn-tier-pill tight">Sinkronisasi Apps Script</div>
 
                 <div class="ptn-metric-strip">
                   <div class="ptn-metric-box">
-                    <div class="ptn-metric-lbl">Kursi SNBT 2026</div>
+                    <div class="ptn-metric-lbl">Kursi 2026</div>
                     <div class="ptn-metric-val gold" id="ptn-res-quota">-</div>
                   </div>
                   <div class="ptn-metric-box">
@@ -2688,7 +2688,7 @@
                     <div class="ptn-metric-val" id="ptn-res-applicants">-</div>
                   </div>
                   <div class="ptn-metric-box">
-                    <div class="ptn-metric-lbl">Keketatan Resmi</div>
+                    <div class="ptn-metric-lbl">Keketatan</div>
                     <div class="ptn-metric-val" id="ptn-res-ratio">-</div>
                   </div>
                 </div>
@@ -2696,7 +2696,7 @@
                 <div class="ptn-meter-wrap">
                   <div class="ptn-meter-head">
                     <span id="ptn-meter-left">Skor Kamu: 640</span>
-                    <span id="ptn-meter-right">Estimasi Zona Aman</span>
+                    <span id="ptn-meter-right">Menunggu Dataset</span>
                   </div>
                   <div class="ptn-meter-track">
                     <div class="ptn-meter-fill" id="ptn-meter-fill" style="width:68%;"></div>
@@ -2704,7 +2704,7 @@
                 </div>
 
                 <p class="receipt-note" id="ptn-res-note" style="margin-bottom:12px;">
-                  SNBT memakai pemeringkatan skor UTBK untuk mengisi kuota kursi resmi tiap prodi.
+                  Mengambil dataset resmi dari Google Apps Script...
                 </p>
               </div>
 
@@ -3489,7 +3489,8 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCf-SRQxKbOu3RkU8XfclKtrAsjkvTSOSFyxO9WJJBmjMvPzGkYOBOIfLgdw94l_8/exec";
-    const PTN_EXTERNAL_DATA_URL = "./ptn-data.json";
+    // Ganti dengan URL Web App hasil deploy Code.gs dataset UTBK kamu (jika berbeda dari URL utama di atas):
+    const PTN_DATASET_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxCf-SRQxKbOu3RkU8XfclKtrAsjkvTSOSFyxO9WJJBmjMvPzGkYOBOIfLgdw94l_8/exec";
 
     const ADMIN_WA_CONTACTS = [
       {
@@ -3510,7 +3511,7 @@
     const IMAGE_JPEG_QUALITY = 0.78;
 
     /* ==========================================================================
-       STATISTIK NASIONAL SNPMB, DATASET PTN + FALLBACK & KOMPARASI MULTI-JURUSAN
+       STATISTIK NASIONAL SNPMB, DATASET PTN (APPS SCRIPT) & KOMPARASI JURUSAN
        ========================================================================== */
     const NATIONAL_UTBK_STATS = {
       S1: { avg: 545.78, max: 819.85, min: 200.00 },
@@ -3518,39 +3519,24 @@
       D3: { avg: 529.39, max: 731.21, min: 293.92 }
     };
 
-    const FALLBACK_PTN_DATASET = [
-      { id: "ui-s1-akt", univ: "Universitas Indonesia", jenjang: "S1", prodi: "Akuntansi", quota2026: 120, applicants2025: 2850, estCutoff: 678 },
-      { id: "ui-s1-ked", univ: "Universitas Indonesia", jenjang: "S1", prodi: "Pendidikan Dokter", quota2026: 110, applicants2025: 3640, estCutoff: 715 },
-      { id: "ui-s1-ik", univ: "Universitas Indonesia", jenjang: "S1", prodi: "Ilmu Komputer", quota2026: 96, applicants2025: 2490, estCutoff: 692 },
-      { id: "itb-s1-stei-k", univ: "Institut Teknologi Bandung", jenjang: "S1", prodi: "STEI - Komputasi", quota2026: 145, applicants2025: 3120, estCutoff: 702 },
-      { id: "itb-s1-fti", univ: "Institut Teknologi Bandung", jenjang: "S1", prodi: "Fakultas Teknologi Industri (FTI)", quota2026: 230, applicants2025: 2980, estCutoff: 668 },
-      { id: "ugm-s1-kh", univ: "Universitas Gadjah Mada", jenjang: "S1", prodi: "Kedokteran", quota2026: 135, applicants2025: 3890, estCutoff: 708 },
-      { id: "ugm-s1-mnj", univ: "Universitas Gadjah Mada", jenjang: "S1", prodi: "Manajemen", quota2026: 115, applicants2025: 2740, estCutoff: 672 },
-      { id: "ugm-s1-trpl", univ: "Universitas Gadjah Mada", jenjang: "S1", prodi: "Teknologi Rekayasa Perangkat Lunak", quota2026: 64, applicants2025: 1920, estCutoff: 654 },
-      { id: "unpad-s1-psi", univ: "Universitas Padjadjaran", jenjang: "S1", prodi: "Psikologi", quota2026: 140, applicants2025: 2560, estCutoff: 642 },
-      { id: "unpad-s1-hi", univ: "Universitas Padjadjaran", jenjang: "S1", prodi: "Ilmu Hubungan Internasional", quota2026: 95, applicants2025: 1840, estCutoff: 635 },
-      { id: "undip-s1-hk", univ: "Universitas Diponegoro", jenjang: "S1", prodi: "Ilmu Hukum", quota2026: 240, applicants2025: 2790, estCutoff: 618 },
-      { id: "its-s1-if", univ: "Institut Teknologi Sepuluh Nopember", jenjang: "S1", prodi: "Informatika", quota2026: 130, applicants2025: 2680, estCutoff: 664 },
-      { id: "unair-s1-akt", univ: "Universitas Airlangga", jenjang: "S1", prodi: "Akuntansi", quota2026: 125, applicants2025: 2150, estCutoff: 638 },
-      { id: "ub-s1-agb", univ: "Universitas Brawijaya", jenjang: "S1", prodi: "Agribisnis", quota2026: 118, applicants2025: 1690, estCutoff: 604 },
-      { id: "ipb-s1-tin", univ: "IPB University", jenjang: "S1", prodi: "Teknologi Industri Pertanian", quota2026: 112, applicants2025: 1580, estCutoff: 608 },
-      { id: "ui-d4-bis", univ: "Universitas Indonesia", jenjang: "D4", prodi: "Bisnis Kreatif", quota2026: 54, applicants2025: 920, estCutoff: 595 },
-      { id: "ugm-d3-ak", univ: "Universitas Gadjah Mada", jenjang: "D3", prodi: "Akuntansi Sektor Publik", quota2026: 72, applicants2025: 1040, estCutoff: 578 }
-    ];
-
-    window.PTN_SNBT_DATASET = Array.isArray(window.PTN_SNBT_DATASET) && window.PTN_SNBT_DATASET.length > 0
-      ? window.PTN_SNBT_DATASET
-      : FALLBACK_PTN_DATASET.slice();
+    window.PTN_SNBT_DATASET = [];
+    let ptnDatasetState = {
+      status: "loading",
+      errorMsg: ""
+    };
 
     function estimateCutoffForItem(item) {
       if (Number.isFinite(Number(item.estCutoff)) && Number(item.estCutoff) >= 400) {
         return Math.round(Number(item.estCutoff));
       }
-      const ratioPct = (item.quota2026 / Math.max(1, item.applicants2025)) * 100;
       const base = (NATIONAL_UTBK_STATS[item.jenjang] || NATIONAL_UTBK_STATS.S1).avg;
-      if (ratioPct < 2.2) return Math.round(base + 145);
-      if (ratioPct < 4.5) return Math.round(base + 112);
-      if (ratioPct < 8.0) return Math.round(base + 82);
+      if (!item.applicants2025 || item.applicants2025 <= 0 || item.keketatanPct === null) {
+        return Math.round(base + 45);
+      }
+      const ratioPct = item.keketatanPct;
+      if (ratioPct < 2.5) return Math.round(base + 145);
+      if (ratioPct <= 6.0) return Math.round(base + 110);
+      if (ratioPct <= 12.0) return Math.round(base + 80);
       return Math.round(base + 55);
     }
 
@@ -3558,9 +3544,10 @@
       try {
         const raw = localStorage.getItem(COMPARE_LIST_KEY);
         const arr = JSON.parse(raw || "[]");
-        if (Array.isArray(arr) && arr.length > 0) return arr;
-      } catch (_) {}
-      return ["ui-s1-akt", "ugm-s1-mnj", "unpad-s1-psi"];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
     }
 
     function saveCompareIds(ids) {
@@ -3581,63 +3568,155 @@
       if (!raw || typeof raw !== "object") return null;
       const univ = String(raw.univ || "").trim();
       const prodi = String(raw.prodi || "").trim();
+      if (!univ || !prodi) return null;
+
       const jenjangRaw = String(raw.jenjang || "S1").trim().toUpperCase();
       const jenjang = jenjangRaw.startsWith("D4") ? "D4" : jenjangRaw.startsWith("D3") ? "D3" : "S1";
-      const quota2026 = Number(raw.quota2026);
-      const applicants2025 = Number(raw.applicants2025);
-      if (!univ || !prodi || !Number.isFinite(quota2026) || quota2026 <= 0 || !Number.isFinite(applicants2025) || applicants2025 <= 0) {
-        return null;
+
+      const quota2026 = Math.max(0, Number(raw.quota2026) || 0);
+      const applicants2025 = (raw.applicants2025 !== null && raw.applicants2025 !== undefined && Number(raw.applicants2025) > 0)
+        ? Number(raw.applicants2025)
+        : null;
+
+      let keketatanPct = null;
+      if (raw.keketatanPct !== null && raw.keketatanPct !== undefined && !Number.isNaN(Number(raw.keketatanPct))) {
+        keketatanPct = Number(raw.keketatanPct);
+      } else if (quota2026 > 0 && applicants2025 && applicants2025 > 0) {
+        keketatanPct = Number(((quota2026 / applicants2025) * 100).toFixed(2));
       }
+
+      const keketatanText = raw.keketatanText && raw.keketatanText !== "-"
+        ? String(raw.keketatanText)
+        : (keketatanPct !== null ? `${keketatanPct.toFixed(2).replace(".", ",")}%` : "Baru");
+
+      const rasio = raw.rasio && raw.rasio !== "-"
+        ? String(raw.rasio)
+        : (quota2026 > 0 && applicants2025 ? `${(applicants2025 / quota2026).toFixed(1)} : 1` : "Prodi Baru");
+
       const id = String(raw.id || `${univ}-${jenjang}-${prodi}-${idx}`).trim();
-      const estCutoff = raw.estCutoff ? Number(raw.estCutoff) : undefined;
-      return { id, univ, jenjang, prodi, quota2026, applicants2025, estCutoff };
+      return {
+        id,
+        univ,
+        jenjang,
+        jenjangAsli: String(raw.jenjangAsli || jenjang).trim(),
+        prodi,
+        quota2026,
+        applicants2025,
+        keketatanPct,
+        keketatanText,
+        rasio,
+        kategori: String(raw.kategori || "").trim()
+      };
     }
 
     window.setPtnDataset = function (rows) {
       const normalized = Array.isArray(rows)
         ? rows.map((r, i) => sanitizePtnRow(r, i)).filter(Boolean)
         : [];
-      if (!normalized.length) return;
+
+      if (!normalized.length) {
+        ptnDatasetState.status = "error";
+        ptnDatasetState.errorMsg = "Dataset PTN kosong atau format kolom tidak sesuai.";
+        initPtnCalculator();
+        return;
+      }
+
+      ptnDatasetState.status = "ready";
+      ptnDatasetState.errorMsg = "";
       window.PTN_SNBT_DATASET = normalized;
+
       if (!normalized.some((x) => x.id === ptnFilterState.selectedId)) {
         ptnFilterState.selectedId = normalized[0].id;
       }
+
       const validCompare = ptnFilterState.compareIds.filter((id) => normalized.some((x) => x.id === id));
       ptnFilterState.compareIds = validCompare.length >= 2
         ? validCompare
         : normalized.slice(0, Math.min(3, normalized.length)).map((x) => x.id);
       saveCompareIds(ptnFilterState.compareIds);
+
       initPtnCalculator();
     };
 
-    async function loadExternalPtnDataset() {
-      if (PTN_EXTERNAL_DATA_URL) {
-        try {
-          const resp = await fetch(PTN_EXTERNAL_DATA_URL, { cache: "no-store" });
-          if (resp.ok) {
-            const data = await resp.json();
-            const list = Array.isArray(data) ? data : (Array.isArray(data?.dataset) ? data.dataset : []);
-            if (list.length > 0) {
-              window.setPtnDataset(list);
-              return;
-            }
-          }
-        } catch (_) {}
-      }
+    function fetchJsonpFromAppsScript(baseUrl) {
+      return new Promise((resolve, reject) => {
+        const cbName = `wangsitUtbkCb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        const script = document.createElement("script");
+        const timeout = setTimeout(() => {
+          cleanup();
+          reject(new Error("Timeout memuat dataset PTN dari Apps Script."));
+        }, 15000);
 
+        function cleanup() {
+          clearTimeout(timeout);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (payload) => {
+          cleanup();
+          resolve(payload);
+        };
+
+        const sep = baseUrl.includes("?") ? "&" : "?";
+        script.src = `${baseUrl}${sep}callback=${cbName}`;
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("Gagal memuat JSONP dari Apps Script."));
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    async function loadExternalPtnDataset() {
+      ptnDatasetState.status = "loading";
+      initPtnCalculator();
+
+      const targetUrl = (typeof PTN_DATASET_APPS_SCRIPT_URL !== "undefined" && PTN_DATASET_APPS_SCRIPT_URL.startsWith("http"))
+        ? PTN_DATASET_APPS_SCRIPT_URL
+        : APPS_SCRIPT_WEB_APP_URL;
+
+      // 1. Coba GET langsung ke doGet(e) Apps Script
       try {
-        const res = await postToAppsScript({ action: "get_ptn_dataset" });
-        const list = Array.isArray(res) ? res : (Array.isArray(res?.dataset) ? res.dataset : (Array.isArray(res?.data) ? res.data : []));
-        if (list.length > 0) {
-          window.setPtnDataset(list);
+        const resp = await fetch(targetUrl, { method: "GET", redirect: "follow" });
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json && json.ok === false) {
+            throw new Error(json.error || "Apps Script mengembalikan error.");
+          }
+          const rows = Array.isArray(json?.data) ? json.data : (Array.isArray(json?.dataset) ? json.dataset : (Array.isArray(json) ? json : []));
+          if (rows.length > 0) {
+            window.setPtnDataset(rows);
+            return;
+          }
         }
       } catch (_) {}
+
+      // 2. Fallback JSONP (?callback=...) yang didukung doGet(e)
+      try {
+        const jsonpRes = await fetchJsonpFromAppsScript(targetUrl);
+        if (jsonpRes && jsonpRes.ok === false) {
+          throw new Error(jsonpRes.error || "Apps Script mengembalikan error.");
+        }
+        const rows = Array.isArray(jsonpRes?.data) ? jsonpRes.data : (Array.isArray(jsonpRes?.dataset) ? jsonpRes.dataset : (Array.isArray(jsonpRes) ? jsonpRes : []));
+        if (rows.length > 0) {
+          window.setPtnDataset(rows);
+          return;
+        }
+      } catch (err) {
+        ptnDatasetState.status = "error";
+        ptnDatasetState.errorMsg = err && err.message ? err.message : "Gagal memuat data dari Google Apps Script.";
+        initPtnCalculator();
+        return;
+      }
+
+      ptnDatasetState.status = "error";
+      ptnDatasetState.errorMsg = "Data kosong dari Apps Script. Pastikan sheet/CSV 'DATASET WEBSITE KALKULATOR UTBK' tersedia dan akses Web App diatur ke 'Anyone'.";
+      initPtnCalculator();
     }
 
     function getPtnDataset() {
-      return Array.isArray(window.PTN_SNBT_DATASET) && window.PTN_SNBT_DATASET.length > 0
-        ? window.PTN_SNBT_DATASET
-        : FALLBACK_PTN_DATASET;
+      return Array.isArray(window.PTN_SNBT_DATASET) ? window.PTN_SNBT_DATASET : [];
     }
 
     function getFilteredPtnList() {
@@ -3709,10 +3788,23 @@
 
     function initPtnCalculator() {
       const univSelect = document.getElementById("ptn-univ-select");
+      const prodiSelect = document.getElementById("ptn-prodi-select");
+      const countLbl = document.getElementById("ptn-prodi-count-label");
       if (!univSelect) return;
 
       const dataset = getPtnDataset();
-      const univs = Array.from(new Set(dataset.map((x) => x.univ)));
+      if (!dataset.length) {
+        const statusMsg = ptnDatasetState.status === "loading"
+          ? "Memuat database PTN dari Google Apps Script..."
+          : (ptnDatasetState.errorMsg || "Dataset PTN belum tersedia");
+        univSelect.innerHTML = `<option value="ALL">${statusMsg}</option>`;
+        if (prodiSelect) prodiSelect.innerHTML = `<option value="">${statusMsg}</option>`;
+        if (countLbl) countLbl.textContent = "2. Pilih Program Studi Target (0 prodi)";
+        renderPtnAnalysis();
+        return;
+      }
+
+      const univs = Array.from(new Set(dataset.map((x) => x.univ))).sort((a, b) => a.localeCompare(b, "id"));
       univSelect.innerHTML = `<option value="ALL">Semua PTN (${univs.length} Kampus)</option>` +
         univs.map((u) => `<option value="${u}">${u}</option>`).join("");
 
@@ -3743,7 +3835,7 @@
 
       const filtered = getFilteredPtnList();
       if (countLbl) {
-        countLbl.textContent = `2. Pilih Program Studi Target (${filtered.length} prodi tersedia)`;
+        countLbl.textContent = `2. Pilih Program Studi Target (${filtered.length.toLocaleString("id-ID")} prodi tersedia)`;
       }
 
       if (!filtered.length) {
@@ -3753,8 +3845,8 @@
       }
 
       prodiSelect.innerHTML = filtered.map((item) => {
-        const pct = ((item.quota2026 / item.applicants2025) * 100).toFixed(2).replace(".", ",");
-        return `<option value="${item.id}">[${item.jenjang}] ${item.prodi} — ${item.univ} (Keketatan ${pct}%)</option>`;
+        const infoTag = item.keketatanPct !== null ? `Keketatan ${item.keketatanText}` : "Prodi Baru";
+        return `<option value="${item.id}">[${item.jenjang}] ${item.prodi} — ${item.univ} (${infoTag})</option>`;
       }).join("");
 
       if (filtered.some((x) => x.id === ptnFilterState.selectedId)) {
@@ -3839,14 +3931,11 @@
 
     window.autoFillCompareRecommendations = function () {
       const dataset = getPtnDataset();
+      if (!dataset.length) return;
       const currentItem = dataset.find((x) => x.id === ptnFilterState.selectedId) || dataset[0];
       const userScore = ptnFilterState.userScore;
 
-      const scored = dataset.map((item) => {
-        const ev = evaluateProdiChance(item, userScore);
-        return { item, ev };
-      });
-
+      const scored = dataset.map((item) => ({ item, ev: evaluateProdiChance(item, userScore) }));
       const ambisius = scored.find((s) => s.ev.gap < -15) || scored[0];
       const realistis = scored.find((s) => s.ev.gap >= 10) || scored[scored.length - 1];
       const picks = [currentItem, ambisius?.item, realistis?.item].filter(Boolean);
@@ -3893,8 +3982,7 @@
       }
 
       tbody.innerHTML = items.map((item, idx) => {
-        const ratioPct = ((item.quota2026 / item.applicants2025) * 100).toFixed(2).replace(".", ",");
-        const oneInN = Math.round(item.applicants2025 / item.quota2026);
+        const applicantsStr = item.applicants2025 ? `${item.applicants2025.toLocaleString("id-ID")} peminat` : "Prodi Baru 2026";
         const ev = evaluateProdiChance(item, ptnFilterState.userScore);
         const gapStr = ev.gap >= 0 ? `+${ev.gap} poin` : `${ev.gap} poin`;
         const gapCls = ev.gap >= 0 ? "ptn-gap-pos" : "ptn-gap-neg";
@@ -3908,11 +3996,11 @@
             </td>
             <td>
               <div><strong>${item.quota2026}</strong> kursi</div>
-              <div style="font-size:0.7rem; color:var(--ink-muted);">${item.applicants2025.toLocaleString("id-ID")} peminat</div>
+              <div style="font-size:0.7rem; color:var(--ink-muted);">${applicantsStr}</div>
             </td>
             <td>
-              <strong>${ratioPct}%</strong>
-              <div style="font-size:0.7rem; color:var(--ink-muted);">1 : ${oneInN}</div>
+              <strong>${item.keketatanText}</strong>
+              <div style="font-size:0.7rem; color:var(--ink-muted);">${item.rasio}</div>
             </td>
             <td><strong>±${ev.cutoff}</strong></td>
             <td><span class="${gapCls}">${gapStr}</span></td>
@@ -3939,14 +4027,21 @@
       if (fillEl) fillEl.style.width = `${pctBar}%`;
 
       if (!item) {
+        document.getElementById("ptn-res-univ").textContent = "DATABASE SNBT 2026";
+        document.getElementById("ptn-res-prodi").textContent = ptnDatasetState.status === "loading" ? "Memuat Data PTN..." : "Data Belum Tersedia";
+        document.getElementById("ptn-res-quota").textContent = "-";
+        document.getElementById("ptn-res-applicants").textContent = "-";
+        document.getElementById("ptn-res-ratio").textContent = "-";
+        if (ptnDatasetState.errorMsg) {
+          document.getElementById("ptn-res-note").textContent = ptnDatasetState.errorMsg;
+        }
         renderCompareTable();
         return;
       }
 
       ptnFilterState.selectedId = item.id;
 
-      const ratioPct = (item.quota2026 / item.applicants2025) * 100;
-      const oneInN = Math.round(item.applicants2025 / item.quota2026);
+      const hasApplicants = Boolean(item.applicants2025 && item.applicants2025 > 0 && item.keketatanPct !== null);
       const natStat = NATIONAL_UTBK_STATS[item.jenjang] || NATIONAL_UTBK_STATS.S1;
       const diffFromNat = ptnFilterState.userScore - natStat.avg;
       const ev = evaluateProdiChance(item, ptnFilterState.userScore);
@@ -3954,21 +4049,28 @@
       document.getElementById("ptn-res-univ").textContent = `${item.univ.toUpperCase()} · JENJANG ${item.jenjang}`;
       document.getElementById("ptn-res-prodi").textContent = item.prodi;
       document.getElementById("ptn-res-quota").textContent = `${item.quota2026.toLocaleString("id-ID")} Kursi`;
-      document.getElementById("ptn-res-applicants").textContent = item.applicants2025.toLocaleString("id-ID");
-      document.getElementById("ptn-res-ratio").textContent = `${ratioPct.toFixed(2).replace(".", ",")}% (1:${oneInN})`;
+      document.getElementById("ptn-res-applicants").textContent = hasApplicants
+        ? item.applicants2025.toLocaleString("id-ID")
+        : "Prodi Baru";
+      document.getElementById("ptn-res-ratio").textContent = hasApplicants
+        ? `${item.keketatanText} (${item.rasio})`
+        : "Belum Ada Data 2025";
 
       const tierEl = document.getElementById("ptn-res-tier");
-      let tierLabel = "";
+      let tierLabel = item.kategori || "";
       let tierClass = "moderate";
 
-      if (ratioPct < 2.5) {
-        tierLabel = `Sangat Ketat · 1 kursi diperebutkan ±${oneInN} pendaftar`;
+      if (!hasApplicants) {
+        tierLabel = tierLabel || "Prodi Baru / Belum Ada Data 2025";
+        tierClass = "moderate";
+      } else if (item.keketatanPct < 2.5) {
+        tierLabel = tierLabel || `Sangat Ketat (< 2,5%) · Rasio ${item.rasio}`;
         tierClass = "ultra";
-      } else if (ratioPct < 6.0) {
-        tierLabel = `Kompetitif Tinggi · 1 kursi diperebutkan ±${oneInN} pendaftar`;
+      } else if (item.keketatanPct <= 6.0) {
+        tierLabel = tierLabel || `Kompetitif Tinggi (2,5% - 6%) · Rasio ${item.rasio}`;
         tierClass = "tight";
       } else {
-        tierLabel = `Kompetitif Terukur · 1 kursi diperebutkan ±${oneInN} pendaftar`;
+        tierLabel = tierLabel || `Kompetitif Terukur (>= 6%) · Rasio ${item.rasio}`;
         tierClass = "moderate";
       }
 
@@ -3986,22 +4088,26 @@
         : `${ev.label} (${ev.gap} poin dari estimasi ±${ev.cutoff})`;
       document.getElementById("ptn-meter-right").textContent = rightLabel;
 
-      document.getElementById("ptn-res-note").textContent =
-        `SNBT memakai pemeringkatan skor UTBK untuk mengisi ${item.quota2026} kursi. Estimasi ambang kompetitif prodi ini berada di kisaran ±${ev.cutoff} poin; gunakan tabel perbandingan di bawah untuk menimbang kombinasi pilihan aman dan target utama.`;
+      document.getElementById("ptn-res-note").textContent = hasApplicants
+        ? `SNBT memakai pemeringkatan skor UTBK untuk mengisi ${item.quota2026} kursi (rasio peminat:kursi ${item.rasio}). Estimasi ambang kompetitif prodi ini berada di kisaran ±${ev.cutoff} poin.`
+        : `Program studi baru dengan kuota ${item.quota2026} kursi pada SNBT 2026. Gunakan tabel perbandingan di bawah untuk mengombinasikannya dengan prodi ber-track record.`;
 
       const altGrid = document.getElementById("ptn-alt-grid");
       if (altGrid) {
         const others = dataset
-          .filter((x) => x.id !== item.id)
+          .filter((x) => x.id !== item.id && x.univ === item.univ)
           .slice(0, 3);
+        const fallbackOthers = others.length >= 3
+          ? others
+          : [...others, ...dataset.filter((x) => x.id !== item.id && x.univ !== item.univ)].slice(0, 3);
 
-        altGrid.innerHTML = others.map((alt) => {
-          const r = ((alt.quota2026 / alt.applicants2025) * 100).toFixed(2).replace(".", ",");
-          const n = Math.round(alt.applicants2025 / alt.quota2026);
+        altGrid.innerHTML = fallbackOthers.map((alt) => {
+          const appTxt = alt.applicants2025 ? alt.applicants2025.toLocaleString("id-ID") : "Baru";
+          const tightTxt = alt.keketatanPct !== null ? `${alt.keketatanText} (${alt.rasio})` : "Prodi Baru";
           return `
             <div class="ptn-alt-card" onclick="selectPtnProdiById('${alt.id}')">
               <div class="ptn-alt-title">[${alt.jenjang}] ${alt.prodi} — ${alt.univ}</div>
-              <div class="ptn-alt-sub">Kursi 2026: <strong>${alt.quota2026}</strong> · Peminat 2025: <strong>${alt.applicants2025.toLocaleString("id-ID")}</strong> · Keketatan <strong>${r}% (1:${n})</strong></div>
+              <div class="ptn-alt-sub">Kursi 2026: <strong>${alt.quota2026}</strong> · Peminat 2025: <strong>${appTxt}</strong> · Keketatan <strong>${tightTxt}</strong></div>
             </div>
           `;
         }).join("");
@@ -4048,12 +4154,11 @@
           ]
         : [];
 
-      const ratioPct = ((item.quota2026 / item.applicants2025) * 100).toFixed(2).replace(".", ",");
-      const oneInN = Math.round(item.applicants2025 / item.quota2026);
+      const appTxt = item.applicants2025 ? `${item.applicants2025.toLocaleString("id-ID")} (${item.keketatanText} / ${item.rasio})` : "Prodi Baru 2026";
       const msg = [
         "Halo Admin BIMBEL WANGSIT by Om Jero, saya ingin konsultasi target PTN & perbandingan jurusan SNBT:",
         `• Fokus Prodi: [${item.jenjang}] ${item.prodi} — ${item.univ}`,
-        `• Kursi 2026: ${item.quota2026} | Peminat 2025: ${item.applicants2025.toLocaleString("id-ID")} (${ratioPct}% / 1:${oneInN})`,
+        `• Kursi 2026: ${item.quota2026} | Peminat 2025: ${appTxt}`,
         `• Skor Simulasi/Tryout Saya: ${ptnFilterState.userScore}`,
         ...compareLines,
         "Mohon arahan strategi pemilihan jurusan & program belajarnya."
@@ -5535,34 +5640,40 @@
       document.getElementById("sheet-desc").textContent = variant.desc;
 
       const instNote = document.getElementById("sheet-installment-note");
-      if (instNote) {
-        if (pkg.hasInstallment) {
-          instNote.style.display = "block";
-          instNote.innerHTML = `<strong>Opsi DP 50% Tersedia:</strong> Kunci slot dengan DP <strong>${formatRupiah(variant.price * 0.5)}</strong> sebelum tanggal 17 Desember.`;
-        } else {
-          instNote.style.display = "none";
-        }
+      if (pkg.hasInstallment) {
+        const dpAmt = variant.price * 0.5;
+        instNote.style.display = "block";
+        instNote.innerHTML = `<strong>Skema DP 50%:</strong> Bayar <strong>${formatRupiah(dpAmt)}</strong> sebelum tanggal 17 Desember, lalu lunasi sisa <strong>${formatRupiah(dpAmt)}</strong> sebelum kegiatan dimulai.`;
+      } else {
+        instNote.style.display = "none";
       }
 
-      const listEl = document.getElementById("sheet-bullets");
-      listEl.innerHTML = variant.bullets.map((b) => `<li>${b}</li>`).join("");
+      const ul = document.getElementById("sheet-bullets");
+      ul.innerHTML = "";
+      variant.bullets.forEach((b) => {
+        const li = document.createElement("li");
+        li.textContent = b;
+        ul.appendChild(li);
+      });
 
-      document.getElementById("sheet-reg-btn").onclick = () => {
-        const trigger = lastModalTriggerEl;
+      const regBtn = document.getElementById("sheet-reg-btn");
+      regBtn.onclick = () => {
+        const chosenPkg = activeSheetPkgKey;
+        const chosenVar = activeSheetVariantKey;
         closePackageSheet();
-        openRegistrationPage(activeSheetPkgKey, activeSheetVariantKey, trigger);
+        openRegistrationPage(chosenPkg, chosenVar, regBtn);
       };
     }
 
-    window.selectSheetVariant = function (variantId) {
-      activeSheetVariantKey = variantId;
+    window.selectSheetVariant = function (variantKey) {
+      activeSheetVariantKey = variantKey;
       renderPackageSheetContent();
     };
 
     window.openPackageSheet = function (pkgKey, variantKey, triggerEl) {
       if (triggerEl) lastModalTriggerEl = triggerEl;
-      const pkg = PROGRAM_CATALOG[pkgKey] || PROGRAM_CATALOG.holiday;
-      activeSheetPkgKey = pkgKey in PROGRAM_CATALOG ? pkgKey : "holiday";
+      activeSheetPkgKey = PROGRAM_CATALOG[pkgKey] ? pkgKey : "holiday";
+      const pkg = PROGRAM_CATALOG[activeSheetPkgKey];
       activeSheetVariantKey = (variantKey && pkg.variants[variantKey]) ? variantKey : pkg.defaultVariant;
       renderPackageSheetContent();
       document.getElementById("pkg-sheet")?.classList.add("open");
@@ -5576,15 +5687,35 @@
       }
     };
 
-    window.selectRegVariant = function (variantId) {
-      activeRegVariantKey = variantId;
-      renderRegVariantState();
-    };
+    function getSelectedPaymentScheme() {
+      const checked = document.querySelector('input[name="reg-payment-scheme"]:checked');
+      return checked ? checked.value : "lunas";
+    }
 
-    function renderRegVariantState() {
+    function updatePaymentSummaryNote() {
+      const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
+      const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
+      const scheme = getSelectedPaymentScheme();
+      const summaryEl = document.getElementById("reg-payment-summary");
+      const badgeEl = document.getElementById("reg-selected-pkg-badge");
+
+      if (badgeEl) badgeEl.textContent = `${pkg.title} · ${variant.shortTitle}`;
+      if (!summaryEl) return;
+
+      if (pkg.hasInstallment && scheme === "angsuran50") {
+        const dpAmt = variant.price * 0.5;
+        summaryEl.textContent = `Angsuran DP 50%: ${formatRupiah(dpAmt)} sebelum tanggal 17 Desember (sisa ${formatRupiah(dpAmt)} sebelum kegiatan dimulai).`;
+      } else {
+        summaryEl.textContent = `Pembayaran penuh paket ${variant.shortTitle}: ${formatRupiah(variant.price)}.`;
+      }
+    }
+
+    function renderRegPackageFields() {
       const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
       if (!pkg.variants[activeRegVariantKey]) activeRegVariantKey = pkg.defaultVariant;
-      const variant = pkg.variants[activeRegVariantKey];
+
+      const pkgSelect = document.getElementById("reg-pkg-select");
+      if (pkgSelect) pkgSelect.value = activeRegPkgKey;
 
       document.getElementById("reg-variant-label").innerHTML = `${pkg.variantLabel} <span class="reg-req">*</span>`;
       renderVariantPills("reg-variant-options", activeRegPkgKey, activeRegVariantKey, "selectRegVariant");
@@ -5597,127 +5728,61 @@
       }
 
       const roommateField = document.getElementById("reg-roommate-field");
+      const showRoommate = activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing";
       if (roommateField) {
-        const showRoommate = (activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing");
         roommateField.classList.toggle("hidden-field", !showRoommate);
+        if (!showRoommate) document.getElementById("reg-roommate").value = "";
       }
 
-      document.getElementById("reg-selected-pkg-badge").textContent = `${pkg.title} · ${variant.shortTitle}`;
       updatePaymentSummaryNote();
     }
 
+    window.selectRegVariant = function (variantKey) {
+      activeRegVariantKey = variantKey;
+      renderRegPackageFields();
+    };
+
     window.handleRegPackageChange = function () {
       const sel = document.getElementById("reg-pkg-select");
-      if (!sel || !PROGRAM_CATALOG[sel.value]) return;
-      activeRegPkgKey = sel.value;
-      activeRegVariantKey = PROGRAM_CATALOG[activeRegPkgKey].defaultVariant;
-      renderRegVariantState();
+      const val = sel ? sel.value : "holiday";
+      if (!PROGRAM_CATALOG[val]) return;
+      activeRegPkgKey = val;
+      activeRegVariantKey = PROGRAM_CATALOG[val].defaultVariant;
+      renderRegPackageFields();
     };
 
-    function computeRegistrationBilling() {
-      const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
-      const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
-      const basePrice = variant.price;
-      const selectedScheme = pkg.hasInstallment
-        ? (document.querySelector('input[name="reg-payment-scheme"]:checked')?.value || "lunas")
-        : "lunas";
-
-      if (pkg.hasInstallment && selectedScheme === "angsuran50") {
-        const dpAmount = basePrice * 0.5;
-        return {
-          basePrice,
-          dueAmount: dpAmount,
-          schemeKey: "angsuran50",
-          paymentLabel: `Angsuran 50% (DP ${formatRupiah(dpAmount)} sebelum tgl 17; sisa ${formatRupiah(dpAmount)} sebelum pelaksanaan)`,
-          summaryText: `DP 50%: ${formatRupiah(dpAmount)} (sebelum tanggal 17) · Sisa pelunasan: ${formatRupiah(dpAmount)} sebelum hari pelaksanaan.`
-        };
-      }
-
-      return {
-        basePrice,
-        dueAmount: basePrice,
-        schemeKey: "lunas",
-        paymentLabel: "Lunas 100%",
-        summaryText: `Pembayaran lunas: ${formatRupiah(basePrice)} untuk ${pkg.title} (${variant.shortTitle}).`
-      };
-    }
-
-    window.updatePaymentSummaryNote = function () {
-      const el = document.getElementById("reg-payment-summary");
-      if (!el) return;
-      el.textContent = computeRegistrationBilling().summaryText;
-    };
-
-    window.updatePhotoFileMeta = function () {
-      const input = document.getElementById("reg-photo");
-      const meta = document.getElementById("reg-photo-meta");
-      if (!input || !meta) return;
-      const file = input.files?.[0];
-      if (!file) {
-        meta.textContent = "Belum ada file yang dipilih.";
-        meta.classList.remove("warn");
-        return;
-      }
-      const kb = Math.round(file.size / 1024);
-      if (file.size > MAX_FILE_BYTES) {
-        meta.textContent = `File "${file.name}" (${kb} KB) melebihi batas maksimal 5 MB.`;
-        meta.classList.add("warn");
-      } else {
-        meta.textContent = `File siap: ${file.name} (${kb} KB)`;
-        meta.classList.remove("warn");
-      }
-    };
-
-    function showRegStatus(type, msg) {
-      const box = document.getElementById("reg-status-box");
-      if (!box) return;
-      box.className = `reg-status show ${type}`;
-      box.textContent = msg;
-    }
-
-    function clearRegStatus() {
-      const box = document.getElementById("reg-status-box");
-      if (!box) return;
-      box.className = "reg-status";
-      box.textContent = "";
-    }
-
-    function hideAfterRegActions() {
-      const actions = document.getElementById("reg-after-actions");
-      if (actions) actions.classList.remove("show");
-    }
-
-    window.resetRegistrationFormOnly = function () {
-      const form = document.getElementById("wangsit-reg-form");
-      if (form) form.reset();
-      activeSubmissionId = generateSubmissionId();
+    function resetRegStatusAndActions() {
+      const statusBox = document.getElementById("reg-status-box");
+      const afterActions = document.getElementById("reg-after-actions");
+      if (statusBox) { statusBox.className = "reg-status"; statusBox.textContent = ""; }
+      if (afterActions) afterActions.classList.remove("show");
       lastConfirmedSummary = null;
-      clearRegStatus();
-      hideAfterRegActions();
-      updatePhotoFileMeta();
-      renderRegVariantState();
-    };
+    }
 
-    window.openRegistrationPage = function (pkgKey, variantKey, triggerEl, payScheme) {
+    window.openRegistrationPage = function (pkgKey, variantKey, triggerEl, initialPayScheme) {
       if (triggerEl) lastModalTriggerEl = triggerEl;
-      const targetPkg = (pkgKey && PROGRAM_CATALOG[pkgKey]) ? pkgKey : "holiday";
-      const pkgObj = PROGRAM_CATALOG[targetPkg];
-      activeRegPkgKey = targetPkg;
-      activeRegVariantKey = (variantKey && pkgObj.variants[variantKey]) ? variantKey : pkgObj.defaultVariant;
+      activeRegPkgKey = PROGRAM_CATALOG[pkgKey] ? pkgKey : "holiday";
+      const pkg = PROGRAM_CATALOG[activeRegPkgKey];
+      activeRegVariantKey = (variantKey && pkg.variants[variantKey]) ? variantKey : pkg.defaultVariant;
 
-      const sel = document.getElementById("reg-pkg-select");
-      if (sel) sel.value = activeRegPkgKey;
+      if (!lastConfirmedSummary) activeSubmissionId = generateSubmissionId();
+      resetRegStatusAndActions();
+      renderRegPackageFields();
+      applyLoggedInProfileAutofill();
 
-      if (payScheme && pkgObj.hasInstallment) {
-        const radio = document.querySelector(`input[name="reg-payment-scheme"][value="${payScheme}"]`);
-        if (radio) radio.checked = true;
+      if (initialPayScheme && pkg.hasInstallment) {
+        const targetRadio = document.querySelector(`input[name="reg-payment-scheme"][value="${initialPayScheme}"]`);
+        if (targetRadio) targetRadio.checked = true;
+        updatePaymentSummaryNote();
       }
 
-      clearRegStatus();
-      hideAfterRegActions();
-      renderRegVariantState();
-      applyLoggedInProfileAutofill();
-      document.getElementById("reg-page-modal")?.classList.add("open");
+      const modal = document.getElementById("reg-page-modal");
+      if (modal) {
+        modal.classList.add("open");
+        modal.scrollTop = 0;
+        const panel = modal.querySelector(".sheet-panel");
+        if (panel) panel.scrollTop = 0;
+      }
     };
 
     window.closeRegistrationPage = function () {
@@ -5728,16 +5793,67 @@
       }
     };
 
+    window.resetRegistrationFormOnly = function () {
+      const form = document.getElementById("wangsit-reg-form");
+      if (form) form.reset();
+      activeSubmissionId = generateSubmissionId();
+      resetRegStatusAndActions();
+      updatePhotoFileMeta();
+      renderRegPackageFields();
+      applyLoggedInProfileAutofill();
+    };
+
+    window.handleBackdropClick = function (event, modalId) {
+      if (event.target && event.target.id === modalId) {
+        if (modalId === "pkg-sheet") closePackageSheet();
+        else if (modalId === "reg-page-modal") closeRegistrationPage();
+        else if (modalId === "account-modal") closeAccountModal();
+        else if (modalId === "parent-summary-modal") closeParentSummaryModal();
+      }
+    };
+
+    function showRegStatus(type, msg) {
+      const box = document.getElementById("reg-status-box");
+      if (!box) return;
+      box.className = `reg-status show ${type}`;
+      box.textContent = msg;
+    }
+
+    window.updatePhotoFileMeta = function () {
+      const input = document.getElementById("reg-photo");
+      const meta = document.getElementById("reg-photo-meta");
+      if (!input || !meta) return;
+      const file = input.files && input.files[0];
+      if (!file) {
+        meta.className = "reg-file-meta";
+        meta.textContent = "Belum ada file yang dipilih.";
+        return;
+      }
+      const sizeKb = (file.size / 1024).toFixed(1);
+      if (file.size > MAX_FILE_BYTES) {
+        meta.className = "reg-file-meta warn";
+        meta.textContent = `File "${file.name}" (${sizeKb} KB) melebihi batas 5 MB.`;
+      } else {
+        meta.className = "reg-file-meta";
+        meta.textContent = `Terpilih: ${file.name} (${sizeKb} KB)`;
+      }
+    };
+
     window.handleRegistrationSubmit = async function (e) {
       e.preventDefault();
       if (isSubmittingReg) return;
 
-      if (Date.now() - lastRegSubmitAt < 4000) {
-        return showRegStatus("err", "Permintaan sedang diproses. Mohon tunggu beberapa detik sebelum mengirim ulang.");
+      const honeypot = document.getElementById("reg-website-hp")?.value.trim();
+      if (honeypot) return;
+
+      const now = Date.now();
+      if (now - lastRegSubmitAt < 4000) {
+        return showRegStatus("err", "Permintaan terlalu cepat. Tunggu beberapa detik sebelum mengirim ulang.");
       }
 
-      const hpVal = document.getElementById("reg-website-hp")?.value.trim() || "";
-      if (hpVal) return showRegStatus("err", "Pengiriman tidak valid.");
+      const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
+      const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
+      const scheme = pkg.hasInstallment ? getSelectedPaymentScheme() : "lunas";
 
       const email = document.getElementById("reg-email").value.trim();
       const fullname = document.getElementById("reg-fullname").value.trim();
@@ -5746,168 +5862,169 @@
       const waPesertaRaw = document.getElementById("reg-wa-peserta").value.trim();
       const parentName = document.getElementById("reg-parent-name").value.trim();
       const waOrtuRaw = document.getElementById("reg-wa-ortu").value.trim();
-      const gender = document.querySelector('input[name="reg-gender"]:checked')?.value || "";
-      const roommateField = document.getElementById("reg-roommate-field");
-      const roommate = (roommateField && !roommateField.classList.contains("hidden-field")) ? document.getElementById("reg-roommate").value.trim() : "";
+      const genderEl = document.querySelector('input[name="reg-gender"]:checked');
+      const roommate = activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing" ? document.getElementById("reg-roommate").value.trim() : "";
       const major = document.getElementById("reg-major").value.trim();
-      const photoFile = document.getElementById("reg-photo").files?.[0] || null;
+      const photoFile = document.getElementById("reg-photo").files && document.getElementById("reg-photo").files[0];
       const agreed = document.getElementById("reg-agree").checked;
 
-      if (!email || !isValidEmail(email)) return showRegStatus("err", "Masukkan alamat email aktif yang valid.");
+      if (!email || !isValidEmail(email)) return showRegStatus("err", "Masukkan alamat email yang valid.");
       if (!fullname) return showRegStatus("err", "Nama lengkap wajib diisi.");
       if (!nickname) return showRegStatus("err", "Nama panggilan wajib diisi.");
       if (!school) return showRegStatus("err", "Asal sekolah wajib diisi.");
-      if (!isValidPhoneDigits(normalizePhoneDigits(waPesertaRaw))) return showRegStatus("err", "Nomor WhatsApp peserta tidak valid.");
-      if (!parentName) return showRegStatus("err", "Nama panggilan orang tua wajib diisi.");
-      if (!isValidPhoneDigits(normalizePhoneDigits(waOrtuRaw))) return showRegStatus("err", "Nomor WhatsApp orang tua tidak valid.");
-      if (!gender) return showRegStatus("err", "Pilih jenis kelamin peserta.");
-      if (!major) return showRegStatus("err", "Pilihan kampus & jurusan impian wajib diisi.");
-      if (!photoFile) return showRegStatus("err", "Unggah file foto diri terlebih dahulu.");
-      if (photoFile.size > MAX_FILE_BYTES) return showRegStatus("err", "Ukuran file foto melebihi batas maksimal 5 MB.");
-      if (!agreed) return showRegStatus("err", "Centang persetujuan syarat dan ketentuan panitia terlebih dahulu.");
 
-      const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
-      const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
-      const billing = computeRegistrationBilling();
+      const waPesertaDigits = normalizePhoneDigits(waPesertaRaw);
+      const waOrtuDigits = normalizePhoneDigits(waOrtuRaw);
+      if (!isValidPhoneDigits(waPesertaDigits)) return showRegStatus("err", "Nomor WhatsApp peserta tidak valid.");
+      if (!isValidPhoneDigits(waOrtuDigits)) return showRegStatus("err", "Nomor WhatsApp orang tua tidak valid.");
+
+      if (!genderEl) return showRegStatus("err", "Pilih jenis kelamin terlebih dahulu.");
+      if (!major) return showRegStatus("err", "Pilihan kampus dan jurusan impian wajib diisi.");
+      if (!photoFile) return showRegStatus("err", "File foto diri wajib diunggah.");
+      if (photoFile.size > MAX_FILE_BYTES) return showRegStatus("err", "Ukuran file foto melebihi batas 5 MB.");
+      if (!agreed) return showRegStatus("err", "Centang persetujuan syarat dan ketentuan terlebih dahulu.");
 
       isSubmittingReg = true;
+      lastRegSubmitAt = now;
       const submitBtn = document.getElementById("reg-submit-btn");
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Menyiapkan & Mengirim..."; }
-      showRegStatus("ok", "Mengompresi foto dan mengirim data pendaftaran...");
+      showRegStatus("ok", "Menyiapkan data dan mengirim pendaftaran...");
 
       try {
         const preparedPhoto = await prepareUploadFilePayload(photoFile);
+        const totalAmount = pkg.hasInstallment && scheme === "angsuran50" ? variant.price * 0.5 : variant.price;
+        const paymentLabel = pkg.hasInstallment && scheme === "angsuran50" ? "Angsuran 50% (Sebelum Tanggal 17)" : "Lunas 100%";
+
         const payload = {
           action: "submit_registration",
           submission_id: activeSubmissionId,
-          source: "bimbel_wangsit_website",
-          paket_program: pkg.title,
-          paket_detail: variant.waLabel,
+          source: "website_registration_form",
+          timestamp_wib: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+          paket_key: pkg.title,
+          paket_dipilih: variant.waLabel,
           opsi_paket: variant.shortTitle,
-          harga_paket: billing.basePrice,
-          skema_pembayaran: billing.schemeKey,
-          label_pembayaran: billing.paymentLabel,
-          nominal_tagihan: billing.dueAmount,
+          harga_satuan: variant.price,
+          skema_promo: paymentLabel,
+          total_tagihan: formatRupiah(totalAmount),
           email,
           nama_lengkap: fullname,
           nama_panggilan: nickname,
           asal_sekolah: school,
-          no_wa_peserta: waPesertaRaw,
-          nama_orang_tua: parentName,
-          no_wa_ortu: waOrtuRaw,
-          jenis_kelamin: gender,
+          no_wa: "62" + waPesertaDigits,
+          nama_panggilan_ortu: parentName,
+          no_wa_ortu: "62" + waOrtuDigits,
+          jenis_kelamin: genderEl.value,
           teman_sekamar: roommate,
           kampus_jurusan_impian: major,
-          setuju_sk: true,
-          file_foto_diri: preparedPhoto
+          file_foto: preparedPhoto
         };
 
         const data = await postToAppsScript(payload);
         if (data && data.status === "success") {
-          lastRegSubmitAt = Date.now();
           lastConfirmedSummary = {
-            submissionId: data.submission_id || activeSubmissionId,
-            fullname, nickname, school, waPeserta: waPesertaRaw,
-            pkgTitle: pkg.title, variantTitle: variant.shortTitle,
-            paymentLabel: billing.paymentLabel,
-            totalFormatted: formatRupiah(billing.dueAmount),
+            submissionId: activeSubmissionId,
+            fullname,
+            nickname,
+            school,
+            waPeserta: payload.no_wa,
+            pkgTitle: pkg.title,
+            variantTitle: variant.shortTitle,
+            paymentLabel,
+            totalFormatted: formatRupiah(totalAmount),
             fileName: preparedPhoto.name
           };
           saveProfileSession({
-            email: email.toLowerCase(),
+            email,
             nama_lengkap: fullname,
             nama_panggilan: nickname,
             asal_sekolah: school,
-            no_wa: waPesertaRaw,
-            paket_dipilih: `${pkg.title} - ${variant.shortTitle}`,
-            skema_promo: billing.paymentLabel,
-            total_tagihan: formatRupiah(billing.dueAmount),
+            no_wa: payload.no_wa,
+            paket_dipilih: variant.waLabel,
+            skema_promo: paymentLabel,
+            total_tagihan: formatRupiah(totalAmount),
             kampus_jurusan_impian: major,
-            status_verifikasi: "Menunggu Verifikasi"
+            status_verifikasi: (data.user && data.user.status_verifikasi) || "Menunggu Verifikasi"
           });
-          showRegStatus("ok", `Pendaftaran terkirim (Kode: ${lastConfirmedSummary.submissionId}). Anda dapat langsung mengonfirmasi ke WA admin atau membagikan rincian ke orang tua.`);
+          showRegStatus("ok", `Pendaftaran terkirim. Kode referensi: ${activeSubmissionId}. Anda dapat langsung konfirmasi ke WA Admin atau meneruskan rincian ke orang tua.`);
           document.getElementById("reg-after-actions")?.classList.add("show");
         } else {
-          showRegStatus("err", (data && data.message) || "Pendaftaran gagal diproses.");
+          showRegStatus("err", (data && data.message) || "Gagal menyimpan pendaftaran ke sistem.");
         }
       } catch (err) {
-        showRegStatus("err", err && err.message ? err.message : "Terjadi gangguan jaringan saat mengirim formulir.");
+        showRegStatus("err", err && err.message ? err.message : "Terjadi gangguan jaringan saat mengirim pendaftaran.");
       } finally {
         isSubmittingReg = false;
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Kirim Pendaftaran →"; }
       }
     };
 
+    function setLeadFeedback(msg, isError) {
+      const el = document.getElementById("lead-feedback");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle("error", Boolean(isError));
+    }
+
     window.clearLeadFeedback = function () {
-      const fb = document.getElementById("lead-feedback");
-      if (!fb) return;
-      fb.textContent = "Nomor langsung terhubung ke Admin Wangsit (0899-9327-082).";
-      fb.classList.remove("error");
+      setLeadFeedback("Nomor langsung terhubung ke Admin Wangsit (0899-9327-082).", false);
     };
 
     window.handleQuickLead = function (e) {
       e.preventDefault();
-      if (Date.now() - lastLeadSubmitAt < 2500) return;
+      const now = Date.now();
+      if (now - lastLeadSubmitAt < 3000) return;
+
       const input = document.getElementById("lead-phone");
-      const fb = document.getElementById("lead-feedback");
-      const digits = normalizePhoneDigits(input?.value);
+      const digits = normalizePhoneDigits(input ? input.value : "");
       if (!isValidPhoneDigits(digits)) {
-        if (fb) {
-          fb.textContent = "Masukkan nomor WhatsApp aktif yang valid (8–14 digit).";
-          fb.classList.add("error");
-        }
-        input?.focus();
+        setLeadFeedback("Masukkan nomor WhatsApp yang valid (contoh: 081234567890).", true);
+        if (input) input.focus();
         return;
       }
-      lastLeadSubmitAt = Date.now();
-      const fullPhone = `+62${digits}`;
-      if (fb) {
-        fb.textContent = `Mengarahkan ke WhatsApp Admin (${fullPhone})...`;
-        fb.classList.remove("error");
-      }
+
+      lastLeadSubmitAt = now;
+      const fullNumber = "62" + digits;
+      setLeadFeedback("Membuka WhatsApp Admin Wangsit...", false);
       logLeadToSheet({
-        action: "quick_wa_lead",
+        action: "quick_lead",
         submission_id: generateSubmissionId(),
-        source: "hero_quick_wa",
-        wa_lead: fullPhone,
-        paket_minat: "Holiday Camp / Bimbel Rutin SNBT"
+        source: "hero_wa_bar",
+        no_wa: fullNumber,
+        timestamp_wib: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })
       });
-      redirectToWhatsApp(`Halo Admin BIMBEL WANGSIT by Wangsit Om Jero, saya ingin meminta informasi jadwal & kuota program SNBT. Nomor WA saya: ${fullPhone}`);
+      redirectToWhatsApp(`Halo Admin BIMBEL WANGSIT by Wangsit Om Jero, saya ingin meminta informasi jadwal & kuota Holiday Camp (21–23 Des) serta Bimbel Rutin Mingguan. Nomor WA saya: ${fullNumber}`);
     };
 
-    window.toggleFaq = function (btn) {
-      const item = btn?.closest(".faq-item");
+    window.toggleFaq = function (btnEl) {
+      const item = btnEl && btnEl.closest(".faq-item");
       if (item) item.classList.toggle("open");
     };
 
-    window.filterFaq = function (cat, btnEl) {
+    window.filterFaq = function (category, btnEl) {
       document.querySelectorAll(".faq-filter-btn").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
-      document.querySelectorAll("#sec-faq .faq-item[data-faq-cat]").forEach((item) => {
-        const match = (cat === "all" || item.getAttribute("data-faq-cat") === cat);
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        const cat = item.getAttribute("data-faq-cat") || "all";
+        const match = category === "all" || cat === category;
         item.classList.toggle("filtered-out", !match);
       });
     };
 
+    const themeBtn = document.getElementById("theme-btn");
     function applyTheme(isDark) {
       document.body.classList.toggle("dark", isDark);
-      const btn = document.getElementById("theme-btn");
-      if (btn) btn.textContent = isDark ? "Light" : "Dark";
-      try { localStorage.setItem("wangsit_theme", isDark ? "dark" : "light"); } catch (_) {}
+      if (themeBtn) themeBtn.textContent = isDark ? "Light" : "Dark";
+      try { localStorage.setItem("wangsit_theme_dark", isDark ? "1" : "0"); } catch (_) {}
+      renderTryoutAnalysis();
     }
+    try { if (localStorage.getItem("wangsit_theme_dark") === "1") applyTheme(true); } catch (_) {}
+    if (themeBtn) themeBtn.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
 
-    document.getElementById("theme-btn")?.addEventListener("click", () => {
-      applyTheme(!document.body.classList.contains("dark"));
-    });
-
-    window.handleBackdropClick = function (e, modalId) {
-      if (e.target && e.target.id === modalId) {
-        if (modalId === "pkg-sheet") closePackageSheet();
-        if (modalId === "reg-page-modal") closeRegistrationPage();
-        if (modalId === "account-modal") closeAccountModal();
-        if (modalId === "parent-summary-modal") closeParentSummaryModal();
-      }
-    };
+    const stickyBar = document.getElementById("sticky-bottom-bar");
+    window.addEventListener("scroll", () => {
+      if (!stickyBar) return;
+      stickyBar.classList.toggle("visible", window.scrollY > 440);
+    }, { passive: true });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -5918,26 +6035,17 @@
       }
     });
 
-    const stickyBar = document.getElementById("sticky-bottom-bar");
-    const heroEl = document.querySelector(".hero-arena");
-    function updateStickyBar() {
-      if (!stickyBar || !heroEl) return;
-      const heroBottom = heroEl.getBoundingClientRect().bottom;
-      stickyBar.classList.toggle("visible", heroBottom < 0);
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
-    window.addEventListener("scroll", updateStickyBar, { passive: true });
 
-    (function bootApp() {
-      try {
-        if (localStorage.getItem("wangsit_theme") === "dark") applyTheme(true);
-      } catch (_) {}
-      renderCountdownBadges();
-      renderSimulator();
-      initPtnCalculator();
-      loadExternalPtnDataset();
-      updateTopbarAccountUI();
-      updateStickyBar();
-    })();
+    renderCountdownBadges();
+    renderSimulator();
+    updateTopbarAccountUI();
+    initPtnCalculator();
+    loadExternalPtnDataset();
   </script>
 </body>
 </html>
