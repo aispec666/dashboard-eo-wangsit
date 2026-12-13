@@ -2412,6 +2412,22 @@
   [data-page] { scroll-margin-top: 150px; }
   .hero-grid > * { min-width: 0; }
   @media (max-width: 880px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .wa-bar { min-width: 0; } .wa-bar input { min-width: 0; width: 100%; } }
+  /* Landing page */
+  .lp-ticket { background:#fff; color:#0b1633; border-radius:18px; padding:22px; border-top:8px solid var(--gold-bright); align-self:center; }
+  .lp-ticket h2 { font-size:1.15rem; margin:4px 0; }
+  .lp-ticket p { margin:4px 0; }
+  .lp-ticket .lp-date { font-family:"Space Grotesk",sans-serif; font-size:2.6rem; font-weight:700; line-height:1; }
+  .lp-ticket .lp-price { font-weight:800; font-size:1.2rem; margin-top:14px; }
+  .lp-ticket button { margin-top:12px; width:100%; }
+  .lp-gap { margin-top:16px; }
+  .lp-note { font-size:.82rem; opacity:.75; }
+  .lp-trio { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin-top:16px; }
+  .lp-item { border-top:3px solid var(--gold); padding-top:10px; }
+  .lp-item h3 { margin:0 0 4px; font-size:1rem; }
+  .lp-item p { margin:0; font-size:.88rem; opacity:.8; line-height:1.55; }
+  .lp-band { text-align:center; }
+  .lp-band a { display:inline-block; text-decoration:none; }
+  @media (max-width:640px) { .live-ticker { font-size:.66rem; padding-top:4px; padding-bottom:4px; } }
 </style>
 </head>
 <body id="top">
@@ -2456,20 +2472,12 @@
       <div class="hero-grid">
         <div>
           <div class="hero-eyebrow" id="hero-countdown-pill">SNBT 2027 · Batas DP 50% Sebelum 17 Des</div>
-          <h1 class="hero-h1">
-            Pahami Pola Soal SNBT Lebih Dalam <span class="accent-word">Bersama Om Jero</span>
-          </h1>
-          <p class="hero-lead">
-            Pilih program sesuai ritme belajarmu: karantina 3 hari 2 malam di Holiday Camp atau latihan rutin setiap hari Minggu (tatap muka di Dehoek Jakarta maupun Online). Pendaftaran dapat dilakukan langsung tanpa harus masuk akun terlebih dahulu.
-          </p>
-
+          <h1 class="hero-h1">Pahami pola soal SNBT bersama Om Jero</h1>
+          <p class="hero-lead">Pilih ritme belajarmu: Holiday Camp 3 hari 2 malam atau kelas rutin tiap Minggu, di Dehoek Jakarta maupun online.</p>
           <div class="hero-cta-cluster">
-            <button type="button" class="btn-cta-gold" onclick="openRegistrationPage('holiday', 'sharing', this)">
-              Daftar Sekarang →
-            </button>
-            <a href="#sec-ptn-target" class="btn-hero-secondary">Kalkulator UTBK & Banding Jurusan</a>
+            <button type="button" class="btn-cta-gold" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar Sekarang</button>
+            <a href="#sec-program" class="btn-hero-secondary">Lihat Program</a>
           </div>
-
           <div class="wa-capture-box">
             <label class="wa-capture-label" for="lead-phone">Minta informasi jadwal & kuota via WhatsApp</label>
             <form class="wa-bar" id="daftar-cepat" onsubmit="handleQuickLead(event)" novalidate>
@@ -2482,45 +2490,13 @@
             </div>
           </div>
         </div>
-
-        <aside class="dossier-card">
-          <div class="dossier-head">
-            <span class="dossier-badge">Ringkasan Program</span>
-            <span style="font-size:0.74rem; color:#ffd038; font-weight:700;">4 Poin Utama</span>
-          </div>
-          <ul class="dossier-list">
-            <li>
-              <span class="dossier-idx">01</span>
-              <div>
-                <div class="dossier-item-h">Bedah Pola Soal Khas Om Jero</div>
-                <div class="dossier-item-p">Fokus membaca arah soal dan penalaran inti agar tidak bergantung pada hafalan mentah.</div>
-              </div>
-            </li>
-            <li>
-              <span class="dossier-idx">02</span>
-              <div>
-                <div class="dossier-item-h">Holiday Camp & Bimbel Rutin</div>
-                <div class="dossier-item-p">Tersedia karantina hotel 3 hari 2 malam maupun kelas rutin mingguan (Dehoek atau Online).</div>
-              </div>
-            </li>
-            <li>
-              <span class="dossier-idx">03</span>
-              <div>
-                <div class="dossier-item-h">Angsuran DP 50% Sebelum Tanggal 17</div>
-                <div class="dossier-item-p">Khusus Holiday Camp, peserta dapat mengamankan slot dengan DP 50% sebelum 17 Desember.</div>
-              </div>
-            </li>
-            <li>
-              <span class="dossier-idx">04</span>
-              <div>
-                <div class="dossier-item-h">QR Pass Venue & Absensi Karantina</div>
-                <div class="dossier-item-p">Peserta berstatus lunas otomatis memperoleh QR Code di Portal Peserta untuk registrasi venue dan absensi harian.</div>
-              </div>
-            </li>
-          </ul>
-          <button type="button" class="btn-cta-gold" style="width:100%;" onclick="openPackageSheet('holiday', 'sharing', this)">
-            Lihat Rincian Holiday Camp →
-          </button>
+        <aside class="lp-ticket">
+          <p class="lp-date">21–23 Des</p>
+          <h2>Holiday Camp &amp; Tryout SNBT</h2>
+          <p>Kebayoran Park Hotel, 3 hari 2 malam</p>
+          <p class="lp-price">Mulai Rp 2.800.000</p>
+          <p>Bisa DP 50% sebelum 17 Desember</p>
+          <button type="button" class="btn-cta-gold" onclick="openPackageSheet('holiday', 'sharing', this)">Lihat Rincian Camp</button>
         </aside>
       </div>
     </section>
@@ -2781,85 +2757,16 @@
       </section>
 
    <section class="sec-wrap" id="sec-program" data-page="beranda">
-        <div class="sec-top">
-          <div>
-            <div class="sec-kicker">Pilihan Program</div>
-            <h2 class="sec-title">Program yang Sedang Dibuka</h2>
-          </div>
-          <span style="font-size:0.78rem; color:var(--ink-muted);">2 program aktif · 3 program berikutnya terjadwal</span>
+        <h2 class="sec-title">Pilih programmu</h2>
+        <div class="catalog-active-grid lp-gap">
+          <article class="prog-card featured-camp"><div><div class="prog-meta-top"><span class="prog-pill">21–23 Des</span></div>
+          <h3 class="prog-title">Holiday Camp &amp; Tryout</h3><div class="prog-price-tag">Rp 2.800.000 – Rp 3.200.000</div><p class="prog-desc">Karantina hotel, kamar berdua atau sendiri.</p></div>
+          <div class="prog-actions"><button type="button" class="btn-outline-ink" onclick="openPackageSheet('holiday', 'sharing', this)">Detail Paket</button><button type="button" class="btn-cta-gold" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar Camp</button></div></article>
+          <article class="prog-card"><div><div class="prog-meta-top"><span class="prog-pill">Tiap Minggu</span></div>
+          <h3 class="prog-title">Bimbel Rutin</h3><div class="prog-price-tag">Rp 1.500.000 – Rp 2.000.000 / bln</div><p class="prog-desc">4x pertemuan per bulan, offline atau online.</p></div>
+          <div class="prog-actions"><button type="button" class="btn-outline-ink" onclick="openPackageSheet('rutin', 'offline', this)">Detail Paket</button><button type="button" class="btn-cta-gold" onclick="openRegistrationPage('rutin', 'offline', this)">Daftar Rutin</button></div></article>
         </div>
-
-        <div class="catalog-active-grid">
-          <article class="prog-card featured-camp">
-            <div>
-              <div class="prog-meta-top">
-                <span class="prog-pill hot">21–23 Des · Kebayoran Park Hotel</span>
-                <span class="slot-badge">Kuota Terbatas</span>
-              </div>
-              <h3 class="prog-title">Holiday Camp & Tryout SNBT</h3>
-              <div class="prog-price-tag">Rp 2.800.000 – Rp 3.200.000</div>
-              <p class="prog-desc">
-                Program karantina 3 hari 2 malam dengan pilihan kamar <strong>Sharing Berdua (Rp 2.800.000)</strong> dan <strong>Sekamar Sendiri (Rp 3.200.000)</strong>. Tersedia opsi DP 50% sebelum tanggal 17 Desember.
-              </p>
-              <div class="prog-tags">
-                <span class="prog-tag">3H2M Hotel</span>
-                <span class="prog-tag">Bedah Pola Om Jero</span>
-                <span class="prog-tag">QR Pass & Absensi</span>
-              </div>
-            </div>
-            <div class="prog-actions">
-              <button type="button" class="btn-outline-ink" onclick="openPackageSheet('holiday', 'sharing', this)">Detail Paket</button>
-              <button type="button" class="btn-cta-gold" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar Holiday Camp →</button>
-            </div>
-          </article>
-
-          <article class="prog-card">
-            <div>
-              <div class="prog-meta-top">
-                <span class="prog-pill">Setiap Hari Minggu · Bulanan</span>
-                <span class="slot-badge open-slot">Slot Tersedia</span>
-              </div>
-              <h3 class="prog-title">Bimbel Rutin Mingguan</h3>
-              <div class="prog-price-tag">Rp 1.500.000 – Rp 2.000.000 / bln</div>
-              <p class="prog-desc">
-                Sesi latihan rutin setiap hari Minggu (4x pertemuan per bulan). Tersedia pilihan <strong>Offline di Dehoek Jakarta (Rp 2.000.000/bln)</strong> atau <strong>Online Live Class (Rp 1.500.000/bln)</strong>.
-              </p>
-              <div class="prog-tags">
-                <span class="prog-tag">Tiap Minggu</span>
-                <span class="prog-tag">Dehoek & Online</span>
-                <span class="prog-tag">Evaluasi Berkala</span>
-              </div>
-            </div>
-            <div class="prog-actions">
-              <button type="button" class="btn-outline-ink" onclick="openPackageSheet('rutin', 'offline', this)">Detail Paket</button>
-              <button type="button" class="btn-cta-gold" onclick="openRegistrationPage('rutin', 'offline', this)">Daftar Bimbel Rutin →</button>
-            </div>
-          </article>
-        </div>
-
-        <div class="upcoming-strip">
-          <div class="upcoming-item">
-            <div>
-              <div class="upcoming-name">Supercamp Intensif UTBK</div>
-              <div class="upcoming-sub">Program karantina lanjutan</div>
-            </div>
-            <span class="upcoming-badge">Segera Hadir</span>
-          </div>
-          <div class="upcoming-item">
-            <div>
-              <div class="upcoming-name">Tryout CBT & Analisis</div>
-              <div class="upcoming-sub">Simulasi & pemetaan skor</div>
-            </div>
-            <span class="upcoming-badge">Segera Hadir</span>
-          </div>
-          <div class="upcoming-item">
-            <div>
-              <div class="upcoming-name">Paket Modul</div>
-              <div class="upcoming-sub">Kuota cetakan gelombang ini penuh</div>
-            </div>
-            <span class="upcoming-badge">Kuota Penuh</span>
-          </div>
-        </div>
+        <p class="lp-note">Segera hadir: Supercamp Intensif UTBK dan Tryout CBT.</p>
       </section>
 
       <section class="sec-wrap" id="sec-method" data-page="beranda">
@@ -2946,6 +2853,7 @@
           </div>
         </div>
       </section>
+      <section class="sec-wrap lp-band" data-page="beranda"><h2 class="sec-title">Sudah punya target kampus?</h2><p>Hitung peluang dan bandingkan jurusan.</p><a href="#sec-ptn-target" class="btn-cta-gold">Buka Kalkulator PTN</a></section>
     </div>
 
     <section class="faq-section" id="sec-faq" data-page="beranda">
@@ -3750,40 +3658,42 @@
     }
 
     window.loadExternalPtnDataset = async function () {
-      ptnDatasetState.status = "loading";
-      ptnDatasetState.errorMsg = "";
+      const KEY = "wangsit_ptn_rows_v1";
       const reloadBtn = document.getElementById("ptn-reload-btn");
-      if (reloadBtn) {
-        reloadBtn.disabled = true;
-        reloadBtn.textContent = "Memuat...";
-      }
-      initPtnCalculator();
+      if (reloadBtn) { reloadBtn.disabled = true; reloadBtn.textContent = "Memuat..."; }
 
-      try {
-        const jsonpRes = await fetchJsonpFromAppsScript(PTN_DATASET_APPS_SCRIPT_URL, 35000);
-        if (jsonpRes && jsonpRes.ok === false) {
-          throw new Error(jsonpRes.error || "Apps Script mengembalikan error.");
-        }
-        const rows = Array.isArray(jsonpRes?.data)
-          ? jsonpRes.data
-          : (Array.isArray(jsonpRes?.dataset) ? jsonpRes.dataset : (Array.isArray(jsonpRes) ? jsonpRes : []));
-
-        if (rows.length > 0) {
-          window.setPtnDataset(rows);
+      // Tampilkan dulu data tersimpan, lalu perbarui di belakang layar.
+      let cached = "";
+      try { cached = localStorage.getItem(KEY) || ""; } catch (_) {}
+      if (!getPtnDataset().length) {
+        let saved = [];
+        try { saved = JSON.parse(cached || "[]"); } catch (_) {}
+        if (saved.length) {
+          window.setPtnDataset(saved);
         } else {
-          ptnDatasetState.status = "error";
-          ptnDatasetState.errorMsg = "Dataset kosong dari Apps Script. Pastikan sheet/CSV 'DATASET WEBSITE KALKULATOR UTBK' berisi data.";
+          ptnDatasetState.status = "loading";
+          ptnDatasetState.errorMsg = "";
           initPtnCalculator();
         }
+      }
+
+      try {
+        const res = await fetchJsonpFromAppsScript(PTN_DATASET_APPS_SCRIPT_URL, 35000);
+        if (res && res.ok === false) throw new Error(res.error || "Apps Script mengembalikan error.");
+        const rows = Array.isArray(res?.data) ? res.data
+          : (Array.isArray(res?.dataset) ? res.dataset : (Array.isArray(res) ? res : []));
+        if (!rows.length) throw new Error("Dataset kosong dari Apps Script. Pastikan sheet 'DATASET WEBSITE KALKULATOR UTBK' berisi data.");
+        const fresh = JSON.stringify(rows);
+        if (fresh !== cached || !getPtnDataset().length) window.setPtnDataset(rows);
+        try { localStorage.setItem(KEY, fresh); } catch (_) {}
       } catch (err) {
-        ptnDatasetState.status = "error";
-        ptnDatasetState.errorMsg = err && err.message ? err.message : "Gagal memuat data dari Google Apps Script.";
-        initPtnCalculator();
-      } finally {
-        if (reloadBtn) {
-          reloadBtn.disabled = false;
-          reloadBtn.textContent = "Muat Ulang Data";
+        if (!getPtnDataset().length) {
+          ptnDatasetState.status = "error";
+          ptnDatasetState.errorMsg = (err && err.message) || "Gagal memuat data dari Google Apps Script.";
+          initPtnCalculator();
         }
+      } finally {
+        if (reloadBtn) { reloadBtn.disabled = false; reloadBtn.textContent = "Muat Ulang Data"; }
       }
     };
 
