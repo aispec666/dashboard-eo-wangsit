@@ -2404,7 +2404,15 @@
     }
    .cmp-picker { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto; gap:8px; margin-bottom:12px; align-items:center; }
   @media (max-width: 720px) { .cmp-picker { grid-template-columns:1fr; } }
- </style>
+   /* Menu halaman */
+  [hidden] { display: none !important; }
+  .nav-links { order: 3; width: 100%; justify-content: safe center; overflow-x: auto; }
+  .nav-links a { white-space: nowrap; }
+  .nav-links a[aria-current="page"] { background: var(--gold-bright); color: #0b1633; }
+  [data-page] { scroll-margin-top: 150px; }
+  .hero-grid > * { min-width: 0; }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .wa-bar { min-width: 0; } .wa-bar input { min-width: 0; width: 100%; } }
+</style>
 </head>
 <body id="top">
   <div class="live-ticker" id="countdown-ticker">
@@ -2426,12 +2434,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="#sec-simulator">Simulasi Biaya</a>
-        <a href="#sec-ptn-target">Target PTN</a>
-        <a href="#sec-program">Paket Aktif</a>
-        <a href="#sec-method" class="hide-md">Metodologi</a>
-        <a href="#sec-tutor" class="hide-md">Pengajar</a>
-        <a href="#sec-faq">FAQ</a>
+        <a href="#top" data-nav="beranda">Beranda</a>
+        <a href="#sec-simulator" data-nav="biaya">Biaya &amp; Paket</a>
+        <a href="#sec-ptn-target" data-nav="kalkulator">Kalkulator PTN</a>
+        <a href="#top" onclick="event.preventDefault(); openRegistrationPage('holiday', 'sharing', this)">Daftar</a>
       </nav>
 
       <div class="top-actions">
@@ -2446,7 +2452,7 @@
   </header>
 
   <main>
-    <section class="hero-arena">
+    <section class="hero-arena" data-page="beranda">
       <div class="hero-grid">
         <div>
           <div class="hero-eyebrow" id="hero-countdown-pill">SNBT 2027 · Batas DP 50% Sebelum 17 Des</div>
@@ -2519,7 +2525,7 @@
       </div>
     </section>
 
-    <div class="jump-strip">
+    <div class="jump-strip" hidden>
       <div class="jump-strip-inner">
         <div class="jump-chips">
           <a href="#sec-simulator" class="jump-chip"><span class="tag-dot" style="background:var(--gold);"></span>Kalkulator Biaya & DP</a>
@@ -2532,7 +2538,7 @@
     </div>
 
     <div class="wrap">
-      <section class="sec-wrap" id="sec-simulator">
+      <section class="sec-wrap" id="sec-simulator" data-page="biaya">
         <div class="sec-top">
           <div>
             <div class="sec-kicker">Simulasi Paket</div>
@@ -2596,7 +2602,7 @@
       </section>
 
       <!-- KALKULATOR SKOR 7 SUBTES UTBK, TARGET PTN & KOMPARASI MULTI-JURUSAN -->
-      <section class="sec-wrap" id="sec-ptn-target">
+      <section class="sec-wrap" id="sec-ptn-target" data-page="kalkulator">
         <div class="sec-top">
           <div>
             <div class="sec-kicker">Kalkulator Skor 7 Subtes · Keketatan SNBT · Perbandingan Multi-Jurusan</div>
@@ -2774,7 +2780,7 @@
         </div>
       </section>
 
-   <section class="sec-wrap" id="sec-program">
+   <section class="sec-wrap" id="sec-program" data-page="beranda">
         <div class="sec-top">
           <div>
             <div class="sec-kicker">Pilihan Program</div>
@@ -2856,7 +2862,7 @@
         </div>
       </section>
 
-      <section class="sec-wrap" id="sec-method">
+      <section class="sec-wrap" id="sec-method" data-page="beranda">
         <div class="sec-top">
           <div>
             <div class="sec-kicker">Pendekatan Belajar</div>
@@ -2885,7 +2891,7 @@
         </div>
       </section>
 
-      <section class="sec-wrap" id="sec-tutor">
+      <section class="sec-wrap" id="sec-tutor" data-page="beranda">
         <div class="sec-top">
           <div>
             <div class="sec-kicker">Tim Pengajar</div>
@@ -2942,7 +2948,7 @@
       </section>
     </div>
 
-    <section class="faq-section" id="sec-faq">
+    <section class="faq-section" id="sec-faq" data-page="beranda">
       <div class="faq-box">
         <div class="sec-kicker" style="color:var(--gold-bright);">Tanya Jawab</div>
         <h2 class="sec-title" style="margin-bottom:12px;">Pertanyaan yang Sering Diajukan</h2>
@@ -3079,7 +3085,7 @@
           <div class="ft-h">Kontak Admin</div>
           <ul class="ft-list">
             <li><a href="#daftar-cepat" onclick="openWaAdmin()">WA Admin: 0899-9327-082</a></li>
-            <li><a href="#top">Kembali ke Atas ↑</a></li>
+            <li><a href="#top">Beranda</a></li>
           </ul>
         </div>
       </div>
@@ -6118,6 +6124,22 @@
       recalcFromSubtests(false);
       initPtnCalculator();
       loadExternalPtnDataset();
+    })();
+  </script>
+  <script>
+    (function () {
+      function route(scroll) {
+        const el = document.getElementById(location.hash.slice(1));
+        const host = el && el.closest("[data-page]");
+        const page = host ? host.dataset.page : "beranda";
+        document.querySelectorAll("[data-page]").forEach(b => { b.hidden = b.dataset.page !== page; });
+        document.querySelectorAll(".nav-links a[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === page ? "page" : "false"));
+        if (!scroll) return;
+        if (el && el !== document.querySelector('[data-page="' + page + '"]')) el.scrollIntoView();
+        else window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      window.addEventListener("hashchange", () => route(true));
+      route(!!location.hash);
     })();
   </script>
 </body>
