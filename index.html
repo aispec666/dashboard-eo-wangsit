@@ -2759,7 +2759,7 @@
    <section class="sec-wrap" id="sec-program" data-page="beranda">
         <h2 class="sec-title">Pilih programmu</h2>
         <div class="catalog-active-grid lp-gap">
-          <article class="prog-card featured-camp"><div><div class="prog-meta-top"><span class="prog-pill">21–23 Des</span></div>
+          <article class="prog-card"><div><div class="prog-meta-top"><span class="prog-pill">21–23 Des</span></div>
           <h3 class="prog-title">Holiday Camp &amp; Tryout</h3><div class="prog-price-tag">Rp 2.800.000 – Rp 3.200.000</div><p class="prog-desc">Karantina hotel, kamar berdua atau sendiri.</p></div>
           <div class="prog-actions"><button type="button" class="btn-outline-ink" onclick="openPackageSheet('holiday', 'sharing', this)">Detail Paket</button><button type="button" class="btn-cta-gold" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar Camp</button></div></article>
           <article class="prog-card"><div><div class="prog-meta-top"><span class="prog-pill">Tiap Minggu</span></div>
@@ -3564,6 +3564,10 @@
       if (!cmpUniv || !cmpProdi) return;
 
       const selectedUniv = cmpUniv.value || "ALL";
+      if (selectedUniv === "ALL") {
+        cmpProdi.innerHTML = `<option value="">Pilih kampus dulu</option>`;
+        return;
+      }
       const dataset = getPtnDataset().filter((x) => selectedUniv === "ALL" || x.univ === selectedUniv);
 
       if (!dataset.length) {
@@ -3828,11 +3832,16 @@
         return;
       }
 
-      prodiSelect.innerHTML = filtered.map((item) => {
+      const shown = filtered.slice(0, 100);
+      const picked = filtered.find((x) => x.id === ptnFilterState.selectedId);
+      if (picked && !shown.includes(picked)) shown.unshift(picked);
+      const rest = filtered.length - shown.length;
+      prodiSelect.innerHTML = shown.map((item) => {
         const infoTag = item.keketatanPct !== null ? `Keketatan ${item.keketatanText}` : "Prodi Baru";
         return `<option value="${item.id}">[${item.jenjang}] ${item.prodi} — ${item.univ} (${infoTag})</option>`;
       }).join("");
 
+      if (rest > 0) prodiSelect.insertAdjacentHTML("beforeend", `<option value="" disabled>+${rest.toLocaleString("id-ID")} lainnya: pilih kampus atau ketik nama prodi</option>`);
       if (filtered.some((x) => x.id === ptnFilterState.selectedId)) {
         prodiSelect.value = ptnFilterState.selectedId;
       } else {
@@ -6051,6 +6060,13 @@
       window.addEventListener("hashchange", () => route(true));
       route(!!location.hash);
     })();
+  </script>
+  <script>
+    document.querySelectorAll("#sec-program .prog-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#sec-program .prog-card").forEach((c) => c.classList.toggle("featured-camp", c === card));
+      });
+    });
   </script>
 </body>
 </html>
