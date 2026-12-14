@@ -6068,36 +6068,5 @@
       });
     });
   </script>
-  <div id="install-sheet" role="dialog" aria-modal="true" aria-label="Pasang aplikasi" hidden style="position:fixed; inset:0; z-index:9999; background:rgba(8,14,32,.92); display:flex; align-items:center; justify-content:center; padding:24px;">
-    <div style="background:#fff; color:#0b1633; border-radius:18px; padding:24px; max-width:360px; text-align:center; display:grid; gap:12px; justify-items:center;">
-      <img src="./icon-192.png" alt="" width="72" height="72" style="border-radius:16px;">
-      <h2 style="margin:0; font-size:1.2rem;">Pasang Aplikasi Bimbel Wangsit</h2>
-      <p id="install-help" style="margin:0; line-height:1.5;">Ketuk tombol di bawah untuk memasang di HP kamu.</p>
-      <button type="button" id="install-btn" class="btn-cta-gold">Install Aplikasi</button>
-      <button type="button" id="install-close" style="background:none; border:0; color:#0b1633; text-decoration:underline;">Lanjut di browser saja</button>
-    </div>
-  </div>
-  <script>
-    (function () {
-      const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-      if (installed || !new URLSearchParams(location.search).has("install")) return;
-      const sheet = document.getElementById("install-sheet");
-      const help = document.getElementById("install-help");
-      const ua = navigator.userAgent;
-      let deferred = null;
-      sheet.hidden = false;
-      window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; });
-      window.addEventListener("appinstalled", () => { sheet.hidden = true; });
-      document.getElementById("install-close").onclick = () => { sheet.hidden = true; };
-      document.getElementById("install-btn").onclick = async () => {
-        if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; return; }
-        help.textContent = /Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly/i.test(ua)
-          ? "Buka dulu link ini di Chrome (Android) atau Safari (iPhone) lewat menu titik tiga."
-          : /iPhone|iPad|iPod/i.test(ua)
-            ? "Ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama."
-            : "Ketuk menu titik tiga di browser, lalu pilih Instal aplikasi atau Tambahkan ke layar utama.";
-      };
-    })();
-  </script>
 </body>
 </html>
