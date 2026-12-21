@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
   <style>
     :root {
       --bg: #f5f6fa;
@@ -434,75 +435,6 @@
     .wa-feedback.error {
       color: #fda4af;
       font-weight: 700;
-    }
-
-    .dossier-card {
-      background: rgba(15, 29, 64, 0.9);
-      border: 1px solid rgba(255, 208, 56, 0.36);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
-    }
-
-    .dossier-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      margin-bottom: 15px;
-    }
-
-    .dossier-badge {
-      background: rgba(225, 29, 72, 0.22);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-      color: #fecdd3;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .dossier-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .dossier-list li {
-      display: grid;
-      grid-template-columns: 30px 1fr;
-      gap: 10px;
-      align-items: start;
-    }
-
-    .dossier-idx {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #0b1633;
-      background: var(--gold-bright);
-      border-radius: 8px;
-      height: 26px;
-      display: grid;
-      place-items: center;
-    }
-
-    .dossier-item-h {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.25;
-      margin-bottom: 2px;
-    }
-
-    .dossier-item-p {
-      font-size: 0.74rem;
-      color: #cbd5e1;
-      line-height: 1.42;
     }
 
     .jump-strip {
@@ -1247,25 +1179,6 @@
       border-radius: 999px;
     }
 
-    .prog-pill.hot {
-      background: var(--crimson);
-      color: #ffffff;
-    }
-
-    .slot-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--crimson-tint);
-      color: var(--crimson);
-    }
-
-    .slot-badge.open-slot {
-      background: var(--ok-bg);
-      color: var(--ok-ink);
-    }
-
     .prog-title {
       font-size: 1.2rem;
       font-weight: 700;
@@ -1289,22 +1202,6 @@
       color: var(--ink-muted);
       margin-bottom: 14px;
       line-height: 1.56;
-    }
-
-    .prog-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .prog-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px 9px;
-      border-radius: 8px;
     }
 
     .prog-actions {
@@ -1331,50 +1228,6 @@
     .btn-outline-ink:hover {
       border-color: var(--navy-mid);
       background: var(--surface-alt);
-    }
-
-    .upcoming-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 780px) {
-      .upcoming-strip { grid-template-columns: 1fr; }
-    }
-
-    .upcoming-item {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 15px;
-      padding: 14px 16px;
-      opacity: 0.82;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .upcoming-name {
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .upcoming-sub {
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
-
-    .upcoming-badge {
-      font-size: 0.67rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 4px 8px;
-      border-radius: 7px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      white-space: nowrap;
     }
 
     .editorial-grid {
@@ -1955,6 +1808,10 @@
       font-weight: 700;
       font-size: 0.75rem;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .reg-form-grid {
@@ -2402,33 +2259,54 @@
       display: flex;
       justify-content: space-between;
     }
-   .cmp-picker { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto; gap:8px; margin-bottom:12px; align-items:center; }
-  @media (max-width: 720px) { .cmp-picker { grid-template-columns:1fr; } }
-   /* Menu halaman */
-  [hidden] { display: none !important; }
-  .nav-links { order: 3; width: 100%; justify-content: safe center; overflow-x: auto; }
-  .nav-links a { white-space: nowrap; }
-  .nav-links a[aria-current="page"] { background: var(--gold-bright); color: #0b1633; }
-  [data-page] { scroll-margin-top: 150px; }
-  .hero-grid > * { min-width: 0; }
-  @media (max-width: 880px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .wa-bar { min-width: 0; } .wa-bar input { min-width: 0; width: 100%; } }
-  /* Landing page */
-  .lp-ticket { background:#fff; color:#0b1633; border-radius:18px; padding:22px; border-top:8px solid var(--gold-bright); align-self:center; }
-  .lp-ticket h2 { font-size:1.15rem; margin:4px 0; }
-  .lp-ticket p { margin:4px 0; }
-  .lp-ticket .lp-date { font-family:"Space Grotesk",sans-serif; font-size:2.6rem; font-weight:700; line-height:1; }
-  .lp-ticket .lp-price { font-weight:800; font-size:1.2rem; margin-top:14px; }
-  .lp-ticket button { margin-top:12px; width:100%; }
-  .lp-gap { margin-top:16px; }
-  .lp-note { font-size:.82rem; opacity:.75; }
-  .lp-trio { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin-top:16px; }
-  .lp-item { border-top:3px solid var(--gold); padding-top:10px; }
-  .lp-item h3 { margin:0 0 4px; font-size:1rem; }
-  .lp-item p { margin:0; font-size:.88rem; opacity:.8; line-height:1.55; }
-  .lp-band { text-align:center; }
-  .lp-band a { display:inline-block; text-decoration:none; }
-  @media (max-width:640px) { .live-ticker { font-size:.66rem; padding-top:4px; padding-bottom:4px; } }
-</style>
+
+    .cmp-picker {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1.5fr) auto;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .cmp-picker { grid-template-columns: 1fr; }
+    }
+
+    [hidden] { display: none !important; }
+    .nav-links { order: 3; width: 100%; justify-content: safe center; overflow-x: auto; }
+    .nav-links a { white-space: nowrap; }
+    .nav-links a[aria-current="page"] { background: var(--gold-bright); color: #0b1633; }
+    [data-page] { scroll-margin-top: 150px; }
+    .hero-grid > * { min-width: 0; }
+
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .wa-bar { min-width: 0; }
+      .wa-bar input { min-width: 0; width: 100%; }
+    }
+
+    .lp-ticket {
+      background: #fff;
+      color: #0b1633;
+      border-radius: 18px;
+      padding: 22px;
+      border-top: 8px solid var(--gold-bright);
+      align-self: center;
+    }
+    .lp-ticket h2 { font-size: 1.15rem; margin: 4px 0; }
+    .lp-ticket p { margin: 4px 0; }
+    .lp-ticket .lp-date { font-family: "Space Grotesk", sans-serif; font-size: 2.6rem; font-weight: 700; line-height: 1; }
+    .lp-ticket .lp-price { font-weight: 800; font-size: 1.2rem; margin-top: 14px; }
+    .lp-ticket button { margin-top: 12px; width: 100%; }
+    .lp-gap { margin-top: 16px; }
+    .lp-note { font-size: .82rem; opacity: .75; }
+    .lp-band { text-align: center; }
+    .lp-band a { display: inline-block; text-decoration: none; }
+
+    @media (max-width:640px) {
+      .live-ticker { font-size: .66rem; padding-top: 4px; padding-bottom: 4px; }
+    }
+  </style>
 </head>
 <body id="top">
   <div class="live-ticker" id="countdown-ticker">
@@ -2708,7 +2586,6 @@
             </div>
           </div>
 
-          <!-- PERBANDINGAN >= 2 JURUSAN DENGAN PICKER LANGSUNG -->
           <div class="ptn-compare-section" id="ptn-compare-section">
             <div class="ptn-compare-header">
               <div>
@@ -2724,7 +2601,6 @@
               </div>
             </div>
 
-            <!-- Baris Tambah Prodi Langsung ke Perbandingan -->
             <div class="cmp-picker">
               <select id="cmp-univ-select" class="ptn-control" aria-label="Pilih Kampus untuk Dibandingkan" onchange="populateCompareProdiSelect()">
                 <option value="ALL">Semua Kampus</option>
@@ -2756,15 +2632,33 @@
         </div>
       </section>
 
-   <section class="sec-wrap" id="sec-program" data-page="beranda">
+      <section class="sec-wrap" id="sec-program" data-page="beranda">
         <h2 class="sec-title">Pilih programmu</h2>
         <div class="catalog-active-grid lp-gap">
-          <article class="prog-card"><div><div class="prog-meta-top"><span class="prog-pill">21–23 Des</span></div>
-          <h3 class="prog-title">Holiday Camp &amp; Tryout</h3><div class="prog-price-tag">Rp 2.800.000 – Rp 3.200.000</div><p class="prog-desc">Karantina hotel, kamar berdua atau sendiri.</p></div>
-          <div class="prog-actions"><button type="button" class="btn-outline-ink" onclick="openPackageSheet('holiday', 'sharing', this)">Detail Paket</button><button type="button" class="btn-cta-gold" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar Camp</button></div></article>
-          <article class="prog-card"><div><div class="prog-meta-top"><span class="prog-pill">Tiap Minggu</span></div>
-          <h3 class="prog-title">Bimbel Rutin</h3><div class="prog-price-tag">Rp 1.500.000 – Rp 2.000.000 / bln</div><p class="prog-desc">4x pertemuan per bulan, offline atau online.</p></div>
-          <div class="prog-actions"><button type="button" class="btn-outline-ink" onclick="openPackageSheet('rutin', 'offline', this)">Detail Paket</button><button type="button" class="btn-cta-gold" onclick="openRegistrationPage('rutin', 'offline', this)">Daftar Rutin</button></div></article>
+          <article class="prog-card">
+            <div>
+              <div class="prog-meta-top"><span class="prog-pill">21–23 Des</span></div>
+              <h3 class="prog-title">Holiday Camp &amp; Tryout</h3>
+              <div class="prog-price-tag">Rp 2.800.000 – Rp 3.200.000</div>
+              <p class="prog-desc">Karantina hotel, kamar berdua atau sendiri.</p>
+            </div>
+            <div class="prog-actions">
+              <button type="button" class="btn-outline-ink" onclick="openPackageSheet('holiday', 'sharing', this)">Detail Paket</button>
+              <button type="button" class="btn-cta-gold" onclick="openRegistrationPage('holiday', 'sharing', this)">Daftar Camp</button>
+            </div>
+          </article>
+          <article class="prog-card">
+            <div>
+              <div class="prog-meta-top"><span class="prog-pill">Tiap Minggu</span></div>
+              <h3 class="prog-title">Bimbel Rutin</h3>
+              <div class="prog-price-tag">Rp 1.500.000 – Rp 2.000.000 / bln</div>
+              <p class="prog-desc">4x pertemuan per bulan, offline atau online.</p>
+            </div>
+            <div class="prog-actions">
+              <button type="button" class="btn-outline-ink" onclick="openPackageSheet('rutin', 'offline', this)">Detail Paket</button>
+              <button type="button" class="btn-cta-gold" onclick="openRegistrationPage('rutin', 'offline', this)">Daftar Rutin</button>
+            </div>
+          </article>
         </div>
         <p class="lp-note">Segera hadir: Supercamp Intensif UTBK dan Tryout CBT.</p>
       </section>
@@ -2853,7 +2747,11 @@
           </div>
         </div>
       </section>
-      <section class="sec-wrap lp-band" data-page="beranda"><h2 class="sec-title">Sudah punya target kampus?</h2><p>Hitung peluang dan bandingkan jurusan.</p><a href="#sec-ptn-target" class="btn-cta-gold">Buka Kalkulator PTN</a></section>
+      <section class="sec-wrap lp-band" data-page="beranda">
+        <h2 class="sec-title">Sudah punya target kampus?</h2>
+        <p>Hitung peluang dan bandingkan jurusan.</p>
+        <a href="#sec-ptn-target" class="btn-cta-gold">Buka Kalkulator PTN</a>
+      </section>
     </div>
 
     <section class="faq-section" id="sec-faq" data-page="beranda">
@@ -3167,7 +3065,7 @@
 
           <div class="scanner-box" id="staff-scanner-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="font-size:0.78rem;">Scanner Registrasi & Absensi Panitia</strong>
+              <strong style="font-size:0.78rem;">Scanner Registrasi & Absensi Panitia (iOS Friendly)</strong>
               <button type="button" class="btn-secondary-soft" style="padding:4px 9px; font-size:0.69rem;" onclick="toggleStaffScannerBox()">Tutup</button>
             </div>
             <select id="scanner-session-select" class="reg-select" style="font-size:0.76rem;">
@@ -3180,7 +3078,11 @@
             <video id="staff-scanner-video" class="scanner-video" playsinline muted style="display:none;"></video>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn-cta-gold" style="font-size:0.73rem; padding:7px 11px;" onclick="startCameraQrScan()">Buka Kamera Scan</button>
-              <input type="text" id="manual-scan-code" class="reg-input" style="flex:1; min-width:140px; font-size:0.75rem;" placeholder="Atau tempel Kode QR / Email peserta" />
+              <label class="btn-secondary-soft" style="font-size:0.73rem; padding:7px 11px; cursor:pointer;">
+                Foto QR (iOS)
+                <input type="file" id="ios-qr-photo-input" accept="image/*" capture="environment" style="display:none;" onchange="handleIosQrPhotoFile(event)" />
+              </label>
+              <input type="text" id="manual-scan-code" class="reg-input" style="flex:1; min-width:140px; font-size:0.75rem;" placeholder="Kode QR / Email / Nama peserta" />
               <button type="button" class="btn-secondary-soft" onclick="submitManualOrScannedPass()">Catat Hadir</button>
             </div>
             <div class="reg-status" id="scanner-status-box"></div>
@@ -3415,10 +3317,7 @@
   </div>
 
   <script>
-    // URL 1: Database Utama (Pendaftaran, Login, Upload Bukti Bayar, QR Pass & Absensi, Lead WA)
     const APPS_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyHkNwb53jmoZS5LwWDwxDj1DYsNaPV-gjBBp6miL4xC-i49QTfW7Hyhnw1HJLdw3Qw/exec";
-
-    // URL 2: Database Dataset Kalkulator UTBK & Target PTN (JSONP / doGet)
     const PTN_DATASET_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxWIVpto5rL41S-FlUAhQ6rqZvl_nt36rWxk_FL3_Zs329Vy0vrPKlZ6ORQnVAI7JSkQ/exec";
 
     const ADMIN_WA_CONTACTS = [
@@ -3439,10 +3338,6 @@
     const MAX_IMAGE_DIMENSION = 1200;
     const IMAGE_JPEG_QUALITY = 0.78;
 
-    /* ==========================================================================
-       STATISTIK NASIONAL SNPMB, DATASET PTN (APPS SCRIPT) & KOMPARASI JURUSAN
-      
-========================================================================== */
     const NATIONAL_UTBK_STATS = {
       S1: { avg: 545.78, max: 819.85, min: 200.00 },
       D4: { avg: 541.47, max: 774.38, min: 284.16 },
@@ -3592,7 +3487,7 @@
       renderCompareTable();
     };
 
-  window.setPtnDataset = function (rows) {
+    window.setPtnDataset = function (rows) {
       const normalized = Array.isArray(rows)
         ? rows.map((r, i) => sanitizePtnRow(r, i)).filter(Boolean)
         : [];
@@ -3666,7 +3561,6 @@
       const reloadBtn = document.getElementById("ptn-reload-btn");
       if (reloadBtn) { reloadBtn.disabled = true; reloadBtn.textContent = "Memuat..."; }
 
-      // Tampilkan dulu data tersimpan, lalu perbarui di belakang layar.
       let cached = "";
       try { cached = localStorage.getItem(KEY) || ""; } catch (_) {}
       if (!getPtnDataset().length) {
@@ -3992,9 +3886,9 @@
               <div style="font-size:0.7rem; color:var(--ink-muted);">${applicantsStr}</div>
             </td>
             <td>
-            <strong>${item.rasio}</strong>
-            <div style="font-size:0.7rem; color:var(--ink-muted);">Daya tampung: ${item.keketatanText}</div>
-          </td>
+              <strong>${item.rasio}</strong>
+              <div style="font-size:0.7rem; color:var(--ink-muted);">Daya tampung: ${item.keketatanText}</div>
+            </td>
             <td><strong>±${ev.cutoff}</strong></td>
             <td><span class="${gapCls}">${gapStr}</span></td>
             <td><span class="ptn-chance-badge ${ev.cls}">${ev.label}</span></td>
@@ -4941,6 +4835,70 @@
       box.textContent = msg;
     }
 
+    function decodeQrFromImageSource(imgEl) {
+      const tempCanvas = document.createElement("canvas");
+      const maxDim = 900;
+      let w = imgEl.naturalWidth || imgEl.videoWidth || 640;
+      let h = imgEl.naturalHeight || imgEl.videoHeight || 480;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      tempCanvas.width = w;
+      tempCanvas.height = h;
+      const ctx = tempCanvas.getContext("2d");
+      if (!ctx) return "";
+      ctx.drawImage(imgEl, 0, 0, w, h);
+
+      if (typeof window.jsQR === "function") {
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const code = window.jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: "attemptBoth" });
+        if (code && code.data) return String(code.data).trim();
+      }
+      return "";
+    }
+
+    window.handleIosQrPhotoFile = function (e) {
+      const currentUser = readSavedProfile();
+      if (!isStaffUser(currentUser)) {
+        return showScannerStatus("err", "Akses scan khusus akun Panitia.");
+      }
+      const file = e?.target?.files?.[0];
+      if (!file) return;
+
+      showScannerStatus("ok", "Membaca QR dari foto...");
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = async () => {
+          let decoded = decodeQrFromImageSource(img);
+          if (!decoded && "BarcodeDetector" in window) {
+            try {
+              const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+              const barcodes = await detector.detect(img);
+              if (barcodes && barcodes[0] && barcodes[0].rawValue) {
+                decoded = String(barcodes[0].rawValue).trim();
+              }
+            } catch (_) {}
+          }
+
+          if (decoded) {
+            const inputEl = document.getElementById("manual-scan-code");
+            if (inputEl) inputEl.value = decoded;
+            submitManualOrScannedPass();
+          } else {
+            showScannerStatus("err", "QR belum terbaca jelas di foto. Coba ambil foto lebih dekat/terang atau ketik Kode Pass / Email peserta lalu klik Catat Hadir.");
+          }
+        };
+        img.onerror = () => {
+          showScannerStatus("err", "Gagal memuat gambar foto QR. Ketik Kode Pass / Email peserta lalu klik Catat Hadir.");
+        };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    };
+
     window.startCameraQrScan = async function () {
       const currentUser = readSavedProfile();
       if (!isStaffUser(currentUser)) {
@@ -4950,34 +4908,52 @@
       const video = document.getElementById("staff-scanner-video");
       if (!video) return;
 
-      if (!("BarcodeDetector" in window)) {
-        return showScannerStatus("err", "Browser ini belum mendukung kamera BarcodeDetector langsung. Silakan tempel Kode Pass QR atau Email peserta pada kolom input.");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showScannerStatus("err", "Kamera browser tidak tersedia di perangkat ini. Gunakan tombol 'Foto QR (iOS)' atau ketik Kode Pass / Email peserta.");
       }
 
       try {
         stopCameraQrScan();
-        scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        scannerStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
         video.srcObject = scannerStream;
         video.style.display = "block";
         await video.play();
+        showScannerStatus("ok", "Kamera aktif. Arahkan ke QR Pass peserta...");
 
-        const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+        const hasNativeDetector = "BarcodeDetector" in window;
+        const detector = hasNativeDetector ? new window.BarcodeDetector({ formats: ["qr_code"] }) : null;
+
         const scanLoop = async () => {
           if (!scannerStream) return;
           try {
-            const barcodes = await detector.detect(video);
-            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
-              document.getElementById("manual-scan-code").value = barcodes[0].rawValue;
-              stopCameraQrScan();
-              submitManualOrScannedPass();
-              return;
+            if (video.readyState >= 2) {
+              let rawVal = "";
+              if (detector) {
+                const barcodes = await detector.detect(video);
+                if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+                  rawVal = String(barcodes[0].rawValue).trim();
+                }
+              }
+              if (!rawVal) {
+                rawVal = decodeQrFromImageSource(video);
+              }
+              if (rawVal) {
+                const inputEl = document.getElementById("manual-scan-code");
+                if (inputEl) inputEl.value = rawVal;
+                stopCameraQrScan();
+                submitManualOrScannedPass();
+                return;
+              }
             }
           } catch (_) {}
           scannerRafId = requestAnimationFrame(scanLoop);
         };
         scannerRafId = requestAnimationFrame(scanLoop);
       } catch (err) {
-        showScannerStatus("err", "Tidak dapat mengakses kamera perangkat. Gunakan input manual kode QR di samping.");
+        showScannerStatus("err", "Kamera live diblokir/tidak didukung di iOS Safari. Gunakan tombol 'Foto QR (iOS)' atau input Kode Pass / Email peserta.");
       }
     };
 
@@ -5534,7 +5510,6 @@
     }
 
     function logLeadToSheet(payload) {
-      // Tanpa cookie Google, supaya tidak gagal di HP yang login banyak akun.
       fetch(APPS_SCRIPT_WEB_APP_URL, {
         method: "POST",
         mode: "no-cors",
@@ -5560,102 +5535,94 @@
       const prompts = {
         kamar: `Halo ${chosen.label}, saya ingin menanyakan ketersediaan kamar (Sharing Berdua / Sekamar Sendiri) dan cara request teman sekamar untuk Holiday Camp 21–23 Des.`,
         dp: `Halo ${chosen.label}, saya ingin menanyakan detail rekening pembayaran dan ketentuan angsuran DP 50% sebelum tanggal 17 Desember untuk Holiday Camp.`,
-        rutin: `Halo ${chosen.label}, saya ingin menanyakan jadwal sesi hari Minggu untuk Bimbel Rutin (Offline Dehoek Jakarta / Online Live Class).`,
-        qr: `Halo ${chosen.label}, saya sudah melakukan pelunasan pendaftaran dan ingin konfirmasi aktivasi QR Pass di Portal Peserta.`
+        rutin: `Halo ${chosen.label}, saya ingin menanyakan jadwal sesi hari Minggu untuk Bimbel Rutin (Offline Dehoek Jakarta maupun Online Live Class).`,
+        qr: `Halo ${chosen.label}, saya sudah mengirim bukti pembayaran dan ingin menanyakan proses verifikasi serta pengaktifan QR Pass di Portal Peserta.`
       };
-      redirectToWhatsApp(prompts[topic] || prompts.kamar);
+      redirectToWhatsApp(prompts[topic] || prompts.dp);
     };
 
     window.clearLeadFeedback = function () {
       const fb = document.getElementById("lead-feedback");
-      if (!fb) return;
-      fb.classList.remove("error");
-      fb.textContent = "Nomor langsung terhubung ke Admin Wangsit (0899-9327-082).";
+      if (fb) {
+        fb.className = "wa-feedback";
+        fb.textContent = "Nomor langsung terhubung ke Admin Wangsit (0899-9327-082).";
+      }
     };
 
     window.handleQuickLead = function (e) {
       e.preventDefault();
-      const input = document.getElementById("lead-phone");
       const fb = document.getElementById("lead-feedback");
-      const raw = input.value.trim().replace(/\D/g, "");
-      if (!raw || raw.length < 8) {
-        fb.classList.add("error");
-        fb.textContent = "Masukkan nomor WhatsApp yang valid (minimal 8 digit setelah +62).";
+      const input = document.getElementById("lead-phone");
+      const now = Date.now();
+      if (now - lastLeadSubmitAt < 2500) return;
+
+      const digits = normalizePhoneDigits(input.value);
+      if (!isValidPhoneDigits(digits)) {
+        if (fb) { fb.className = "wa-feedback error"; fb.textContent = "Masukkan nomor WhatsApp aktif yang valid (8–14 digit)."; }
         input.focus();
         return;
       }
 
-      const now = Date.now();
-      if (now - lastLeadSubmitAt < 4000) return;
       lastLeadSubmitAt = now;
-
-      const cleanPhone = raw.startsWith("62") ? raw : "62" + raw.replace(/^0+/, "");
-      const chosen = getAdminWaContact(0);
-      logLeadToSheet({
-        submission_id: generateSubmissionId(),
-        source: "quick_wa_hero",
-        no_wa: cleanPhone,
-        admin_tujuan: chosen.label,
-        paket_dipilih: "Konsultasi Info & Kuota via Hero WA"
-      });
-
-      fb.classList.remove("error");
-      fb.textContent = "Membuka WhatsApp Admin Wangsit...";
-      redirectToWhatsApp(`Halo ${chosen.label}, saya (${cleanPhone}) ingin mendapatkan info rincian biaya dan jadwal BIMBEL WANGSIT by Om Jero.`);
+      const fullWa = "62" + digits;
+      logLeadToSheet({ action: "quick_lead", submission_id: generateSubmissionId(), source: "hero_quick_lead", phone: fullWa, message: "Minta informasi jadwal & kuota via WhatsApp" });
+      if (fb) { fb.className = "wa-feedback"; fb.textContent = "Mengarahkan ke WhatsApp Admin Wangsit..."; }
+      redirectToWhatsApp(`Halo Admin BIMBEL WANGSIT by Wangsit Om Jero, nomor WA saya +${fullWa}. Mohon informasi jadwal, kuota, dan rincian program (Holiday Camp 21–23 Des & Bimbel Rutin Mingguan).`);
     };
 
-    function renderPackageSheetVariant() {
-      const pkg = PROGRAM_CATALOG[activeSheetPkgKey] || PROGRAM_CATALOG.holiday;
-      const variant = pkg.variants[activeSheetVariantKey] || pkg.variants[pkg.defaultVariant];
-
-      document.getElementById("sheet-kicker").textContent = pkg.kicker;
-      document.getElementById("sheet-title").textContent = `${pkg.title} — ${variant.shortTitle}`;
-      document.getElementById("sheet-variant-label").textContent = pkg.variantLabel;
-      document.getElementById("sheet-price").textContent = variant.priceText;
-      document.getElementById("sheet-desc").textContent = variant.desc;
-
-      const optContainer = document.getElementById("sheet-variant-options");
-      optContainer.innerHTML = "";
+    function renderVariantButtons(containerId, pkgKey, selectedVariantKey, onSelectCallback) {
+      const container = document.getElementById(containerId);
+      const pkg = PROGRAM_CATALOG[pkgKey] || PROGRAM_CATALOG.holiday;
+      if (!container) return;
+      container.innerHTML = "";
       Object.values(pkg.variants).forEach((v) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "variant-opt-btn" + (v.id === variant.id ? " active" : "");
-        btn.onclick = () => {
-          activeSheetVariantKey = v.id;
-          renderPackageSheetVariant();
-        };
+        btn.className = "variant-opt-btn" + (v.id === selectedVariantKey ? " active" : "");
+        btn.onclick = () => onSelectCallback(v.id);
         btn.innerHTML = `
           <div class="variant-opt-title">${v.shortTitle}</div>
-          <div class="variant-opt-price">${formatRupiah(v.price)}</div>
+          <div class="variant-opt-price">${v.priceText}</div>
           <div class="variant-opt-sub">${v.sub}</div>
         `;
-        optContainer.appendChild(btn);
+        container.appendChild(btn);
       });
+    }
+
+    function renderPackageSheetView() {
+      const pkg = PROGRAM_CATALOG[activeSheetPkgKey] || PROGRAM_CATALOG.holiday;
+      if (!pkg.variants[activeSheetVariantKey]) activeSheetVariantKey = pkg.defaultVariant;
+      const variant = pkg.variants[activeSheetVariantKey];
+
+      document.getElementById("sheet-kicker").textContent = pkg.kicker;
+      document.getElementById("sheet-title").textContent = pkg.title;
+      document.getElementById("sheet-variant-label").textContent = pkg.variantLabel;
+      renderVariantButtons("sheet-variant-options", activeSheetPkgKey, activeSheetVariantKey, (newVarKey) => {
+        activeSheetVariantKey = newVarKey;
+        renderPackageSheetView();
+      });
+
+      document.getElementById("sheet-price").textContent = variant.priceText;
+      document.getElementById("sheet-desc").textContent = variant.desc;
 
       const instNote = document.getElementById("sheet-installment-note");
       if (pkg.hasInstallment) {
-        const dpNominal = formatRupiah(variant.price * 0.5);
         instNote.style.display = "block";
-        instNote.innerHTML = `<strong>Opsi Angsuran Holiday Camp:</strong> Bisa DP 50% (<strong>${dpNominal}</strong>) sebelum tanggal 17 Desember, dan pelunasan sisa sebelum acara dimulai.`;
+        instNote.innerHTML = `<strong>Skema DP 50%:</strong> Bayar DP <strong>${formatRupiah(variant.price * 0.5)}</strong> sebelum tanggal 17 Desember, pelunasan sebelum kegiatan dimulai.`;
       } else {
         instNote.style.display = "none";
       }
 
       const ul = document.getElementById("sheet-bullets");
-      ul.innerHTML = "";
-      variant.bullets.forEach((b) => {
-        const li = document.createElement("li");
-        li.textContent = b;
-        ul.appendChild(li);
-      });
+      ul.innerHTML = variant.bullets.map((b) => `<li>${b}</li>`).join("");
 
       const regBtn = document.getElementById("sheet-reg-btn");
-      if (regBtn) {
-        regBtn.onclick = () => {
-          closePackageSheet();
-          openRegistrationPage(activeSheetPkgKey, activeSheetVariantKey, regBtn);
-        };
-      }
+      regBtn.onclick = () => {
+        const pkgToOpen = activeSheetPkgKey;
+        const varToOpen = activeSheetVariantKey;
+        closePackageSheet();
+        openRegistrationPage(pkgToOpen, varToOpen, regBtn);
+      };
     }
 
     window.openPackageSheet = function (pkgKey, variantKey, triggerEl) {
@@ -5663,163 +5630,168 @@
       activeSheetPkgKey = PROGRAM_CATALOG[pkgKey] ? pkgKey : "holiday";
       const pkg = PROGRAM_CATALOG[activeSheetPkgKey];
       activeSheetVariantKey = (variantKey && pkg.variants[variantKey]) ? variantKey : pkg.defaultVariant;
-      renderPackageSheetVariant();
-      document.getElementById("pkg-sheet").classList.add("open");
+      renderPackageSheetView();
+      document.getElementById("pkg-sheet")?.classList.add("open");
     };
 
     window.closePackageSheet = function () {
-      document.getElementById("pkg-sheet").classList.remove("open");
+      document.getElementById("pkg-sheet")?.classList.remove("open");
       if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
         lastModalTriggerEl.focus();
         lastModalTriggerEl = null;
       }
     };
 
-    function renderRegistrationVariantOptions() {
-      const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
-      if (!pkg.variants[activeRegVariantKey]) {
-        activeRegVariantKey = pkg.defaultVariant;
-      }
-      const variant = pkg.variants[activeRegVariantKey];
-
-      document.getElementById("reg-selected-pkg-badge").textContent = `${pkg.title} · ${variant.shortTitle}`;
-      document.getElementById("reg-variant-label").innerHTML = `${pkg.variantLabel} <span class="reg-req">*</span>`;
-
-      const optContainer = document.getElementById("reg-variant-options");
-      optContainer.innerHTML = "";
-      Object.values(pkg.variants).forEach((v) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "variant-opt-btn" + (v.id === variant.id ? " active" : "");
-        btn.onclick = () => {
-          activeRegVariantKey = v.id;
-          renderRegistrationVariantOptions();
-        };
-        btn.innerHTML = `
-          <div class="variant-opt-title">${v.shortTitle}</div>
-          <div class="variant-opt-price">${formatRupiah(v.price)}</div>
-          <div class="variant-opt-sub">${v.sub}</div>
-        `;
-        optContainer.appendChild(btn);
-      });
-
-      const payField = document.getElementById("reg-payment-field");
-      const roommateField = document.getElementById("reg-roommate-field");
-
-      if (pkg.hasInstallment) {
-        payField.classList.remove("hidden-field");
-        roommateField.classList.toggle("hidden-field", activeRegVariantKey !== "sharing");
-      } else {
-        payField.classList.add("hidden-field");
-        roommateField.classList.add("hidden-field");
-      }
-
-      updatePaymentSummaryNote();
+    function getSelectedPaymentScheme() {
+      const checked = document.querySelector('input[name="reg-payment-scheme"]:checked');
+      return checked ? checked.value : "lunas";
     }
 
     window.updatePaymentSummaryNote = function () {
       const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
       const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
+      const paymentField = document.getElementById("reg-payment-field");
       const summaryEl = document.getElementById("reg-payment-summary");
-      if (!summaryEl) return;
 
       if (!pkg.hasInstallment) {
-        summaryEl.textContent = `Biaya paket: ${variant.priceText}.`;
+        if (paymentField) paymentField.classList.add("hidden-field");
+        if (summaryEl) summaryEl.textContent = `Tagihan: ${variant.priceText}.`;
         return;
       }
 
-      const scheme = document.querySelector('input[name="reg-payment-scheme"]:checked')?.value || "lunas";
-      const dpAmount = variant.price * 0.5;
-      if (scheme === "angsuran50") {
-        summaryEl.textContent = `Total paket ${formatRupiah(variant.price)} — DP 50% dibayar sekarang: ${formatRupiah(dpAmount)} (sebelum tanggal 17 Desember), sisa pelunasan ${formatRupiah(dpAmount)} sebelum acara.`;
-      } else {
-        summaryEl.textContent = `Pembayaran lunas 100% sebesar ${formatRupiah(variant.price)}. QR Pass absensi venue langsung aktif setelah verifikasi lunas.`;
+      if (paymentField) paymentField.classList.remove("hidden-field");
+      const scheme = getSelectedPaymentScheme();
+      const dpAmt = variant.price * 0.5;
+      if (summaryEl) {
+        summaryEl.textContent = scheme === "angsuran50"
+          ? `DP 50% sebesar ${formatRupiah(dpAmt)} dibayarkan sebelum tanggal 17 Desember. Sisa ${formatRupiah(dpAmt)} dibayarkan sebelum kegiatan dimulai.`
+          : `Pembayaran penuh (Lunas 100%) sebesar ${formatRupiah(variant.price)} untuk ${variant.shortTitle}.`;
       }
     };
 
+    function syncRegistrationFormByPackage() {
+      const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
+      if (!pkg.variants[activeRegVariantKey]) activeRegVariantKey = pkg.defaultVariant;
+      const variant = pkg.variants[activeRegVariantKey];
+
+      const selectEl = document.getElementById("reg-pkg-select");
+      if (selectEl) selectEl.value = activeRegPkgKey;
+
+      const varLabel = document.getElementById("reg-variant-label");
+      if (varLabel) varLabel.innerHTML = `${pkg.variantLabel} <span class="reg-req">*</span>`;
+
+      renderVariantButtons("reg-variant-options", activeRegPkgKey, activeRegVariantKey, (newVarKey) => {
+        activeRegVariantKey = newVarKey;
+        syncRegistrationFormByPackage();
+      });
+
+      const roommateField = document.getElementById("reg-roommate-field");
+      if (roommateField) {
+        roommateField.classList.toggle("hidden-field", !(activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing"));
+      }
+
+      const badge = document.getElementById("reg-selected-pkg-badge");
+      if (badge) badge.textContent = `${pkg.title} · ${variant.shortTitle} (${variant.priceText})`;
+
+      updatePaymentSummaryNote();
+    }
+
     window.handleRegPackageChange = function () {
-      const sel = document.getElementById("reg-pkg-select");
-      activeRegPkgKey = PROGRAM_CATALOG[sel.value] ? sel.value : "holiday";
+      const selectEl = document.getElementById("reg-pkg-select");
+      const chosen = selectEl ? selectEl.value : "holiday";
+      activeRegPkgKey = PROGRAM_CATALOG[chosen] ? chosen : "holiday";
       activeRegVariantKey = PROGRAM_CATALOG[activeRegPkgKey].defaultVariant;
-      renderRegistrationVariantOptions();
+      syncRegistrationFormByPackage();
     };
 
-    window.openRegistrationPage = function (pkgKey, variantKey, triggerEl, preferredPayScheme) {
+    window.openRegistrationPage = function (pkgKey, variantKey, triggerEl, paymentScheme) {
       if (triggerEl) lastModalTriggerEl = triggerEl;
+      activeSubmissionId = generateSubmissionId();
+      lastConfirmedSummary = null;
       activeRegPkgKey = PROGRAM_CATALOG[pkgKey] ? pkgKey : "holiday";
       const pkg = PROGRAM_CATALOG[activeRegPkgKey];
       activeRegVariantKey = (variantKey && pkg.variants[variantKey]) ? variantKey : pkg.defaultVariant;
 
-      const sel = document.getElementById("reg-pkg-select");
-      if (sel) sel.value = activeRegPkgKey;
-
-      if (preferredPayScheme && pkg.hasInstallment) {
-        const targetRadio = document.querySelector(`input[name="reg-payment-scheme"][value="${preferredPayScheme}"]`);
-        if (targetRadio) targetRadio.checked = true;
+      if (paymentScheme && pkg.hasInstallment) {
+        const radio = document.querySelector(`input[name="reg-payment-scheme"][value="${paymentScheme}"]`);
+        if (radio) radio.checked = true;
       }
 
-      renderRegistrationVariantOptions();
-      applyLoggedInProfileAutofill();
-
+      const afterActions = document.getElementById("reg-after-actions");
+      if (afterActions) afterActions.classList.remove("show");
       const statusBox = document.getElementById("reg-status-box");
       if (statusBox) { statusBox.className = "reg-status"; statusBox.textContent = ""; }
-      document.getElementById("reg-after-actions")?.classList.remove("show");
-      document.getElementById("reg-page-modal").classList.add("open");
+
+      applyLoggedInProfileAutofill();
+      syncRegistrationFormByPackage();
+      document.getElementById("reg-page-modal")?.classList.add("open");
     };
 
     window.closeRegistrationPage = function () {
-      document.getElementById("reg-page-modal").classList.remove("open");
+      document.getElementById("reg-page-modal")?.classList.remove("open");
       if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === "function") {
         lastModalTriggerEl.focus();
         lastModalTriggerEl = null;
       }
     };
 
-    window.updatePhotoFileMeta = function () {
-      const input = document.getElementById("reg-photo");
+    window.resetRegistrationFormOnly = function () {
+      const form = document.getElementById("wangsit-reg-form");
+      if (form) form.reset();
+      activeSubmissionId = generateSubmissionId();
+      lastConfirmedSummary = null;
       const meta = document.getElementById("reg-photo-meta");
-      const file = input?.files?.[0] || null;
+      if (meta) { meta.className = "reg-file-meta"; meta.textContent = "Belum ada file yang dipilih."; }
+      const statusBox = document.getElementById("reg-status-box");
+      if (statusBox) { statusBox.className = "reg-status"; statusBox.textContent = ""; }
+      const afterActions = document.getElementById("reg-after-actions");
+      if (afterActions) afterActions.classList.remove("show");
+      syncRegistrationFormByPackage();
+    };
+
+    window.updatePhotoFileMeta = function () {
+      const fileInput = document.getElementById("reg-photo");
+      const meta = document.getElementById("reg-photo-meta");
+      const file = fileInput?.files?.[0] || null;
+      if (!meta) return;
       if (!file) { meta.className = "reg-file-meta"; meta.textContent = "Belum ada file yang dipilih."; return; }
-      const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
       if (file.size > MAX_FILE_BYTES) {
         meta.className = "reg-file-meta warn";
-        meta.textContent = `File "${file.name}" (${sizeMb} MB) melebihi batas maksimal 5 MB.`;
+        meta.textContent = `${file.name} (${mb} MB) — melebihi batas 5 MB.`;
       } else {
         meta.className = "reg-file-meta";
-        meta.textContent = `Terpilih: ${file.name} (${sizeMb} MB)`;
+        meta.textContent = `${file.name} (${mb} MB) — siap diunggah.`;
       }
     };
 
     function showRegStatus(type, msg) {
       const box = document.getElementById("reg-status-box");
+      if (!box) return;
       box.className = `reg-status show ${type}`;
       box.textContent = msg;
     }
 
     function buildConfirmedWaMessage(s) {
-      const chosen = getAdminWaContact(0);
       return [
-        `Halo ${chosen.label}, saya sudah mengirim formulir pendaftaran dengan data berikut:`,
-        `• Kode Referensi: ${s.submissionId}`,
-        `• Paket: ${s.pkgTitle} — ${s.variantTitle}`,
-        `• Skema Pembayaran: ${s.paymentLabel}`,
-        `• Total / Tagihan Awal: ${s.totalFormatted}`,
-        `• Email: ${s.email}`,
+        `Halo Admin BIMBEL WANGSIT by Wangsit Om Jero, saya telah mengisi formulir pendaftaran (${s.submissionId}):`,
         `• Nama Lengkap: ${s.fullname} (${s.nickname})`,
         `• Asal Sekolah: ${s.school}`,
-        `• No. WA Peserta: ${s.waPeserta}`,
-        `• Orang Tua: ${s.parentName} (${s.waOrtu})`,
         `• Jenis Kelamin: ${s.gender}`,
-        s.roommate ? `• Request Teman Sekamar: ${s.roommate}` : null,
-        `• Pilihan Kampus & Jurusan:\n${s.major}`,
-        `• File Foto: ${s.photoName}`,
-        "",
-        "Mohon informasi nomor rekening resmi untuk pembayaran dan konfirmasi slot ya."
+        `• Email: ${s.email}`,
+        `• WA Peserta: +${s.waPeserta}`,
+        `• Orang Tua: ${s.parentName} (+${s.waOrtu})`,
+        `• Program & Opsi: ${s.pkgTitle} — ${s.variantTitle}`,
+        `• Skema Pembayaran: ${s.paymentLabel}`,
+        `• Nominal Tagihan/DP: ${s.totalFormatted}`,
+        s.roommate ? `• Permintaan Teman Sekamar: ${s.roommate}` : "",
+        `• Pilihan Kampus & Jurusan: ${s.major}`,
+        s.photoUrl ? `• Tautan Foto Diri: ${s.photoUrl}` : ""
       ].filter(Boolean).join("\n");
     }
 
     window.openConfirmedRegistrationWa = function () {
-      if (!lastConfirmedSummary) return;
+      if (!lastConfirmedSummary) return window.openWaAdmin();
       redirectToWhatsApp(buildConfirmedWaMessage(lastConfirmedSummary));
     };
 
@@ -5828,23 +5800,8 @@
       if (!lastConfirmedSummary) return;
       try {
         await navigator.clipboard.writeText(buildConfirmedWaMessage(lastConfirmedSummary));
-        if (btn) {
-          const orig = btn.textContent;
-          btn.textContent = "Tersalin ✓";
-          setTimeout(() => { btn.textContent = orig; }, 1800);
-        }
+        if (btn) { const orig = btn.textContent; btn.textContent = "Tersalin ✓"; setTimeout(() => { btn.textContent = orig; }, 1800); }
       } catch (_) {}
-    };
-
-    window.resetRegistrationFormOnly = function () {
-      document.getElementById("wangsit-reg-form").reset();
-      activeSubmissionId = generateSubmissionId();
-      updatePhotoFileMeta();
-      document.getElementById("reg-after-actions").classList.remove("show");
-      const statusBox = document.getElementById("reg-status-box");
-      statusBox.className = "reg-status";
-      statusBox.textContent = "";
-      renderRegistrationVariantOptions();
     };
 
     window.handleRegistrationSubmit = async function (e) {
@@ -5855,126 +5812,102 @@
       if (honeypot) return;
 
       const now = Date.now();
-      if (now - lastRegSubmitAt < 5000) return showRegStatus("err", "Mohon tunggu beberapa detik sebelum mengirim ulang.");
+      if (now - lastRegSubmitAt < 2500) return showRegStatus("err", "Mohon tunggu beberapa detik sebelum mengirim ulang.");
 
       const pkg = PROGRAM_CATALOG[activeRegPkgKey] || PROGRAM_CATALOG.holiday;
       const variant = pkg.variants[activeRegVariantKey] || pkg.variants[pkg.defaultVariant];
+      const scheme = pkg.hasInstallment ? getSelectedPaymentScheme() : "lunas";
+      const dueAmount = scheme === "angsuran50" ? variant.price * 0.5 : variant.price;
+      const paymentLabel = scheme === "angsuran50" ? "Angsuran 50% (Sebelum Tanggal 17)" : "Lunas 100%";
 
-      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const email = document.getElementById("reg-email").value.trim();
       const fullname = document.getElementById("reg-fullname").value.trim();
       const nickname = document.getElementById("reg-nickname").value.trim();
       const school = document.getElementById("reg-school").value.trim();
-      const waPesertaDigits = normalizePhoneDigits(document.getElementById("reg-wa-peserta").value.trim());
+      const waPesertaDigits = normalizePhoneDigits(document.getElementById("reg-wa-peserta").value);
       const parentName = document.getElementById("reg-parent-name").value.trim();
-      const waOrtuDigits = normalizePhoneDigits(document.getElementById("reg-wa-ortu").value.trim());
+      const waOrtuDigits = normalizePhoneDigits(document.getElementById("reg-wa-ortu").value);
       const gender = document.querySelector('input[name="reg-gender"]:checked')?.value || "";
-      const roommate = activeRegVariantKey === "sharing" ? document.getElementById("reg-roommate").value.trim() : "";
+      const roommate = (activeRegPkgKey === "holiday" && activeRegVariantKey === "sharing") ? document.getElementById("reg-roommate").value.trim() : "";
       const major = document.getElementById("reg-major").value.trim();
-      const agree = document.getElementById("reg-agree").checked;
       const photoFile = document.getElementById("reg-photo")?.files?.[0] || null;
+      const agree = document.getElementById("reg-agree")?.checked;
 
-      if (!email || !isValidEmail(email)) return showRegStatus("err", "Masukkan alamat email yang valid.");
+      if (!email || !isValidEmail(email)) return showRegStatus("err", "Masukkan alamat email aktif yang valid.");
       if (!fullname) return showRegStatus("err", "Nama lengkap wajib diisi.");
       if (!nickname) return showRegStatus("err", "Nama panggilan wajib diisi.");
       if (!school) return showRegStatus("err", "Asal sekolah wajib diisi.");
-      if (!isValidPhoneDigits(waPesertaDigits)) return showRegStatus("err", "Nomor WhatsApp peserta harus terdiri dari 8–14 digit.");
+      if (!isValidPhoneDigits(waPesertaDigits)) return showRegStatus("err", "Nomor WhatsApp peserta wajib diisi (8–14 digit).");
       if (!parentName) return showRegStatus("err", "Nama panggilan orang tua wajib diisi.");
-      if (!isValidPhoneDigits(waOrtuDigits)) return showRegStatus("err", "Nomor WhatsApp orang tua harus terdiri dari 8–14 digit.");
-      if (!gender) return showRegStatus("err", "Pilih jenis kelamin.");
+      if (!isValidPhoneDigits(waOrtuDigits)) return showRegStatus("err", "Nomor WhatsApp orang tua wajib diisi (8–14 digit).");
+      if (!gender) return showRegStatus("err", "Pilih jenis kelamin peserta.");
       if (!major) return showRegStatus("err", "Pilihan kampus dan jurusan impian wajib diisi.");
       if (!photoFile) return showRegStatus("err", "Unggah foto diri terlebih dahulu.");
-      if (photoFile.size > MAX_FILE_BYTES) return showRegStatus("err", "Ukuran file foto melebihi batas 5 MB.");
+      if (photoFile.size > MAX_FILE_BYTES) return showRegStatus("err", "Ukuran foto melebihi batas maksimal 5 MB.");
       if (!agree) return showRegStatus("err", "Centang persetujuan syarat dan ketentuan terlebih dahulu.");
 
-      const scheme = pkg.hasInstallment
-        ? (document.querySelector('input[name="reg-payment-scheme"]:checked')?.value || "lunas")
-        : "lunas";
-      const dueAmount = (pkg.hasInstallment && scheme === "angsuran50") ? variant.price * 0.5 : variant.price;
-      const paymentLabel = (pkg.hasInstallment && scheme === "angsuran50")
-        ? "Angsuran DP 50% (Sebelum Tanggal 17 Desember)"
-        : "Lunas 100%";
-
-      const waPesertaFull = waPesertaDigits.startsWith("62") ? waPesertaDigits : "62" + waPesertaDigits;
-      const waOrtuFull = waOrtuDigits.startsWith("62") ? waOrtuDigits : "62" + waOrtuDigits;
-      const chosen = getAdminWaContact(0);
-
       isSubmittingReg = true;
+      lastRegSubmitAt = now;
       const submitBtn = document.getElementById("reg-submit-btn");
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Mengirim Data..."; }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Mengirim data..."; }
+      showRegStatus("ok", "Menyiapkan dan mengirim pendaftaran...");
 
       try {
         const photoPayload = await prepareUploadFilePayload(photoFile);
-        const submissionId = activeSubmissionId;
-
         const payload = {
-          submission_id: submissionId,
-          source: "website_registration",
+          action: "register_participant",
+          submission_id: activeSubmissionId,
+          source: "website_registration_form",
+          paket_key: pkg.title,
           paket_dipilih: variant.waLabel,
-          skema_promo: paymentLabel,
+          opsi_paket: variant.shortTitle,
+          skema_pembayaran: paymentLabel,
           total_tagihan: formatRupiah(dueAmount),
           email,
           nama_lengkap: fullname,
           nama_panggilan: nickname,
           asal_sekolah: school,
-          no_wa: waPesertaFull,
-          nama_panggilan_ortu: parentName,
-          no_wa_ortu: waOrtuFull,
+          no_wa_peserta: "62" + waPesertaDigits,
+          nama_orang_tua: parentName,
+          no_wa_orang_tua: "62" + waOrtuDigits,
           jenis_kelamin: gender,
           teman_sekamar: roommate,
           kampus_jurusan_impian: major,
-          persetujuan_syarat: "YA",
-          admin_tujuan: chosen.label,
+          setuju_sk: true,
           foto_diri: photoPayload
         };
 
-        const result = await postToAppsScript(payload);
-        if (!result || result.status !== "success") {
-          throw new Error((result && result.message) || "Gagal menyimpan pendaftaran.");
+        const data = await postToAppsScript(payload);
+        if (data && data.status === "success") {
+          lastConfirmedSummary = {
+            submissionId: data.submission_id || activeSubmissionId,
+            fullname, nickname, school, gender, email,
+            waPeserta: "62" + waPesertaDigits,
+            parentName, waOrtu: "62" + waOrtuDigits,
+            pkgTitle: pkg.title, variantTitle: variant.shortTitle,
+            paymentLabel, totalFormatted: formatRupiah(dueAmount),
+            roommate, major, photoUrl: data.photo_url || ""
+          };
+          saveProfileSession({
+            email: email.toLowerCase(),
+            nama_lengkap: fullname,
+            nama_panggilan: nickname,
+            asal_sekolah: school,
+            no_wa: "62" + waPesertaDigits,
+            paket_dipilih: variant.waLabel,
+            skema_promo: paymentLabel,
+            total_tagihan: formatRupiah(dueAmount),
+            kampus_jurusan_impian: major,
+            status_verifikasi: "Menunggu Verifikasi"
+          });
+          showRegStatus("ok", `Pendaftaran terkirim (${lastConfirmedSummary.submissionId}). Silakan konfirmasi ke WA Admin atau bagikan info ke orang tua.`);
+          document.getElementById("reg-after-actions")?.classList.add("show");
+          activeSubmissionId = generateSubmissionId();
+        } else {
+          showRegStatus("err", (data && data.message) || "Gagal menyimpan pendaftaran.");
         }
-
-        lastRegSubmitAt = Date.now();
-        activeSubmissionId = generateSubmissionId();
-
-        lastConfirmedSummary = {
-          submissionId: result.submission_id || submissionId,
-          pkgTitle: pkg.title,
-          variantTitle: variant.shortTitle,
-          paymentLabel,
-          totalFormatted: formatRupiah(dueAmount),
-          email,
-          fullname,
-          nickname,
-          school,
-          waPeserta: waPesertaFull,
-          parentName,
-          waOrtu: waOrtuFull,
-          gender,
-          roommate,
-          major,
-          photoName: photoPayload.name
-        };
-
-        saveProfileSession({
-          email,
-          nama_lengkap: fullname,
-          nama_panggilan: nickname,
-          asal_sekolah: school,
-          no_wa: waPesertaFull,
-          paket_dipilih: variant.waLabel,
-          skema_promo: paymentLabel,
-          total_tagihan: formatRupiah(dueAmount),
-          kampus_jurusan_impian: major,
-          status_verifikasi: "Menunggu Verifikasi",
-          link_bukti_bayar: ""
-        });
-
-        document.getElementById("reg-after-actions")?.classList.add("show");
-        showRegStatus(
-          "ok",
-          `Pendaftaran berhasil dikirim (Kode: ${lastConfirmedSummary.submissionId}). Kamu dapat mengonfirmasi ke WA Admin, mengirim ringkasan ke orang tua, atau memantau status di Portal Peserta.`
-        );
       } catch (err) {
-        showRegStatus("err", err && err.message ? err.message : "Terjadi kendala jaringan. Silakan coba lagi.");
+        showRegStatus("err", err && err.message ? err.message : "Gagal memproses pendaftaran.");
       } finally {
         isSubmittingReg = false;
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Kirim Pendaftaran →"; }
@@ -5982,22 +5915,22 @@
     };
 
     window.toggleFaq = function (btnEl) {
-      btnEl.closest(".faq-item")?.classList.toggle("open");
+      const item = btnEl?.closest(".faq-item");
+      if (item) item.classList.toggle("open");
     };
 
     window.filterFaq = function (category, btnEl) {
       document.querySelectorAll(".faq-filter-btn").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
-
       document.querySelectorAll(".faq-item").forEach((item) => {
-        const itemCat = item.getAttribute("data-faq-cat") || "all";
-        const visible = category === "all" || itemCat === category;
-        item.classList.toggle("filtered-out", !visible);
+        const cat = item.getAttribute("data-faq-cat") || "all";
+        const show = category === "all" || cat === category;
+        item.classList.toggle("filtered-out", !show);
       });
     };
 
-    window.handleBackdropClick = function (e, modalId) {
-      if (e.target && e.target.id === modalId) {
+    window.handleBackdropClick = function (event, modalId) {
+      if (event.target && event.target.id === modalId) {
         if (modalId === "pkg-sheet") closePackageSheet();
         else if (modalId === "reg-page-modal") closeRegistrationPage();
         else if (modalId === "account-modal") closeAccountModal();
@@ -6005,96 +5938,88 @@
       }
     };
 
-    (function initPage() {
-      const themeBtn = document.getElementById("theme-btn");
-      try {
-        if (localStorage.getItem("wangsit_theme") === "dark") {
-          document.body.classList.add("dark");
-          themeBtn.textContent = "Light";
-        }
-      } catch (_) {}
-
-      themeBtn.addEventListener("click", () => {
-        const isDark = document.body.classList.toggle("dark");
-        themeBtn.textContent = isDark ? "Light" : "Dark";
-        try { localStorage.setItem("wangsit_theme", isDark ? "dark" : "light"); } catch (_) {}
-      });
-
-      const stickyBar = document.getElementById("sticky-bottom-bar");
-      window.addEventListener("scroll", () => {
-        stickyBar.classList.toggle("visible", window.scrollY > 420);
-      }, { passive: true });
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closePackageSheet();
-          closeRegistrationPage();
-          closeAccountModal();
-          closeParentSummaryModal();
-        }
-      });
-
-      renderCountdownBadges();
-      renderSimulator();
-      updateTopbarAccountUI();
-      recalcFromSubtests(false);
-      initPtnCalculator();
-      loadExternalPtnDataset();
-    })();
-  </script>
-  <script>
-    (function () {
-      function route(scroll) {
-        const el = document.getElementById(location.hash.slice(1));
-        const host = el && el.closest("[data-page]");
-        const page = host ? host.dataset.page : "beranda";
-        document.querySelectorAll("[data-page]").forEach(b => { b.hidden = b.dataset.page !== page; });
-        document.querySelectorAll(".nav-links a[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === page ? "page" : "false"));
-        if (!scroll) return;
-        if (el && el !== document.querySelector('[data-page="' + page + '"]')) el.scrollIntoView();
-        else window.scrollTo({ top: 0, behavior: "instant" });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (document.getElementById("parent-summary-modal")?.classList.contains("open")) closeParentSummaryModal();
+        else if (document.getElementById("account-modal")?.classList.contains("open")) closeAccountModal();
+        else if (document.getElementById("reg-page-modal")?.classList.contains("open")) closeRegistrationPage();
+        else if (document.getElementById("pkg-sheet")?.classList.contains("open")) closePackageSheet();
       }
-      window.addEventListener("hashchange", () => route(true));
-      route(!!location.hash);
-    })();
-  </script>
-  <script>
-    document.querySelectorAll("#sec-program .prog-card").forEach((card) => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll("#sec-program .prog-card").forEach((c) => c.classList.toggle("featured-camp", c === card));
-      });
     });
-  </script>
-  <div id="install-sheet" role="dialog" aria-modal="true" aria-label="Pasang aplikasi" hidden style="position:fixed; inset:0; z-index:9999; background:rgba(8,14,32,.92); display:flex; align-items:center; justify-content:center; padding:24px;">
-    <div style="background:#fff; color:#0b1633; border-radius:18px; padding:24px; max-width:360px; text-align:center; display:grid; gap:12px; justify-items:center;">
-      <img src="./icon-192.png" alt="" width="72" height="72" style="border-radius:16px;">
-      <h2 style="margin:0; font-size:1.2rem;">Pasang Aplikasi Bimbel Wangsit</h2>
-      <p id="install-help" style="margin:0; line-height:1.5;">Ketuk tombol di bawah untuk memasang di HP kamu.</p>
-      <button type="button" id="install-btn" class="btn-cta-gold">Install Aplikasi</button>
-      <button type="button" id="install-close" style="background:none; border:0; color:#0b1633; text-decoration:underline;">Lanjut di browser saja</button>
-    </div>
-  </div>
-  <script>
-    (function () {
-      const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-      if (installed || !new URLSearchParams(location.search).has("install")) return;
-      const sheet = document.getElementById("install-sheet");
-      const help = document.getElementById("install-help");
-      const ua = navigator.userAgent;
-      let deferred = null;
-      sheet.hidden = false;
-      window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; });
-      window.addEventListener("appinstalled", () => { sheet.hidden = true; });
-      document.getElementById("install-close").onclick = () => { sheet.hidden = true; };
-      document.getElementById("install-btn").onclick = async () => {
-        if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; return; }
-        help.textContent = /Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly/i.test(ua)
-          ? "Buka dulu link ini di Chrome (Android) atau Safari (iPhone) lewat menu titik tiga."
-          : /iPhone|iPad|iPod/i.test(ua)
-            ? "Ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama."
-            : "Ketuk menu titik tiga di browser, lalu pilih Instal aplikasi atau Tambahkan ke layar utama.";
-      };
+
+    (function initTheme() {
+      const btn = document.getElementById("theme-btn");
+      let saved = null;
+      try { saved = localStorage.getItem("wangsit-theme"); } catch (_) {}
+      if (saved === "dark") {
+        document.body.classList.add("dark");
+        if (btn) btn.textContent = "Light";
+      }
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const isDark = document.body.classList.toggle("dark");
+          btn.textContent = isDark ? "Light" : "Dark";
+          try { localStorage.setItem("wangsit-theme", isDark ? "dark" : "light"); } catch (_) {}
+        });
+      }
     })();
+
+    (function initStickyBar() {
+      const stickyBar = document.getElementById("sticky-bottom-bar");
+      const heroSection = document.querySelector(".hero-arena");
+      if (!stickyBar || !heroSection || !("IntersectionObserver" in window)) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          stickyBar.classList.toggle("visible", !entry.isIntersecting);
+        });
+      }, { threshold: 0.05 });
+      observer.observe(heroSection);
+    })();
+
+    (function initSinglePageSections() {
+      const sections = Array.from(document.querySelectorAll("[data-page]"));
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a[data-nav]"));
+      const PAGES = ["beranda", "biaya", "kalkulator"];
+      const ALIAS = { programs: "beranda", simulator: "biaya", ptn: "kalkulator" };
+
+      function currentPage() {
+        const raw = (location.hash.replace(/^#/, "") || "").toLowerCase();
+        const mapped = ALIAS[raw] || raw;
+        return PAGES.includes(mapped) ? mapped : "beranda";
+      }
+
+      function renderPage() {
+        const page = currentPage();
+        sections.forEach((s) => { s.hidden = s.dataset.page !== page; });
+        navLinks.forEach((a) => {
+          if (a.dataset.nav === page) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+      }
+
+      navLinks.forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const target = a.dataset.nav;
+          if (!target) return;
+          e.preventDefault();
+          const nextHash = "#" + target;
+          if (location.hash !== nextHash) history.pushState(null, "", nextHash);
+          renderPage();
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+      });
+
+      window.addEventListener("hashchange", renderPage);
+      window.addEventListener("popstate", renderPage);
+      renderPage();
+    })();
+
+    renderCountdownBadges();
+    renderSimulator();
+    loadExternalPtnDataset();
+    initPtnCalculator();
+    updateTopbarAccountUI();
+    syncRegistrationFormByPackage();
   </script>
 </body>
 </html>
